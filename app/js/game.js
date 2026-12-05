@@ -53,7 +53,7 @@ const Game = (() => {
   function start(storyId, opts = {}) {
     const story = STORIES[storyId];
     S = {
-      story, run: ++RUNSEQ, found: new Set(), wrong: 0, falseFlags: 0, evidence: 0, reported: false, blocked: false,
+      story, voiceOn: voiceReady(story), run: ++RUNSEQ, found: new Set(), wrong: 0, falseFlags: 0, evidence: 0, reported: false, blocked: false,
       told: false, paid: false, verified: false, path: [], removed: new Set(), threads: {}, msgs: {}, msgWith: {}, flagRes: {},
       seq: 0, paused: 0, phoneOn: false, thread: null, app: null, with: null, coach: false, cdEnd: null, cdTimer: null,
       traps: [], ending: null, video: null, free: null, node: null,
@@ -335,7 +335,11 @@ const Game = (() => {
 
   /* ---------------- DABING: assets/voice/<uzel>_<řádek>.m4a (tools/voice.mjs) ---------------- */
   let VO = null;
-  const voDur = k => (k && window.VOICE && VOICE[k] && !SETTINGS.mute && SPEED === 1) ? VOICE[k][0] : 0;
+  // hlas jen u příběhu namluveného celého (napůl namluvená hra zní rozbitě); ?voice=1 = vynutit
+  const voiceReady = st => !!window.VOICE && (/[?&]voice=1/.test(location.search) || Object.entries(st.nodes).every(([id, n]) =>
+    (n.type !== 'day' || !n.line || VOICE[id + '_d']) &&
+    (n.type !== 'film' || (n.lines || []).every((l, i) => l.n || l.buzz || /^[\d\s]+$/.test(l.t) || VOICE[id + '_' + i]))));
+  const voDur = k => (k && S && S.voiceOn && VOICE[k] && !SETTINGS.mute && SPEED === 1) ? VOICE[k][0] : 0;
   function voice(k) {
     stopVoice();
     const d = voDur(k); if (!d) return 0;
