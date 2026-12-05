@@ -4,6 +4,7 @@
    #/hra/junior  #/hra/senior   (DEV: ?dev=1 a #/hra/junior/J_p3 = skok na uzel)
    #/ucitel      režim učitele
    #/tisk        papírová varianta
+   #/metodika    metodika pro učitele (10 otázek)
    #/pomoc       kam se obrátit
    #/rodice      stránka pro rodiče (QR z mise domů)
    #/pitch       prezentace pro porotu (←/→, N poznámky, F celá obrazovka)
@@ -54,14 +55,15 @@ function route() {
   const h = location.hash.replace(/^#\/?/, '');
   const [a, b, c] = h.split('/');
   Game.stop();
-  if (a !== 'ucitel' && a !== 'tisk') Teacher.leave();
+  if (a !== 'ucitel' && a !== 'tisk' && a !== 'metodika') Teacher.leave();
   if (a !== 'pitch') Pitch.leave();
   window.scrollTo(0, 0);
   if (a === 'hra' && STORIES[b]) {
     sfx('tap');
     Game.start(b, { node: DEV && c ? c : undefined });
   } else if (a === 'ucitel') Teacher.render();
-  else if (a === 'tisk') Teacher.print();
+  else if (a === 'tisk') Teacher.print(b);
+  else if (a === 'metodika') Teacher.method();
   else if (a === 'pomoc') Screens.helpStandalone();
   else if (a === 'rodice') Screens.parents();
   else if (a === 'pitch') Pitch.start(b);

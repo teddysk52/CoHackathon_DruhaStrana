@@ -101,6 +101,18 @@ const Pitch = (() => {
         <p class="p-q">Jak o tom mluvit s desetiletými<br>a <span class="co">nevystrašit</span> je?</p>
         <p class="p-a">Konec není trest. Je to <span class="mi">mapa, kde šlo odejít.</span></p>` },
 
+    { notes: '„Poctivě: co funguje a co ne. Obě hry jdou dohrát od začátku do konce, se zpětnou vazbou u každé volby. Senior má zatím 10 ze 17 videí, zbytek hraje s kreslenými scénami. A hlavně: ještě jsme to nezkoušeli s celou třídou a odborné údaje musí ověřit policie. To je další krok.“',
+      html: () => `
+        <small class="p-kick">Co funguje · co je zatím návrh</small>
+        <div class="p-limits">
+          <div class="ok"><b>${icon('check')} Funguje</b><ul>
+            <li>Junior i Senior od začátku do konce</li><li>Zpětná vazba u každé volby, 5 konců</li>
+            <li>Režim učitele, tisk, offline, dopis rodičům</li><li>Videa: Junior 17 / 17, Senior 10 / 17</li></ul></div>
+          <div class="no"><b>${icon('hourglass')} Zatím ne</b><ul>
+            <li>Senior: 7 videí chybí (kreslené scény)</li><li>Nevyzkoušeno s celou třídou</li>
+            <li>Odborné údaje ověřit s Policií ČR</li><li>Výsledky třídy se nesdílí online</li></ul></div>
+        </div>` },
+
     { notes: '„Engine je univerzální: nový případ je jeden textový soubor. Další: falešný hlas z AI, fake profil, skin za fotku, skupinový chat. Zdarma, offline, bez účtu.“',
       html: () => `
         <div class="p-future">

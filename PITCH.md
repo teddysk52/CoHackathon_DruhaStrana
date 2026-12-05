@@ -14,7 +14,8 @@
 | 3:20–3:55 | A | слайд: hodina 45 min + режим учителя (скрин «Jaký konec jste měli?») | „Učitel nepotřebuje nás. Má režim pro projektor: časovač, konce podle barev, otázky k rozboru, novou situaci na ověření a tlačítko **Dítě se svěřilo**. Když nejde internet, má tištěnou verzi.“ |
 | 3:55–4:25 | A | слайд: Senior + безопасность | „Pro 13–15: falešný profil, mizející zprávy, vydírání, i fotomontáž z AI. Učíme, že platit nepomůže a že **vina není na dítěti**. Žádná AI s dětmi nepíše, nic se neukládá, žádné tváře dětí, žádný explicitní obsah.“ |
 | 4:25–4:50 | B | слайд: největší výzva | „Největší výzva: jak mluvit o groomingu s desetiletými a **nevystrašit je**. Řešení: konce nejsou trest, ale mapa, kde šlo odejít. A pak druhá strana: dítě se nebojí, ale **rozumí**.“ |
-| 4:50–5:00 | A+B | логотип + `116 111` | „Druhá strana. Protože to, co vidíš v chatu, je jen půlka příběhu.“ |
+| 4:50–5:05 | A | слайд: co funguje · co je zatím návrh (задание требует «přiznání omezení») | „Poctivě: obě hry jdou dohrát do konce. Senior má zatím 10 ze 17 videí. A ještě jsme to nezkoušeli s celou třídou, odborné údaje musí ověřit policie.“ |
+| 5:05–5:15 | A+B | логотип + `116 111` | „Druhá strana. Protože to, co vidíš v chatu, je jen půlka příběhu.“ |
 
 ## Что сказать по каждому критерию жюри (если спросят)
 | Критерий (слайд) | Наш ответ |
