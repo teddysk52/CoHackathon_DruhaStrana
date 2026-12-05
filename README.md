@@ -16,6 +16,7 @@ node serve.js
 ## Co je kde
 | | |
 |---|---|
+| [`CLAUDE.md`](CLAUDE.md) | **předávka pro vývoj** (jak to funguje, pravidla, co dělat dál) |
 | [`app/`](app) | aplikace (podrobnosti v [app/README.md](app/README.md)) |
 | [`METODIKA.md`](METODIKA.md) | metodika pro učitele |
 | [`PITCH.md`](PITCH.md) | prezentace pro porotu (živě v aplikaci na `#/pitch`) |
