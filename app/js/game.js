@@ -54,7 +54,7 @@ const Game = (() => {
     const story = STORIES[storyId];
     S = {
       story, run: ++RUNSEQ, found: new Set(), wrong: 0, falseFlags: 0, evidence: 0, reported: false, blocked: false,
-      told: false, paid: false, verified: false, path: [], removed: new Set(), threads: {}, msgs: {}, flagRes: {},
+      told: false, paid: false, verified: false, path: [], removed: new Set(), threads: {}, msgs: {}, msgWith: {}, flagRes: {},
       seq: 0, paused: 0, phoneOn: false, thread: null, app: null, with: null, coach: false, cdEnd: null, cdTimer: null,
       traps: [], ending: null, video: null, free: null, node: null,
       clock: story.clock, date: story.homeDate || '', dayLabel: '', threadDay: {}, threadStart: {}, today: [], moods: [], dayNo: 0, log: [],
@@ -151,7 +151,7 @@ const Game = (() => {
         ${node.line ? `<p>${esc(node.line)}</p>` : ''}
       </div>`;
     sfx('reveal');
-    await waitOrTap(node.ms || (node.line ? 4200 : 3000));
+    await waitOrTap(node.ms || (node.line ? 5200 : 3400));
     if (!alive(run)) return;
     go(node.next);
   }
@@ -302,7 +302,8 @@ const Game = (() => {
     if (S && S.video) { S.video.pause(); S.video.ontimeupdate = null; S.video.onended = null; S.video.remove(); S.video = null; }
   }
 
-  const dur = ln => Math.min(5200, Math.max(1900, 1300 + ln.t.length * 60));
+  // titulky: aby se daly v klidu přečíst (klepnutím se dá přeskočit)
+  const dur = ln => Math.min(6800, Math.max(2800, 1700 + ln.t.length * 75));
 
   function waitOrTap(ms) {
     return new Promise(r => {
@@ -403,16 +404,40 @@ const Game = (() => {
       const m = node.msgs[i];
       if (m.from !== 'me' && m.from !== 'sys') { await typing(m, run); if (!alive(run)) return; }
       else await wait(300);
-      addMsg(m);
+      addMsg(m.shot === 'log' ? logShot(m) : m);
       if (!S.coach && m.from === S.story.villain) {
         S.coach = true; await wait(800); if (!alive(run)) return; await coach();
       }
       if (node.notify && node.notify.after === i) showPNotif(node.notify, run);
-      await wait(m.from === 'me' ? 900 : 1300);
+      // pauza podle délky zprávy, ať se stihne přečíst
+      await wait(m.from === 'me' ? 900 : Math.min(3000, 1200 + (m.text || '').length * 30));
     }
     await gate(run); if (!alive(run)) return;
     if (node.replies) renderChips(node, run);
-    else { await wait(node.hold || 900); await gate(run); if (alive(run)) go(node.next); }
+    else {
+      // konec rozhovoru bez odpovědí: dál až na klepnutí (dřív to přeskočilo samo a nešlo dočíst)
+      await wait(SPEED < 1 ? (node.hold || 900) : 500); await gate(run);
+      if (SPEED >= 1) { await nextChip(run); await gate(run); }
+      if (alive(run)) go(node.next);
+    }
+  }
+  function nextChip(run) {
+    return new Promise(res => {
+      const box = $('#chips'); if (!box || !alive(run)) return res();
+      box.innerHTML = `<button class="chip next-chip"><span class="ct">Dál ›</span></button>`;
+      scrollMsgs();
+      let done = false;
+      const fin = () => { if (done || S.paused > 0) return; done = true; sfx('tap'); clearChips(); res(); };
+      box.onclick = e => { if (e.target.closest('.chip')) fin(); };
+      S.keys = e => { if (e.target.tagName !== 'INPUT' && (e.key === 'Enter' || e.key === ' ' || e.key === '1')) { e.preventDefault(); fin(); } };
+    });
+  }
+  // „screenshoty“ hráčových vlastních zpráv padouchovi z téhle hry (vyděrač ukazuje, co všechno má)
+  function logShot(m) {
+    // 3 nejdelší (nejosobnější) zprávy, v pořadí, jak je psal
+    const rows = (S.log || []).map((x, i) => ({ ...x, i })).filter(x => x.t.length > 6)
+      .sort((a, b) => b.t.length - a.t.length).slice(0, 3).sort((a, b) => a.i - b.i).map(x => ['me', x.t]);
+    return { ...m, shot: rows.length ? { title: 'Tvoje zprávy · uloženo', ic: 'camera', rows } : undefined };
   }
   async function gate(run) { while (S.paused > 0 && alive(run)) await wait(150); }
 
@@ -451,7 +476,11 @@ const Game = (() => {
         const n = e.target.closest('.h-notif');
         if (n && alive(run)) { h.removeEventListener('click', f); sfx('tap'); n.classList.add('open'); setTimeout(res, 380); return; }
         const b = e.target.closest('.h-app'); if (!b || !alive(run)) return;
-        if (b.dataset.app !== target) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); sfx('bad'); return; }
+        if (b.dataset.app !== target) {
+          // appka, kde už nějaký chat je → otevřít staré zprávy
+          if (threadsOf(b.dataset.app).length) { sfx('tap'); openHistory(b.dataset.app); return; }
+          b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); sfx('bad'); return;
+        }
         h.removeEventListener('click', f); sfx('tap'); b.classList.add('open');
         setTimeout(res, 420);
       };
@@ -468,7 +497,7 @@ const Game = (() => {
     $('#pscreen').innerHTML = `
       <div class="chat app-${node.app} ${c.group ? 'group' : ''}" id="chat">
         <div class="c-head">
-          <span class="c-back" aria-hidden="true">${SVG.back}</span>
+          <button class="c-back" id="cback" aria-label="Všechny chaty">${SVG.back}</button>
           <button class="c-who" id="cwho"><span class="c-av">${icon(c.ic, 'av')}${c.status ? '<i class="on-dot"></i>' : ''}</span><span class="c-nm"><b>${esc(c.name)}</b><small>${esc(c.status || (c.group ? c.members : 'kontakt'))}</small></span></button>
           <span class="c-cd" id="cd"></span>
           <button class="c-info" id="cinfo" aria-label="Profil">${SVG.info}</button>
@@ -486,6 +515,7 @@ const Game = (() => {
         <div class="c-tools">${tool('save', 'Uložit')}${tool('block', 'Blokovat')}${tool('report', 'Nahlásit')}${tool('tell', 'Říct')}</div>
       </div>`;
     setChatMode(node);
+    $('#cback').onclick = () => { sfx('tap'); openHistory(); };
     $('#cwho').onclick = () => openProfile(node.with);
     $('#cinfo').onclick = () => openProfile(node.with);
     $('#cin').onsubmit = e => {
@@ -501,7 +531,7 @@ const Game = (() => {
   function setChatMode(node) { $('#chat')?.classList.toggle('danger', !!node.danger); tension(!!node.danger); }
 
   function addMsg(m) {
-    const id = ++S.seq; S.msgs[id] = m; S.threads[S.thread].push(id);
+    const id = ++S.seq; S.msgs[id] = m; S.threads[S.thread].push(id); S.msgWith[id] = S.with;
     const bad = m.from === S.story.villain || (S.story.contacts[m.from] || {}).bad;
     if (bad && m.sig) S.today.push(id);
     if (m.from === 'me' && m.text && S.thread && S.thread.endsWith(':' + S.story.villain)) S.log.push({ day: S.dayNo || 1, t: m.text });
@@ -518,6 +548,7 @@ const Game = (() => {
     let b;
     if (m.item) b = `<div class="b item">${icon(m.item.ic, 'it-ic')}<div><b>${esc(m.item.title)}</b><small>${esc(m.item.sub)}</small></div></div>`;
     else if (m.photo) b = `<div class="b photo ph-${m.photo}"><span>${m.photo === 'selfie' ? '🤳' : '🌸'}</span></div>`;
+    else if (m.shot) b = `<div class="b att shot"><div class="sh-shot"><div class="ss-h">${icon(m.shot.ic || 'chat')}<b>${esc(m.shot.title)}</b></div>${m.shot.rows.map(([w, t]) => `<div class="ss-m ${w === 'me' ? 'me' : ''}">${esc(t)}</div>`).join('')}</div>${m.text ? `<span>${esc(m.text)}</span>` : ''}</div>`;
     else if (m.attach === 'followers') b = `<div class="b att"><div class="fl-grid">${'<i></i>'.repeat(10)}</div><span>${esc(m.text)}</span></div>`;
     else b = `<div class="b">${esc(m.text)}</div>`;
     if (!me) b = b.replace('<div class="b', `<div data-flag="${id}" class="b`);
@@ -525,7 +556,7 @@ const Game = (() => {
     const flag = me ? '' : `<button class="flag ${r ? 'done' : ''}" data-flag="${id}" aria-label="Označit zprávu vlajkou">${icon('flag')}</button>`;
     const c = !me && S.story.contacts[m.from];
     const av = me ? '' : `<span class="m-av">${c ? icon(c.ic) : ''}</span>`;
-    const grp = !me && c && (S.story.contacts[S.with] || {}).group;
+    const grp = !me && c && (S.story.contacts[S.msgWith[id] || S.with] || {}).group;
     const nm = grp ? `<small class="m-nm">${esc(c.name)}</small>` : '';
     return `<div class="m ${me ? 'me' : 'in'} ${r ? (okish ? 'okd' : 'flagged') : ''} ${anim ? 'in-anim' : ''}" data-id="${id}" data-from="${esc(m.from)}">${av}<div class="m-col">${nm}${b}${stamp}</div>${flag}</div>`;
   }
@@ -756,6 +787,36 @@ const Game = (() => {
       if (ch.dataset.close) return sh.close();
       const r = nf.replies[+ch.dataset.i]; sh.close(); sfx('good');
       setTimeout(() => go(r.next), 250);
+    };
+  }
+
+  /* ---------- STARÉ CHATY (šipka zpět v chatu, appky na ploše) ---------- */
+  const threadsOf = app => Object.keys(S.threads).filter(t => S.threads[t].length && (!app || t.split(':')[0] === app));
+  function openHistory(app) {
+    const st = S.story;
+    const list = threadsOf(app).sort((a, b) => S.threads[b].at(-1) - S.threads[a].at(-1));
+    const prev = m => m.text || (m.item && '🎁 ' + m.item.title) || (m.photo && '📷 Fotka') || (m.shot && '📸 Screenshot') || '';
+    const listHTML = () => `<h3>${esc(app ? (st.appNames[app] || appOf(app).l) : 'Chaty')}</h3>
+      <div class="hist-list">${list.map(t => {
+        const [ap, w] = t.split(':'), c = st.contacts[w] || { name: w, ic: 'chat' }, last = S.msgs[S.threads[t].at(-1)];
+        return `<button class="hist-row ${t === S.thread ? 'now' : ''}" data-t="${esc(t)}">
+          <span class="hr-av">${icon(c.ic, 'av')}${appTile(ap, 'hr-app')}</span>
+          <span class="hr-tx"><b>${esc(c.name)}</b><small>${esc((last.from === 'me' ? 'Ty: ' : '') + prev(last))}</small></span>
+        </button>`;
+      }).join('') || '<p class="sh-hint">Zatím tu nic není.</p>'}</div>`;
+    // přepíná se jen obsah .hist-body; hlavička sheetu (křížek) zůstává
+    const sh = sheet(`<div class="hist-body">${listHTML()}</div>`, { cls: 'peek-sheet hist-sheet' });
+    const body = sh.el.querySelector('.hist-body');
+    body.onclick = e => {
+      const f = e.target.closest('[data-flag]'); if (f) return openFlag(+f.dataset.flag);
+      if (e.target.closest('.hist-back')) { sfx('tap'); body.innerHTML = listHTML(); sh.el.scrollTop = 0; return; }
+      const r = e.target.closest('.hist-row'); if (!r) return;
+      const t = r.dataset.t, [ap, w] = t.split(':'), c = st.contacts[w] || { name: w, ic: 'chat' };
+      sfx('tap');
+      body.innerHTML = `
+        <div class="peek-h"><button class="hist-back" aria-label="Zpět na chaty">${SVG.back}</button>${icon(c.ic, 'av')}<b>${esc(c.name)}</b><small>${esc(st.appNames[ap] || appOf(ap).l)}</small></div>
+        <div class="c-msgs peek hist-msgs app-${ap}">${S.threads[t].map(id => msgHTML(id)).join('')}</div>`;
+      sh.el.scrollTop = sh.el.scrollHeight;
     };
   }
 

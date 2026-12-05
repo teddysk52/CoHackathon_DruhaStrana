@@ -296,6 +296,12 @@ a { color: inherit; text-decoration: none; }
 .ph-her { background: linear-gradient(160deg, #ff9a8b, #a86fd6); }
 .ph-selfie { background: linear-gradient(160deg, #4f7bd6, #2b3e6b); }
 .b.att { display: flex; flex-direction: column; gap: 8px; }
+/* screenshot cizího chatu v bublině */
+.sh-shot { display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 12px; background: #000; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); font-size: .86em; min-width: 13em; }
+.ss-h { display: flex; align-items: center; gap: 6px; padding-bottom: 6px; margin-bottom: 2px; border-bottom: 1px solid rgba(255, 255, 255, .1); font-size: .92em; }
+.ss-h .ic { font-size: 1.2em; }
+.ss-m { align-self: flex-start; max-width: 90%; padding: .35em .7em; border-radius: 1em; background: #262626; color: #f4f1ea; }
+.ss-m.me { align-self: flex-end; background: linear-gradient(140deg, #8A3AD6, #D2307A 55%, #F2533F); color: #fff; }
 .fl-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
 .fl-grid i { aspect-ratio: 1; border-radius: 50%; background: linear-gradient(135deg, #666, #333); filter: blur(1px); }
 .m.typing .b { display: flex; gap: 4px; padding: .85em 1em; }
@@ -431,6 +437,25 @@ a { color: inherit; text-decoration: none; }
 .peek-sheet .c-chips { align-items: stretch; padding: 8px 0 0; --acc: var(--mi); --me: var(--mi); --me-tx: #04261a; }
 .peek-sheet .chip { max-width: none; justify-content: center; }
 .peek-sheet .chip .k { display: none; }
+/* staré chaty */
+.hist-sheet .sheet { min-height: 55%; }
+.hist-sheet h3 { margin-bottom: 10px; }
+.hist-list { display: flex; flex-direction: column; gap: 4px; }
+.hist-row { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 16px; text-align: left; background: rgba(255, 255, 255, .04); transition: background .2s; }
+.hist-row:hover { background: rgba(255, 255, 255, .09); }
+.hist-row.now { box-shadow: inset 0 0 0 1.5px var(--line); }
+.hr-av { position: relative; flex: none; }
+.hr-av .av { font-size: 1.5em; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--card2); }
+.hr-av .hr-app { position: absolute; right: -4px; bottom: -4px; width: 1.25em; height: 1.25em; font-size: 1em; border-radius: 30%; }
+.hr-tx { display: flex; flex-direction: column; min-width: 0; }
+.hr-tx small { color: var(--mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hist-back { font-size: 1.3em; color: var(--tx); display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: rgba(255, 255, 255, .08); }
+.peek-h small { color: var(--mu); font-size: .78em; margin-left: auto; }
+.hist-msgs .m { max-width: 92%; }
+.c-back { cursor: pointer; }
+/* „Dál ›“ na konci rozhovoru */
+.chip.next-chip { box-shadow: inset 0 0 0 1.5px var(--acc); animation: nextp 1.6s ease-in-out infinite; }
+@keyframes nextp { 50% { box-shadow: inset 0 0 0 1.5px var(--acc), 0 0 0 5px color-mix(in srgb, var(--acc) 18%, transparent); } }
 
 /* profil */
 .prof { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding-bottom: 6px; }

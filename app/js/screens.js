@@ -33,7 +33,7 @@ const Screens = (() => {
         <div class="end-glow"></div>
         <div class="end-in">
           ${icon(e.ic, 'end-ic')}
-          <small class="kicker">Konec ${e.n} / ${Object.keys(st.endings).length}</small>
+          <small class="kicker">${(n => `Jeden ${n === 4 ? 'ze' : 'z'} ${n} konců`)(Object.keys(st.endings).length)}</small>
           <h1>${esc(e.title)}</h1>
           <p class="end-line">${esc(e.line)}</p>
           <p class="end-sub">${esc((!S.crisis && e.subEarly) || e.sub)}</p>
@@ -139,7 +139,8 @@ const Screens = (() => {
       const k = b.dataset.k, s = SIGNALS[k];
       infoPop(s.ic, s.l, (S.found.has(k) ? '' : 'Tenhle ti utekl. ') + s.why);
     };
-    $('#again').onclick = () => { location.hash = '#/hra/' + st.id; };
+    // stejný hash nevyvolá hashchange → spustit hru ručně
+    $('#again').onclick = () => { const h = '#/hra/' + st.id; if (location.hash === h) route(); else location.hash = h; };
     $('#next').onclick = () => (S.story.secure ? secure(S) : test(S));
   }
 

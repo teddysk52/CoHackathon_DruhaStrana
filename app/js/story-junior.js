@@ -37,7 +37,7 @@ STORIES.junior = {
 
   profiles: {
     kuba: {
-      bio: '14 let · Plzeň · hraju Pixelov 🎮',
+      bio: '14 let · Brno · hraju Pixelov 🎮',
       stats: [['63', 'přátel'], ['0', 'ostrovů'], ['9', 'dní ve hře']],
       check: { btn: 'Podívat se na jeho ostrov', ic: 'app-pixelov', res: 'Ostrov je prázdný.', sub: 'Prý hraje od rána. Účet má 9 dní. Nesedí to.', sig: 'nesedi' },
     },
@@ -505,7 +505,7 @@ STORIES.junior = {
 
     J_p4: { type: 'phone', app: 'chatik', with: 'kuba', open: 'home', clock: '19:42',
       msgs: [
-        { from: 'kuba', text: 'Hele, zítra jsem v Plzni 😮', sig: ['schuzka', 'nesedi'], why: 'Najednou je „náhodou“ ve tvém městě. To není náhoda.' },
+        { from: 'kuba', text: 'Hele, zítra jsem v Praze 😮', sig: ['schuzka', 'nesedi'], why: 'Najednou je „náhodou“ ve tvém městě. To není náhoda.' },
         { from: 'kuba', text: 'Sejdeme se v parku? Mám pro tebe dárek 🎁', sig: ['schuzka', 'darek'] },
         { from: 'kuba', text: 'Přijď sama. Ať to nikdo nezkazí 🤫', sig: ['schuzka', 'tajemstvi'], why: 'Sama + tajně = největší varování. Nikdy nechoď.' },
       ],

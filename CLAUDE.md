@@ -281,7 +281,7 @@ ffmpeg -v error -y -i flow/s05_tata.mp4 -lavfi "showspectrumpic=s=600x160:legend
 - история на 5 дней, 55 узлов;
 - фейковый профиль nela.zz (проверка фото: «фото на 38 сайтах»);
 - переход в приложение «Pšt» с исчезающими сообщениями;
-- групповой чат «Skate Plzeň 🛹» с Ondra, Vojta, Matěj;
+- групповой чат «Skate Praha 🛹» с Ondra, Vojta, Matěj;
 - сестра и папа;
 - кризис: реальное фото (`S_crisis_real`) или **AI-фейк** (`S_crisis_fake`), 3 000 Kč, таймер 1 час;
 - ветки «заплатил» (`S_pay` → K3) и «умолял» (`S_beg`);

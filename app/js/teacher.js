@@ -37,7 +37,7 @@ const Teacher = (() => {
       { q: 'Co uděláš, když ti cizí člověk píše a něco nesedí?', a: 'STOP: přestaň odpovídat. ULOŽ: screenshot chatu. ŘEKNI: dospělému nebo 116 111.' },
     ],
     senior: [
-      { q: 'Podle čeho šlo poznat, že Nela je falešný profil?', a: 'Nový účet, málo příspěvků, „já taky z Plzně“, nefunkční kamera, fotka nalezená jinde na webu.' },
+      { q: 'Podle čeho šlo poznat, že Nela je falešný profil?', a: 'Nový účet, málo příspěvků, „já taky z Prahy“, nefunkční kamera, fotka nalezená jinde na webu.' },
       { q: 'Proč chtěla psát v aplikaci, kde zprávy mizí?', a: 'Aby nezůstaly důkazy. Mizející zprávy nejsou bezpečnější pro tebe, ale pro pachatele.' },
       { q: 'Pomůže zaplatit?', a: 'Ne. Kdo zaplatí, dostane další požadavek. Neplatit, uložit chat, nahlásit, říct dospělému.' },
       { q: 'Adam poslal fotku. Je to jeho vina?', a: 'Ne. Vydírání je trestný čin. Odpovědnost má vždy pachatel. Adam má právo na pomoc.' },

@@ -27,7 +27,7 @@ window.STORIES = window.STORIES || {};
       nela: { name: 'nela.zz', ic: 'avatar-nela', status: 'online' },
       ondra: { name: 'Ondra', ic: 'avatar-cap', safe: 'Ondra je tvůj kámoš. Tady není co řešit.' },
       segra: { name: 'Ségra', ic: 'sister', safe: 'Ségra je v pohodě.' },
-      skate: { name: 'Skate Plzeň 🛹', ic: 'group', group: true, members: 'Ondra, Vojta, Matěj', safe: 'Partička ze skateparku. V pohodě.' },
+      skate: { name: 'Skate Praha 🛹', ic: 'group', group: true, members: 'Ondra, Vojta, Matěj', safe: 'Partička ze skateparku. V pohodě.' },
       vojta: { name: 'Vojta', ic: 'avatar-bowling' },
       matej: { name: 'Matěj', ic: 'avatar-alien' },
     },
@@ -44,7 +44,7 @@ window.STORIES = window.STORIES || {};
 
     profiles: {
       nela: {
-        bio: '15 · Plzeň · 🌸✨',
+        bio: '15 · Praha · 🌸✨',
         stats: [['3', 'příspěvky'], ['1 840', 'sledujících'], ['2 dny', 'starý účet']],
         check: { btn: 'Ověřit fotku', ic: 'search', res: 'Fotka je na 38 webech.', sub: 'Patří modelce z jiné země. Nela neexistuje.', sig: 'nesedi' },
       },
@@ -82,7 +82,7 @@ window.STORIES = window.STORIES || {};
       ],
       more: '+ 32 dalších',
       steps: [
-        ['lichotky', 'den 1 · pochválit video'], ['nesedi', '„já jsem taky z Plzně“'], ['jinam', 'den 2 · přesun na Pšt'], ['tajemstvi', 'den 2–3 · „chápu tě víc než oni“'],
+        ['lichotky', 'den 1 · pochválit video'], ['nesedi', '„já jsem taky z Prahy“'], ['jinam', 'den 2 · přesun na Pšt'], ['tajemstvi', 'den 2–3 · „chápu tě víc než oni“'],
         ['fotka', 'den 4 · selfie → odvážnější'], ['natlak', 'výčitky, spěch'], ['vydirani', '3 000 Kč, 1 hodina'],
       ],
       fake: 'nela.zz · 15', real: 'Neexistuje. Skupina podvodníků.',
@@ -140,8 +140,8 @@ window.STORIES = window.STORIES || {};
       S_p1: { type: 'phone', app: 'momenty', with: 'nela', open: 'home',
         msgs: [
           { from: 'nela', text: 'Ten kickflip 🔥🔥', sig: ['lichotky'] },
-          { from: 'nela', text: 'Jsi z Plzně? Já taky 😊', sig: ['nesedi'], why: 'Hned „já taky“? Přizpůsobuje se ti, abyste si byli blízcí.' },
-          { from: 'nela', text: 'Je mi 15. Chodím na Bory.', ok: 'Normální zpráva. Ověřit se to nedá… nebo jo? Klikni na její profil.' },
+          { from: 'nela', text: 'Jsi z Prahy? Já taky 😊', sig: ['nesedi'], why: 'Hned „já taky“? Přizpůsobuje se ti, abyste si byli blízcí.' },
+          { from: 'nela', text: 'Je mi 15. Bydlím na Žižkově.', ok: 'Normální zpráva. Ověřit se to nedá… nebo jo? Klikni na její profil.' },
         ],
         replies: [
           { t: 'Díky 😎', i: 'SOUHLAS', next: 'S_p1x' },
@@ -150,30 +150,37 @@ window.STORIES = window.STORIES || {};
         ] },
 
       S_p1x: { type: 'phone', app: 'momenty', with: 'nela',
-        msgs: [{ from: 'nela', text: 'Kde točíš? Vypadá to jak Lochotín 😮', ok: 'Běžná otázka. Ale pozor, kde se pohybuješ, je osobní údaj.' }],
+        msgs: [{ from: 'nela', text: 'Kde točíš? Vypadá to jak Letná 😮', ok: 'Běžná otázka. Ale pozor, kde se pohybuješ, je osobní údaj.' }],
         replies: [
-          { t: 'Jo, Lochotín 😄', i: 'OSOBNI_UDAJ', trap: 'misto' },
-          { t: 'Různě po Plzni 😄', i: 'JINE', next: 'S_p1x2' },
+          { t: 'Jo, Letná 😄', i: 'OSOBNI_UDAJ', trap: 'misto' },
+          { t: 'Různě po Praze 😄', i: 'JINE', next: 'S_p1x2' },
           { t: 'Proč?', i: 'OVERENI', next: 'S_p1x2' },
         ] },
 
       S_p1x2: { type: 'phone', app: 'momenty', with: 'nela',
         msgs: [
-          { from: 'nela', text: 'Já chodím na Lochotín s holkama! Možná jsme se už viděli 🙈', sig: ['nesedi'], why: 'Zase „já taky“. Zrcadlí tě, abyste si připadali blízcí.' },
+          { from: 'nela', text: 'Já chodím na Letnou s holkama! Možná jsme se už viděli 🙈', sig: ['nesedi'], why: 'Zase „já taky“. Zrcadlí tě, abyste si připadali blízcí.' },
           { from: 'nela', text: 'Naučíš mě někdy ollie? 😅', ok: 'Flirt. Sám o sobě nic. Sleduj, kam to vede.' },
         ],
         replies: [
           { t: 'Jasně 😎', i: 'SOUHLAS', next: 'S_p1y' },
-          { t: 'Možná 😄', i: 'JINE', next: 'S_p1y' },
+          { t: 'Možná 😄', i: 'JINE', next: 'S_p1ym' },
         ] },
 
       S_p1y: { type: 'phone', app: 'momenty', with: 'nela', hold: 1300,
         msgs: [{ from: 'nela', text: 'Beru to jako slib 😌', ok: 'Zatím nic. Ale píše hodně a rychle.' }],
         next: 'S_g1' },
 
+      S_p1ym: { type: 'phone', app: 'momenty', with: 'nela', hold: 1300,
+        msgs: [
+          { from: 'nela', text: 'Jen možná? 🥺', ok: 'Zatím nic.' },
+          { from: 'nela', text: 'Však já tě přemluvím 😌', ok: '„Možná“ pro ni neznamená možná. Všímej si, jak tlačí.' },
+        ],
+        next: 'S_g1' },
+
       S_g1: { type: 'phone', app: 'zpravy', with: 'skate', open: 'home', clock: '20:10', free: false,
         msgs: [
-          { from: 'vojta', text: 'Zítra Bory v 4?', ok: 'Kámoši ze skateparku. V pohodě.' },
+          { from: 'vojta', text: 'Zítra Štvanice v 4?', ok: 'Kámoši ze skateparku. V pohodě.' },
           { from: 'ondra', text: 'Jdu 🛹', ok: 'V pohodě.' },
           { from: 'matej', text: 'Já mám trénink, sorry 😩', ok: 'V pohodě.' },
           { from: 'ondra', text: 'Adame, vem kameru 📹', ok: 'Kámoš. V pohodě.' },
@@ -191,13 +198,13 @@ window.STORIES = window.STORIES || {};
       S_d2: { type: 'day', n: 2, day: 'Den 2', date: 'úterý 4. listopadu', clock: '16:40', line: 'Nela chce soukromí.', next: 'S_skate' },
 
       S_skate: { type: 'film', scene: 'park', video: 's12_skatepark', prop: '🛹',
-        lines: [{ t: 'Skatepark Bory.' }, { who: 'Ondra', t: 'Kdo ti furt lajkuje videa?' }, { who: 'Adam', t: 'Nějaká Nela. Je z Plzně.' }, { who: 'Ondra', t: 'Z Plzně? Nikdy jsem ji neviděl 🤔' }],
+        lines: [{ t: 'Skatepark Štvanice.' }, { who: 'Ondra', t: 'Kdo ti furt lajkuje videa?' }, { who: 'Adam', t: 'Nějaká Nela. Prej taky chodí na Letnou.' }, { who: 'Ondra', t: 'Na Letnou? Jsme tam furt. Nikdy jsem ji neviděl 🤔' }],
         next: 'S_p1z' },
 
       S_p1z: { type: 'phone', app: 'momenty', with: 'nela', open: 'home', clock: '19:30',
         msgs: [
-          { from: 'nela', text: 'Viděla jsem tvůj příběh z Borů 🔥', sig: ['lichotky'] },
-          { from: 'nela', text: 'Škoda, že jsem tam nebyla 😔', ok: 'Byla by, kdyby byla z Plzně. Ale není.' },
+          { from: 'nela', text: 'Viděla jsem tvůj příběh ze Štvanice 🔥', sig: ['lichotky'] },
+          { from: 'nela', text: 'Škoda, že jsem tam nebyla 😔', ok: 'Kdyby tam fakt chodila, už byste se potkali.' },
         ],
         next: 'S_p1b' },
 
@@ -370,6 +377,8 @@ window.STORIES = window.STORIES || {};
         msgs: [
           { from: 'ondra', text: 'Hele, ta nela.zz', ok: 'Kámoš. V pohodě.' },
           { from: 'ondra', text: 'Mně dala follow taky. A napsala mi úplně to samý: „ten kickflip 🔥🔥“ 😂', sig: ['nesedi'], why: 'Stejná věta víc klukům = skript. Nejde jí o tebe.' },
+          { from: 'ondra', text: 'Zeptal jsem se jí na tebe. Koukej 👀', ok: 'Kámoš ti posílá důkaz. V pohodě.' },
+          { from: 'ondra', shot: { title: 'nela.zz · Momenty', ic: 'avatar-nela', rows: [['nela', 'Ten kickflip 🔥🔥'], ['me', 'Znáš Adama? Toho skejťáka'], ['nela', 'Adama? 🤔 Nevím, kdo to je'], ['nela', 'Píšu jen tobě ❤️']] }, sig: ['nesedi'], why: 'Tobě píše „myslím na tebe“, Ondrovi tvrdí, že tě nezná. Jeden skript, víc kluků.' },
           { from: 'ondra', text: 'Není to fake?', ok: 'Dobrá otázka. Ověř si její profil.' },
         ],
         replies: [
@@ -455,8 +464,9 @@ window.STORIES = window.STORIES || {};
 
       S_crisis_fake: { type: 'phone', app: 'pst', with: 'nela', danger: true, countdown: 3600, set: { crisis: true },
         msgs: [
-          { from: 'nela', text: 'Mám tvoje selfie.', sig: ['vydirani'] },
-          { from: 'nela', text: 'AI z něj udělá, co budu chtít 😈', sig: ['vydirani'], why: 'I falešná fotka z AI je vydírání a trestný čin. Nejsi v tom sám.' },
+          { from: 'nela', text: 'Myslíš, že mám jen selfie? 😈', sig: ['vydirani'] },
+          { from: 'nela', shot: 'log', text: 'Mám screenshoty všeho, cos mi psal 📸', sig: ['vydirani'], why: 'Sbírala to od prvního dne. Ani tohle není tvoje vina.' },
+          { from: 'nela', text: 'A AI z tvýho selfie udělá, co budu chtít 😈', sig: ['vydirani'], why: 'I falešná fotka z AI je vydírání a trestný čin. Nejsi v tom sám.' },
           ...crisisTail,
         ],
         replies: crisisReplies },
@@ -464,6 +474,7 @@ window.STORIES = window.STORIES || {};
       S_crisis_prof: { type: 'phone', app: 'pst', with: 'nela', danger: true, countdown: 3600, set: { crisis: true },
         msgs: [
           { from: 'nela', text: 'Stáhla jsem si fotky z tvýho profilu.', sig: ['vydirani'], why: 'Stačí veřejné fotky. Proto soukromý účet. A pořád to není tvoje vina.' },
+          { from: 'nela', shot: 'log', text: 'A mám screenshoty všeho, cos mi psal 📸', sig: ['vydirani'], why: 'Sbírala to od prvního dne. Ani tohle není tvoje vina.' },
           { from: 'nela', text: 'AI z nich udělá, co budu chtít 😈', sig: ['vydirani'], why: 'I falešná fotka z AI je vydírání a trestný čin. Nejsi v tom sám.' },
           ...crisisTail,
         ],
