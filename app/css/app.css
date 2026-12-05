@@ -1012,7 +1012,8 @@ body.light .pop p { color: var(--mu3); }
 .sa { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sa.back { animation: par-b 26s ease-in-out infinite alternate; }
 .sa.mid { animation: par-m 26s ease-in-out infinite alternate; }
-.sa.front { animation: par-f 26s ease-in-out infinite alternate; filter: drop-shadow(0 -2px 0 color-mix(in srgb, var(--rim) 22%, transparent)); }
+/* bez filter: drop-shadow — na pohyblivé vrstvě přes celou obrazovku se přepočítával každý snímek (lag na telefonu) */
+.sa.front { animation: par-f 26s ease-in-out infinite alternate; }
 @keyframes par-b { from { transform: translateX(-.6%) scale(1.02); } to { transform: translateX(.6%) scale(1.04); } }
 @keyframes par-m { from { transform: translateX(-1.4%) scale(1.03); } to { transform: translateX(1.4%) scale(1.05); } }
 @keyframes par-f { from { transform: translateX(-2.6%) scale(1.05); } to { transform: translateX(2.6%) scale(1.07); } }
@@ -1038,7 +1039,7 @@ body.light .pop p { color: var(--mu3); }
 @keyframes pbuzz { 0%, 40%, 100% { translate: 0 0; } 5%, 15%, 25%, 35% { translate: -4px 0; } 10%, 20%, 30% { translate: 4px 0; } }
 /* částice */
 .sp { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.sp i { position: absolute; bottom: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: color-mix(in srgb, var(--rim) 70%, #fff); opacity: 0; animation: mote var(--d) linear infinite; filter: blur(.5px); }
+.sp i { position: absolute; bottom: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: color-mix(in srgb, var(--rim) 70%, #fff); opacity: 0; animation: mote var(--d) linear infinite; }
 .sp-motes i { background: #9ab8ff; }
 .sp-leaf i { border-radius: 60% 0; background: #c98a4a; width: calc(var(--s) * 3); height: calc(var(--s) * 2); animation-name: leaf; top: -20px; bottom: auto; }
 @keyframes mote { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: .5; } 85% { opacity: .35; } 100% { transform: translate(40px, -95vh); opacity: 0; } }
@@ -1047,7 +1048,8 @@ body.light .pop p { color: var(--mu3); }
 
 /* přechod mezi scénami: z černé, jako střih ve filmu */
 .film-media > .scene { animation: kb 22s ease-in-out infinite alternate, scin 1.1s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes scin { from { opacity: 0; filter: brightness(.2) blur(6px); } to { opacity: 1; filter: none; } }
+/* jen opacity: animovaný filter (blur) přes celou scénu dělal sekání při každém střihu */
+@keyframes scin { from { opacity: 0; } to { opacity: 1; } }
 .hud-b svg { width: 19px; height: 19px; }
 
 /* =================== START =================== */
