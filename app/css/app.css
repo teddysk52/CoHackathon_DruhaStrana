@@ -538,6 +538,10 @@ a { color: inherit; text-decoration: none; }
 .bdg .ic { font-size: 20px; filter: grayscale(1); opacity: .5; }
 .bdg.on { color: var(--tx); background: rgba(244, 241, 234, .06); }
 .bdg.on .ic { filter: none; opacity: 1; }
+/* odznaky jako mřížka: 4 v řadě, na úzkém displeji 2 × 2 (dřív se zalomily 3 + 1) */
+.badges { display: grid; grid-template-columns: repeat(4, auto); }
+.bdg { justify-content: center; }
+@media (max-width: 520px) { .badges { grid-template-columns: repeat(2, 1fr); width: min(320px, 100%); } }
 
 /* =================== DRUHÁ STRANA =================== */
 .rv { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 20px; background: radial-gradient(80% 60% at 50% 40%, #121a26, #050507 75%); overflow: hidden; }
@@ -630,6 +634,17 @@ a { color: inherit; text-decoration: none; }
 .pg-btns { display: flex; justify-content: space-between; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
 .pg-btns .btn.big { margin-left: auto; }
 @media (max-width: 560px) { .pg-btns { flex-direction: column-reverse; } .pg-btns .btn { width: 100%; justify-content: center; margin-left: 0; } }
+/* JEDNA MŘÍŽKA pro stránky po hře: jeden sloupec, nadpis, obsah i tlačítka na stejných hranách
+   (dřív: nadpis vlevo, obsah užší a na střed, tlačítko vpravo — nic nelícovalo) */
+.pg-in { width: min(680px, 100%); }
+.pg.mis .pg-in { width: min(900px, 100%); }   /* domácí mise má 2 sloupce */
+.pg-h { margin: 26px 0 16px; }
+.pg-dots + .pg-h { margin-top: 8px; }
+.pg-btns { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+.pg-btns > span:first-child:empty { display: none; }
+.pg-btns > .btn { width: 100%; justify-content: center; margin: 0; }
+.pg-btns > .btn:only-child, .pg-btns > span:first-child:empty + .btn { grid-column: 1 / -1; }
+@media (max-width: 560px) { .pg-btns { grid-template-columns: 1fr; } .pg-btns > .btn.big { order: -1; } }
 
 /* zabezpeč telefon */
 .sec-phone { width: min(460px, 100%); margin: 8px auto 0; border-radius: var(--r-xl); background: #0B0A0F; box-shadow: 0 0 0 8px #18161D, 0 0 0 9px #2C2933, 0 30px 80px rgba(0, 0, 0, .5); padding: 22px 16px 16px; }
@@ -699,6 +714,19 @@ a { color: inherit; text-decoration: none; }
 .tres-row div { padding: 18px 26px; border-radius: var(--r-m); background: var(--card); }
 .tres-row b { display: block; font-size: 38px; font-weight: 700; letter-spacing: -.04em; }
 .tres-row small { color: var(--mu); }
+/* mřížka: telefon, karta i výsledky na plnou šířku sloupce */
+.sec-phone { width: 100%; margin: 10px 0 0; }
+.pg.tst .t-stage { padding: 0; place-items: stretch; align-content: center; }
+.pg.tst .tcard { width: 100%; }
+.pg.tst .t-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pg.tst .tbtn { justify-content: center; }
+.pg.tst .tres { align-items: stretch; }
+.pg.tst .tres-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pg.tst .tres-row div { padding: 20px 16px; }
+.pg.tst .tres .btn { align-self: center; }
+.pg.tst .tfb { width: 100%; }
+/* cesta na úzkém displeji: menší zastávky, ať je vidět i konec */
+@media (max-width: 560px) { .mst { min-width: 78px; font-size: 11.5px; } .mst .mst-ic { font-size: 28px; } .mst.fin .mst-ic { font-size: 34px; } }
 
 /* pomoc */
 .big-msg { font-size: clamp(20px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.02em; color: var(--mi); margin-bottom: 18px; }

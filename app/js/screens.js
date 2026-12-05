@@ -133,6 +133,8 @@ const Screens = (() => {
           <button class="btn big" id="next">${S.story.secure ? 'Zabezpeč telefon →' : 'Nová situace →'}</button>
         </div>
       </div></div>`;
+    // dlouhá cesta na mobilu: odscrollovat na konec, ať je vidět koncovka
+    requestAnimationFrame(() => { const m = $('.metro'); if (m) m.scrollLeft = m.scrollWidth; });
     $('.fl-sum').onclick = ev => {
       const b = ev.target.closest('.fs'); if (!b) return;
       const k = b.dataset.k, s = SIGNALS[k];
