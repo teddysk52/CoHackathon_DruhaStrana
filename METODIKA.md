@@ -73,7 +73,7 @@ Metodika je řazená podle 10 otázek, na které má odpovědět. Stejný obsah 
 **Návod ke spuštění (10 minut předem)**
 1. Na počítači s projektorem otevřete web hry a klikněte na **Pro učitele**.
 2. Nahoře zvolte **Junior** nebo **Senior**.
-3. Klikněte na **Offline**: videa se uloží do zařízení (pro slabou Wi-Fi).
+3. Klikněte na **Offline**: videa se uloží do **vašeho** zařízení (pro projektor, když spadne Wi-Fi). Zařízení dětí to nepřipraví, viz níže.
 4. Zkuste QR kód na svém mobilu: otevře se úvodní obrazovka hry.
 5. Vytiskněte zálohu (`Tisk`) a přečtěte si **Protokol: dítě se svěřilo** (kap. 7).
 
@@ -82,7 +82,10 @@ Metodika je řazená podle 10 otázek, na které má odpovědět. Stejný obsah 
 **Dostupnost po akci a internet**
 - Hra zůstává **zdarma a veřejně** na webu i po hackathonu: https://teddysk52.github.io/CoHackathon_DruhaStrana/
 - Kód je veřejný (github.com/teddysk52/CoHackathon_DruhaStrana). Škola si může hru spustit i z vlastního počítače nebo serveru, nic dalšího nepotřebuje.
-- **Internet** je potřeba jen pro první načtení. Potom hra běží offline (po kliknutí na **Offline** včetně videí).
+- **Internet** je potřeba jen pro první otevření na každém zařízení. Potom hra běží i offline.
+- **Jak to funguje:** při prvním otevření si prohlížeč uloží celou hru (texty, příběhy, ovládání). Videa se ukládají, až když se přehrají. Tlačítko **Offline** stáhne všechna videa najednou, ale jen na zařízení, kde ho zmáčknete.
+- **Pro děti to znamená:** ať hru otevřou na začátku hodiny, dokud Wi-Fi jede. Když pak Wi-Fi spadne, hra jde dohrát celá. Videa, která dítě ještě nevidělo, nahradí kreslená scéna.
+- V anonymním okně prohlížeče se nic neukládá, offline tam nefunguje.
 - **Úplný výpadek techniky:** tištěná varianta (kap. 7).
 
 ## 4. Co mám dělat a říkat?
@@ -143,7 +146,7 @@ V režimu učitele je hodina rozdělená do 6 kroků. U každého kroku je dole 
 
 | problém | co udělat |
 |---|---|
-| Nejde Wi-Fi | Hra běží offline, pokud jste předem klikli na **Offline** a děti ji jednou otevřely. Jinak tištěná varianta. |
+| Nejde Wi-Fi | Kdo už hru otevřel, dohraje ji (místo nestažených videí kreslené scény). Projektor jede, pokud jste předem klikli na **Offline**. Kdo hru ještě neotevřel: dvojice s kamarádem, nebo tištěná varianta. |
 | Dítě nemá telefon | Hraje ve dvojici (kap. 2) nebo na školním tabletu / počítači. |
 | Nejede video | Hra sama ukáže kreslenou scénu, příběh pokračuje. |
 | Hra se zasekne | Obnovit stránku. Hra začne znovu od začátku, trvá to ~10 minut. |
@@ -188,14 +191,14 @@ Aktivita nikdy nevyžaduje sdílení vlastních zážitků. Děti mluví jen o f
 - **Označí běžnou zprávu** (máma, kamarádka): „V pohodě. Ne každá zpráva je nebezpečná.“ Učíme rozlišovat, ne se bát všech.
 - **Napíše osobní údaj** (škola, adresa, telefon): obrazovka zamrzne: „STOP. Kuba teď ví, kam chodíš. Tady se nic neodeslalo.“
 - **Smaže chat** (Senior): „STOP. Smazal jsi důkazy.“
-- **Zaplatí vyděrači** (Senior): vyděrač chce víc → „Placení nikdy nepomůže.“
+- **Zaplatí vyděrači** (Senior): vyděrač chce víc → „Platba nikdy nepomůže, chtějí víc.“
 
 | Konec | Barva | Co znamená | Klíčová věta pro rozbor |
 |---|---|---|---|
 | HRDINKA / HRDINA | zelená | řeklo to dospělému / zavolalo 116 111 | „Říct to není prásknutí.“ |
 | ODMÍTLA / ODMÍTL | mátová | hned řeklo „ne“, padouch se stáhl | „Odmítnout je silné. Ale on píše dalším, řekni to.“ |
 | NAPŮL | žlutá | odešlo nebo zablokovalo, ale nikomu nic neřeklo | „Odejít je dobře. Říct je líp.“ |
-| NA POSLEDNÍ CHVÍLI / ZAPLATIL | oranžová | uteklo na poslední chvíli / zaplatilo | „Příště to řekni dřív.“ / „Placení nepomůže.“ |
+| NA POSLEDNÍ CHVÍLI / ZAPLATIL | oranžová | uteklo na poslední chvíli / zaplatilo | „Příště to řekni dřív.“ / „Platba nikdy nepomůže, chtějí víc.“ |
 | TMA / SÁM | korálová | šlo s cizím / zůstalo s tím samo | „Tohle se nemuselo stát. Na každém kroku šlo odejít.“ |
 
 Konec **TMA** nic neukazuje: jen černá obrazovka a věta. Žádné násilí, žádné strašení. Hned následuje cesta zpět a pomoc.
@@ -243,12 +246,12 @@ Konec **TMA** nic neukazuje: jen černá obrazovka a věta. Žádné násilí, �
 | Bez explicitního obsahu | Fotky se nikdy nezobrazují (jen rozmazaná dlaždice / zámek). Násilí se neukazuje (konec TMA = černá obrazovka). Tváře dětí nejsou ve videu nikdy vidět. |
 | Bez strašení a bez obviňování oběti | Konce nejsou trest, ale mapa, kde šlo odejít. Opakovaně: „Není to tvoje vina.“ |
 | Prevence × pomoc po incidentu | Junior = prevence. Senior = i co dělat, když už vydírání nastalo. |
-| Důkazy | „Ulož chat a profil. Fotky nikdy nepřeposílej.“ Postup ke konzultaci s mentorem Policie ČR. |
+| Důkazy | „Ulož chat a profil. Fotky nikdy nepřeposílej.“ Postup zkonzultován s mentorem Policie ČR (Co-hackathon Plzeň 2026). |
 | Výpadek techniky | Offline režim + tištěná varianta. |
 
 ## Příloha B. Zdroje, licence, využití AI
 
-**Odborné informace (před odevzdáním ověřit s mentorem):**
+**Odborné informace (zkonzultováno s mentorem Policie ČR, 5. 12. 2026):**
 - Linka bezpečí: 116 111 (zdarma, nonstop), Rodičovská linka 606 021 021, linkabezpeci.cz
 - e-Bezpečí (Univerzita Palackého v Olomouci): e-bezpeci.cz, poradna
 - Policie ČR: 158, tísňová linka 112
@@ -268,7 +271,7 @@ Konec **TMA** nic neukazuje: jen černá obrazovka a věta. Žádné násilí, �
 
 **Omezení prototypu**
 - Hra ještě **nebyla vyzkoušena ve škole** s celou třídou. Testovali ji zatím členové týmu a první testeři.
-- Odborné údaje (telefonní linky, paragrafy, postup s důkazy) je třeba **ověřit s mentorem Policie ČR**. Ocenění v soutěži neznamená schválení materiálu Policií ČR.
+- Odborné údaje (telefonní linky, paragrafy, postup s důkazy, odborné věty ve hře) jsme **zkonzultovali s mentorem Policie ČR** a podle něj upravili. Konzultace ani ocenění v soutěži **neznamená schválení materiálu Policií ČR**.
 - Před použitím ve školách je potřeba odborné a metodické posouzení a pilotní ověření.
 - Volný text dítěte se vyhodnocuje jednoduchými pravidly, ne porozuměním. Neobvyklou odpověď může hra pochopit špatně.
 - Učitel nevidí výsledky jednotlivých dětí (záměrně: nic se neodesílá). Konce sčítá zvednutím ruky.

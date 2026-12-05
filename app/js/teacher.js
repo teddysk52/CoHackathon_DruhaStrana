@@ -45,7 +45,7 @@ const Teacher = (() => {
     senior: [
       { q: 'Podle čeho šlo poznat, že Nela je falešný profil?', a: 'Nový účet, málo příspěvků, „já taky z Prahy“, nefunkční kamera, fotka nalezená jinde na webu.' },
       { q: 'Proč chtěla psát v aplikaci, kde zprávy mizí?', a: 'Aby nezůstaly důkazy. Mizející zprávy nejsou bezpečnější pro tebe, ale pro pachatele.' },
-      { q: 'Pomůže zaplatit?', a: 'Ne. Kdo zaplatí, dostane další požadavek. Neplatit, uložit chat, nahlásit, říct dospělému.' },
+      { q: 'Pomůže zaplatit?', a: 'Ne. Platba nikdy nepomůže, chtějí víc. Neplatit, uložit chat, nahlásit, říct dospělému.' },
       { q: 'Adam poslal fotku. Je to jeho vina?', a: 'Ne. Vydírání je trestný čin. Odpovědnost má vždy pachatel. Adam má právo na pomoc.' },
       { q: 'Co dělat s fotkou, kterou ti někdo pošle?', a: 'Neukládat, nekopírovat, nepřeposílat. Ulož jen chat a profil. Řekni to dospělému.' },
     ],
@@ -67,7 +67,7 @@ const Teacher = (() => {
     { ic: 'save', q: 'Co si mám připravit?', a: [
       '<b>Pomůcky:</b> počítač + projektor, mobil / tablet pro každé dítě (nebo dvojici), sluchátka, tištěná záloha (Tisk).',
       '<b>Týden předem:</b> pošlete rodičům <b>Dopis rodičům</b> (Word, tlačítko nahoře).',
-      '<b>Spuštění:</b> Pro učitele → Junior / Senior → Offline → vyzkoušet QR na svém mobilu.',
+      '<b>Spuštění:</b> Pro učitele → Junior / Senior → Offline (stáhne videa jen do tohoto počítače) → vyzkoušet QR na svém mobilu.',
       '<b>Náklady:</b> 0 Kč. Bez instalace, bez účtu, nic se neodesílá.',
       '<b>Po akci:</b> hra zůstává zdarma na webu, kód je veřejný. Internet jen pro první načtení, pak offline. Při výpadku tištěná varianta.'] },
     { ic: 'chat', q: 'Co mám dělat a říkat?', a: [
@@ -82,7 +82,7 @@ const Teacher = (() => {
       '<b>Zadání:</b> „Jste Anna / Adam. Hledejte zprávy, které nesedí, a rozhodujte. Na konci uvidíte, kdo byl na druhé straně.“',
       '<b>Ovládání:</b> 🚩 vedle zprávy = označit signál · odpověď klepnutím nebo vlastní text · <b>Dál ›</b> = vlastní tempo · ← v chatu = staré chaty · dole Uložit / Blokovat / Nahlásit / Říct.'] },
     { ic: 'siren', q: 'Co dělat, když se něco pokazí?', a: [
-      '<b>Nejde Wi-Fi:</b> Offline (stáhnout předem) nebo Tisk: rozhodovací karty, třída hlasuje rukou.',
+      '<b>Nejde Wi-Fi:</b> kdo hru už otevřel, dohraje ji (místo videí kreslené scény). Proto ať ji děti otevřou hned na začátku. Kdo ne: dvojice nebo Tisk.',
       '<b>Nemá telefon:</b> dvojice nebo školní tablet. <b>Nejede video:</b> hra ukáže kreslenou scénu sama. <b>Zasekne se:</b> obnovit stránku.',
       '<b>Skončí dřív:</b> jiná cesta a jiný konec → Zabezpeč telefon → karta Moje 3 vlajky.',
       '<b>Rozrušené dítě:</b> pauza, klidné místo, nemusí dohrát. <b>Svěří se:</b> tlačítko Dítě se svěřilo.'] },

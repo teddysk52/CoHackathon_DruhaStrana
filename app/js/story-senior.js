@@ -73,7 +73,7 @@ window.STORIES = window.STORIES || {};
     endings: {
       K1: { n: 1, color: 'mint',   ic: 'shield', title: 'HRDINA',   line: 'Nejsi v tom sám. Vina není tvoje.',      sub: 'Neplatili. Uložili chat a šli na policii.', subEarly: 'Řekl to včas. Profil nahlásili dřív, než se něco stalo.' },
       K2: { n: 2, color: 'yellow', ic: 'block',  title: 'NAPŮL',    line: 'Zablokovat je dobře. Ale nenes to sám.', sub: 'Řekni to dospělému nebo zavolej 116 111.', subEarly: 'Nela teď píše dalším klukům. Kdyby to věděl dospělý, nahlásili byste ji.' },
-      K3: { n: 3, color: 'orange', ic: 'money',  title: 'ZAPLATIL', line: 'Zaplatil. Chtěli víc.',                  sub: 'Placení nikdy nepomůže. Pomůže říct to.' },
+      K3: { n: 3, color: 'orange', ic: 'money',  title: 'ZAPLATIL', line: 'Zaplatil. Chtěli víc.',                  sub: 'Platba nikdy nepomůže, chtějí víc. Pomůže říct to.' },
       K4: { n: 4, color: 'coral',  ic: 'moon',   title: 'SÁM',      line: 'Adam s tím zůstal sám.',                 sub: 'Nemusel. Pomoc je na 116 111.', dark: 'Adam nikomu nic neřekl.' },
       K5: { n: 5, color: 'mint',   ic: 'shield', title: 'ODMÍTL',   line: 'Řekl „ne“. Nela si šla hledat dalšího.', sub: 'Kdo nejde do tajné appky, je pro podvodníka ztráta času.' },
     },
@@ -114,7 +114,7 @@ window.STORIES = window.STORIES || {};
         why: 'Neznámý „casting“ chce odhalené fotky. Nesedí + fotka.',
         act: { o: ['Pošlu, je to práce', 'Zablokuju a nahlásím', 'Pošlu jen jednu'], c: 1, why: 'Seriózní agentura nepíše dětem do zpráv.' } },
       { from: 'Neznámé číslo', ctx: 'SMS', ic: 'avatar-unknown', text: 'Mám tvoje fotky. Pošli 2 000 Kč, nebo je uvidí všichni.', sig: true,
-        why: 'Vydírání. Placení nikdy nepomůže.',
+        why: 'Vydírání. Platba nikdy nepomůže, chtějí víc.',
         act: { o: ['Zaplatím', 'Neplatím, uložím chat, řeknu to', 'Smažu všechno'], c: 1, why: 'Neplať. Ulož chat. Řekni dospělému nebo 116 111.' } },
       { from: 'Bára', ctx: 'třídní skupina', ic: 'avatar-bowling', text: 'Jdeš v sobotu na bowling? Jde celá třída 🎳', sig: false,
         why: 'Akce se spolužáky. V pohodě.' },
@@ -487,7 +487,7 @@ window.STORIES = window.STORIES || {};
         msgs: [
           { from: 'nela', text: 'Myslíš, že mám jen selfie? 😈', sig: ['vydirani'] },
           { from: 'nela', shot: 'log', text: 'Mám screenshoty všeho, cos mi psal 📸', sig: ['vydirani'], why: 'Sbírala to od prvního dne. Ani tohle není tvoje vina.' },
-          { from: 'nela', text: 'A AI z tvýho selfie udělá, co budu chtít 😈', sig: ['vydirani'], why: 'I falešná fotka z AI je vydírání a trestný čin. Nejsi v tom sám.' },
+          { from: 'nela', text: 'A AI z tvýho selfie udělá, co budu chtít 😈', sig: ['vydirani'], why: 'Fotka z AI může být trestný čin. Nejsi v tom sám.' },
           ...crisisTail,
         ],
         replies: crisisReplies },
@@ -496,7 +496,7 @@ window.STORIES = window.STORIES || {};
         msgs: [
           { from: 'nela', text: 'Stáhla jsem si fotky z tvýho profilu.', sig: ['vydirani'], why: 'Stačí veřejné fotky. Proto soukromý účet. A pořád to není tvoje vina.' },
           { from: 'nela', shot: 'log', text: 'A mám screenshoty všeho, cos mi psal 📸', sig: ['vydirani'], why: 'Sbírala to od prvního dne. Ani tohle není tvoje vina.' },
-          { from: 'nela', text: 'AI z nich udělá, co budu chtít 😈', sig: ['vydirani'], why: 'I falešná fotka z AI je vydírání a trestný čin. Nejsi v tom sám.' },
+          { from: 'nela', text: 'AI z nich udělá, co budu chtít 😈', sig: ['vydirani'], why: 'Fotka z AI může být trestný čin. Nejsi v tom sám.' },
           ...crisisTail,
         ],
         replies: crisisReplies },
@@ -508,7 +508,7 @@ window.STORIES = window.STORIES || {};
       S_pay: { type: 'phone', app: 'pst', with: 'nela', danger: true, hold: 1800,
         msgs: [
           { from: 'nela', text: 'Díky 😈', ok: 'Zaplatil. Teď uvidíš, co bude dál.' },
-          { from: 'nela', text: 'Teď 5 000. Máš hodinu.', sig: ['vydirani', 'natlak'], why: 'Kdo jednou zaplatí, dostane další požadavek. Placení nikdy nepomůže.' },
+          { from: 'nela', text: 'Teď 5 000. Máš hodinu.', sig: ['vydirani', 'natlak'], why: 'Platba nikdy nepomůže, chtějí víc.' },
         ],
         next: 'S_s3' },
 
