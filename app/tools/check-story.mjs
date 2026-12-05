@@ -33,7 +33,9 @@ for (const st of Object.values(globalThis.STORIES)) {
   const ids = new Set(Object.keys(st.nodes)), ends = new Set(Object.keys(st.endings || {}));
   const reached = new Set([st.start]);
   const go = (from, n) => {
-    const list = typeof n === 'function' ? [n({ paid: true, told: true }), n({ paid: false, told: false })] : [n];
+    // funkce zkusíme se všemi příznaky zapnutými i vypnutými (paid, told, crisis, selfie, blocked…)
+    const all = v => new Proxy({}, { get: () => v });
+    const list = typeof n === 'function' ? [n(all(true)), n(all(false))] : [n];
     for (const x of list) {
       if (!ids.has(x) && !ends.has(x)) err(`${from} → „${x}“ neexistuje`);
       else reached.add(x);

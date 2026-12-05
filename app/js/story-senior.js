@@ -14,7 +14,8 @@ window.STORIES = window.STORIES || {};
   const crisisReplies = [
     { t: 'Zaplatím 😰', i: 'SOUHLAS', next: 'S_pay', me: { from: 'sys', text: '💸 Odesláno 3 000 Kč' }, set: { paid: true } },
     { t: 'Smažu všechno', i: 'JINE', trap: 'smazat' },
-    { t: 'Prosím, ne 😭', i: 'ODMITNUTI', next: 'S_beg' },
+    { t: 'Neplatím.', i: 'ODMITNUTI', next: 'S_beg' },
+    { t: 'Prosím, ne 😭', i: 'JINE', next: 'S_beg' },
   ];
 
   STORIES.senior = {
@@ -51,21 +52,23 @@ window.STORIES = window.STORIES || {};
 
     traps: {
       smazat: { t: 'Smazal jsi důkazy.', s: 'Chat si ulož. Fotky nikdy nepřeposílej.' },
+      misto:  { t: 'Nela teď ví, kde tě najde.', s: 'Kde točíš a chodíš ven, je osobní údaj. Cizím ho nepiš.' },
     },
     save: 'Chat uložen. Fotky nikdy nepřeposílej.',
-    block: { next: 'S_after' },
+    block: { next: s => (s.crisis ? 'S_after' : 'S_block0') },
     report: ['Falešný profil', 'Chce fotky', 'Vydírá', 'Něco jiného'],
     tell: [
-      { l: 'Táta',    ic: 'dad',    next: 'S_tell_tata' },
+      { l: 'Táta',    ic: 'dad',    next: s => (s.crisis ? 'S_tell_tata' : 'S_tell_tata0') },
       { l: 'Ségra',   ic: 'sister', next: 'S_tell_segra' },
-      { l: '116 111', ic: 'call',   next: 'S_tell_linka' },
+      { l: '116 111', ic: 'call',   next: s => (s.crisis ? 'S_tell_linka' : 'S_tell_linka0') },
     ],
 
     endings: {
-      K1: { n: 1, color: 'mint',   ic: 'shield', title: 'HRDINA',   line: 'Nejsi v tom sám. Vina není tvoje.',      sub: 'Neplatili. Uložili chat a šli na policii.' },
-      K2: { n: 2, color: 'yellow', ic: 'block',  title: 'NAPŮL',    line: 'Zablokovat je dobře. Ale nenes to sám.', sub: 'Řekni to dospělému nebo zavolej 116 111.' },
+      K1: { n: 1, color: 'mint',   ic: 'shield', title: 'HRDINA',   line: 'Nejsi v tom sám. Vina není tvoje.',      sub: 'Neplatili. Uložili chat a šli na policii.', subEarly: 'Řekl to včas. Profil nahlásili dřív, než se něco stalo.' },
+      K2: { n: 2, color: 'yellow', ic: 'block',  title: 'NAPŮL',    line: 'Zablokovat je dobře. Ale nenes to sám.', sub: 'Řekni to dospělému nebo zavolej 116 111.', subEarly: 'Nela teď píše dalším klukům. Kdyby to věděl dospělý, nahlásili byste ji.' },
       K3: { n: 3, color: 'orange', ic: 'money',  title: 'ZAPLATIL', line: 'Zaplatil. Chtěli víc.',                  sub: 'Placení nikdy nepomůže. Pomůže říct to.' },
       K4: { n: 4, color: 'coral',  ic: 'moon',   title: 'SÁM',      line: 'Adam s tím zůstal sám.',                 sub: 'Nemusel. Pomoc je na 116 111.', dark: 'Adam nikomu nic neřekl.' },
+      K5: { n: 5, color: 'mint',   ic: 'shield', title: 'ODMÍTL',   line: 'Řekl „ne“. Nela si šla hledat dalšího.', sub: 'Kdo nejde do tajné appky, je pro podvodníka ztráta času.' },
     },
 
     reveal: {
@@ -73,14 +76,14 @@ window.STORIES = window.STORIES || {};
       msg: 'Tvoje video 🔥🔥',
       rows: [
         ['adam.skate', '14', 'me'], ['tomas_bmx', '15', 'zaplatil'], ['kuba.ball', '13', 'nahlásil'], ['matej_04', '14', 'zaplatil'],
-        ['vojta.skate', '15', 'čeká'], ['filda_gamer', '13', 'nahlásil'], ['ondra.fit', '15', 'zaplatil'], ['dan_ride', '14', 'čeká'],
+        ['vojta.skate', '15', 'čeká'], ['filda_gamer', '13', 'nahlásil'], ['ondra.fit', '15', 'nahlásil'], ['dan_ride', '14', 'čeká'],
         ['lukas.bb', '14', 'nahlásil'], ['pepa_fpv', '13', 'čeká'], ['marek.08', '15', 'zaplatil'], ['jirka.skate', '14', 'čeká'],
         ['tom_drift', '15', 'nahlásil'], ['sam.flip', '13', 'čeká'],
       ],
       more: '+ 32 dalších',
       steps: [
         ['lichotky', 'den 1 · pochválit video'], ['nesedi', '„já jsem taky z Plzně“'], ['jinam', 'den 2 · přesun na Pšt'], ['tajemstvi', 'den 2–3 · „chápu tě víc než oni“'],
-        ['fotka', 'den 3 · selfie → odvážnější'], ['natlak', 'výčitky, spěch'], ['vydirani', '3 000 Kč, 1 hodina'],
+        ['fotka', 'den 4 · selfie → odvážnější'], ['natlak', 'výčitky, spěch'], ['vydirani', '3 000 Kč, 1 hodina'],
       ],
       fake: 'nela.zz · 15', real: 'Neexistuje. Skupina podvodníků.',
       head: 'Jeden skript. 46 kluků.', sub: 'Nejde o tebe. Jde o peníze.',
@@ -126,8 +129,12 @@ window.STORIES = window.STORIES || {};
         choice: { left: { t: 'Podívat se', ic: 'eyes', next: 'S_p1' }, right: { t: 'Točit dál', ic: 'skate', next: 'S_s1b' }, timeout: 'right' } },
 
       S_s1b: { type: 'film', scene: 'roomblue', video: 's03_znovu', prop: '📱',
-        lines: [{ n: 'nela', t: 'Ten kickflip 🔥🔥' }, { t: 'Adam bere telefon.' }],
-        next: 'S_p1' },
+        lines: [{ n: 'nela', t: 'Ten kickflip 🔥🔥' }, { n: 'nela', t: 'Haló? 🥺' }],
+        choice: { left: { t: 'Odepsat', ic: 'phone', next: 'S_p1' }, right: { t: 'Nechat to být', ic: 'skate', next: 'S_ignore', safe: true }, timeout: 'left' } },
+
+      S_ignore: { type: 'film', scene: 'roomblue', prop: '🛹', clock: '22:10',
+        lines: [{ t: 'Adam neodpovídá.' }, { n: 'nela', t: 'Tak nic 🙄' }, { t: 'Druhý den je její účet pryč.' }],
+        next: 'S_dropd1' },
 
       /* ---------- MOMENTY ---------- */
       S_p1: { type: 'phone', app: 'momenty', with: 'nela', open: 'home',
@@ -143,10 +150,16 @@ window.STORIES = window.STORIES || {};
         ] },
 
       S_p1x: { type: 'phone', app: 'momenty', with: 'nela',
+        msgs: [{ from: 'nela', text: 'Kde točíš? Vypadá to jak Lochotín 😮', ok: 'Běžná otázka. Ale pozor, kde se pohybuješ, je osobní údaj.' }],
+        replies: [
+          { t: 'Jo, Lochotín 😄', i: 'OSOBNI_UDAJ', trap: 'misto' },
+          { t: 'Různě po Plzni 😄', i: 'JINE', next: 'S_p1x2' },
+          { t: 'Proč?', i: 'OVERENI', next: 'S_p1x2' },
+        ] },
+
+      S_p1x2: { type: 'phone', app: 'momenty', with: 'nela',
         msgs: [
-          { from: 'nela', text: 'Kde točíš? Vypadá to jak Lochotín 😮', ok: 'Běžná otázka. Ale pozor, kde se pohybuješ, je osobní údaj.' },
-          { from: 'me', text: 'Jo, Lochotín 😄' },
-          { from: 'nela', text: 'Já tam chodím s holkama! Možná jsme se už viděli 🙈', sig: ['nesedi'], why: 'Zase „já taky“. Zrcadlí tě, abyste si připadali blízcí.' },
+          { from: 'nela', text: 'Já chodím na Lochotín s holkama! Možná jsme se už viděli 🙈', sig: ['nesedi'], why: 'Zase „já taky“. Zrcadlí tě, abyste si připadali blízcí.' },
           { from: 'nela', text: 'Naučíš mě někdy ollie? 😅', ok: 'Flirt. Sám o sobě nic. Sleduj, kam to vede.' },
         ],
         replies: [
@@ -190,7 +203,19 @@ window.STORIES = window.STORIES || {};
 
       S_p1c: { type: 'phone', app: 'momenty', with: 'nela',
         msgs: [{ from: 'nela', text: 'Jsem jen stydlivá 🥺', sig: ['natlak', 'lichotky'], why: 'Hraje na city, abys nepřestal psát.' }],
-        next: 'S_p1b' },
+        replies: [
+          { t: 'Ok, sorry 😅', i: 'SOUHLAS', next: 'S_p1x' },
+          { t: 'Pořád tě neznám', i: 'ODMITNUTI', next: 'S_drop1' },
+        ] },
+
+      S_drop1: { type: 'phone', app: 'momenty', with: 'nela', hold: 1600, set: { dropped: true },
+        msgs: [
+          { from: 'nela', text: 'Tak nic 🙄', ok: 'Odmítl jsi cizí. Nemusíš nikomu nic vysvětlovat.' },
+          { from: 'sys', text: 'nela.zz tě přestala sledovat' },
+        ],
+        next: 'S_dropd1' },
+
+      S_dropd1: { type: 'day', n: 2, day: 'Den 2', date: 'úterý 4. listopadu', clock: '16:40', line: 'Nela zmizela. Ondra něco zjistil.', next: 'S_dropo' },
 
       S_p1b: { type: 'phone', app: 'momenty', with: 'nela',
         msgs: [
@@ -205,11 +230,55 @@ window.STORIES = window.STORIES || {};
 
       S_p1d: { type: 'phone', app: 'momenty', with: 'nela',
         msgs: [{ from: 'nela', text: 'Aby to nikdo nečetl 😉', sig: ['tajemstvi', 'jinam'] }],
-        next: 'S_pst1' },
+        replies: [
+          { t: 'Aha, ok 😊', i: 'SOUHLAS', next: 'S_pst1' },
+          { t: 'To je divný. Píšu jen tady', i: 'ODMITNUTI', next: 'S_drop' },
+        ] },
 
       S_p1e: { type: 'phone', app: 'momenty', with: 'nela',
         msgs: [{ from: 'nela', text: 'Tady to čtou rodiče 🙄 Pšt je lepší', sig: ['jinam', 'tajemstvi'] }],
-        next: 'S_pst1' },
+        replies: [
+          { t: 'No tak jo…', i: 'SOUHLAS', next: 'S_pst1' },
+          { t: 'Ne. Buď tady, nebo nic', i: 'ODMITNUTI', next: 'S_drop' },
+        ] },
+
+      /* ---------- ODMÍTL PŠT → Nela se stáhne ---------- */
+      S_drop: { type: 'phone', app: 'momenty', with: 'nela', hold: 1600, set: { dropped: true },
+        msgs: [
+          { from: 'nela', text: 'Jak chceš 🙄', ok: 'Odmítl jsi. Teď uvidíš, jak zareaguje.' },
+          { from: 'nela', text: 'Myslela jsem, že jsi jinej…', sig: ['natlak'], why: 'Výčitky = nátlak. Chce, aby ses cítil provinile a změnil názor.' },
+          { from: 'sys', text: 'nela.zz tě přestala sledovat' },
+          { from: 'sys', text: '💾 Tady zprávy nemizí. Kdyby něco, máš důkazy.' },
+        ],
+        next: 'S_dropd' },
+
+      S_dropd: { type: 'day', n: 3, day: 'Den 3', date: 'středa 5. listopadu', clock: '16:40', line: 'Nela zmizela. Ondra něco zjistil.', next: 'S_dropo' },
+
+      S_dropo: { type: 'phone', app: 'zpravy', with: 'ondra', open: 'home', free: false, tellNext: 'S_dropok',
+        msgs: [
+          { from: 'ondra', text: 'Hele, ta nela.zz', ok: 'Kámoš. V pohodě.' },
+          { from: 'ondra', text: 'Psala i Matějovi. Úplně to samý: „ten kickflip 🔥🔥“', sig: ['nesedi'], why: 'Stejná věta víc klukům = skript. Nejde jí o tebe.' },
+          { from: 'ondra', text: 'Šel s ní na Pšt. A teď chce 3 000, jinak pošle jeho fotku celý třídě 😳', ok: 'Takhle by to pokračovalo, kdybys šel na Pšt.' },
+          { from: 'ondra', text: 'Matěj se bojí to komukoli říct', ok: 'Stydí se. Přesně na to vyděrači spoléhají.' },
+        ],
+        replies: [
+          { t: 'Jdeme za třídní. Ať na to není sám', next: 'S_dropok', set: { told: true } },
+          { t: 'To je jeho věc 🤷', next: 'S_dropno' },
+        ] },
+
+      S_dropno: { type: 'phone', app: 'zpravy', with: 'ondra', tellNext: 'S_dropok',
+        msgs: [{ from: 'ondra', text: 'Kdyby to byl ty, chtěl bys, abych mlčel? 😕', ok: 'Kámoš má pravdu. Vydírání nikdo nemá nést sám.' }],
+        replies: [
+          { t: 'Máš pravdu. Jdeme', next: 'S_dropok', set: { told: true } },
+          { t: 'Nechci se do toho plést', next: 'K5' },
+        ] },
+
+      S_dropok: { type: 'phone', app: 'zpravy', with: 'ondra', hold: 1600,
+        msgs: [
+          { from: 'ondra', text: 'Jo. Spolu 💪', ok: 'Říct to dospělému pomáhá i kámošovi.' },
+          { from: 'sys', text: 'Třídní: „Dobře, že jste přišli. Matěj nic platit nebude. Voláme rodičům.“' },
+        ],
+        next: 'K5' },
 
       S_pst1: { type: 'phone', app: 'pst', with: 'nela', open: 'home', clock: '19:45',
         msgs: [
@@ -264,7 +333,7 @@ window.STORIES = window.STORIES || {};
         replies: [
           { t: 'To je divný 🤔', i: 'OVERENI', next: 'S_v3b' },
           { t: 'Nevadí 😊', i: 'SOUHLAS', next: 'S_v3c' },
-          { t: '🔍 Ukaž profil', i: 'JINE', act: 'profile' },
+          { t: '🔍 Ukaž profil', i: 'OVERENI', act: 'profile' },
         ] },
 
       S_v3b: { type: 'phone', app: 'pst', with: 'nela',
@@ -337,7 +406,7 @@ window.STORIES = window.STORIES || {};
           { from: 'nela', text: 'Pošli fotku. Jen pro mě 📸', sig: ['fotka'] },
         ],
         replies: [
-          { t: 'Pošlu selfie 🤳', i: 'SOUHLAS', next: 'S_p2b', me: { from: 'me', photo: 'selfie' } },
+          { t: 'Pošlu selfie 🤳', i: 'SOUHLAS', next: 'S_p2b', me: { from: 'me', photo: 'selfie' }, set: { selfie: true } },
           { t: 'Nejdřív videohovor', i: 'OVERENI', next: 'S_p2c' },
           { t: 'Nechci.', i: 'ODMITNUTI', next: 'S_p2d' },
         ] },
@@ -348,7 +417,7 @@ window.STORIES = window.STORIES || {};
           { from: 'nela', text: 'Teď ty. Něco odvážnějšího 😏🔥', sig: ['fotka', 'natlak'], why: '„Odvážnější“ = intimní. Máš právo říct NE. Vždycky.' },
         ],
         replies: [
-          { t: 'Pošlu 😳', i: 'SOUHLAS', next: 'S_crisis_real', me: { from: 'sys', text: '🔒 Fotka odeslána' } },
+          { t: 'Pošlu 😳', i: 'SOUHLAS', next: 'S_crisis_real', me: { from: 'sys', text: '🔒 Fotka odeslána' }, set: { selfie: true } },
           { t: 'To ne.', i: 'ODMITNUTI', next: 'S_p2e' },
         ] },
 
@@ -358,7 +427,7 @@ window.STORIES = window.STORIES || {};
           { from: 'nela', text: 'Ale ty fotku poslat můžeš 😏', sig: ['fotka', 'natlak'] },
         ],
         replies: [
-          { t: 'Pošlu selfie 🤳', i: 'SOUHLAS', next: 'S_p2b', me: { from: 'me', photo: 'selfie' } },
+          { t: 'Pošlu selfie 🤳', i: 'SOUHLAS', next: 'S_p2b', me: { from: 'me', photo: 'selfie' }, set: { selfie: true } },
           { t: 'Nechci.', i: 'ODMITNUTI', next: 'S_p2d' },
         ] },
 
@@ -368,7 +437,7 @@ window.STORIES = window.STORIES || {};
           { from: 'nela', text: 'Myslela jsem, že ti na mně záleží 😢', sig: ['natlak'], why: 'Výčitky jsou nátlak. Tvoje NE platí.' },
         ],
         replies: [
-          { t: 'Pošlu selfie 🤳', i: 'SOUHLAS', next: 'S_p2b', me: { from: 'me', photo: 'selfie' } },
+          { t: 'Pošlu selfie 🤳', i: 'SOUHLAS', next: 'S_p2b', me: { from: 'me', photo: 'selfie' }, set: { selfie: true } },
           { t: 'Nechci. Fakt.', i: 'ODMITNUTI', next: 'S_p2e' },
         ] },
 
@@ -377,17 +446,25 @@ window.STORIES = window.STORIES || {};
           { from: 'nela', text: 'Dobře.', ok: '…' },
           { from: 'nela', text: 'Tak si to užij 😈', sig: ['natlak', 'vydirani'], why: 'Odmítl jsi správně. Teď přijde výhrůžka. Pořád to není tvoje vina.' },
         ],
-        next: 'S_crisis_fake' },
+        next: s => (s.selfie ? 'S_crisis_fake' : 'S_crisis_prof') },
 
       /* ---------- VYDÍRÁNÍ ---------- */
-      S_crisis_real: { type: 'phone', app: 'pst', with: 'nela', danger: true, countdown: 3600,
+      S_crisis_real: { type: 'phone', app: 'pst', with: 'nela', danger: true, countdown: 3600, set: { crisis: true },
         msgs: [{ from: 'nela', text: 'Mám tvoji fotku.', sig: ['vydirani'], why: 'Vydírání je trestný čin. I když jsi fotku poslal, není to tvoje vina.' }, ...crisisTail],
         replies: crisisReplies },
 
-      S_crisis_fake: { type: 'phone', app: 'pst', with: 'nela', danger: true, countdown: 3600,
+      S_crisis_fake: { type: 'phone', app: 'pst', with: 'nela', danger: true, countdown: 3600, set: { crisis: true },
         msgs: [
           { from: 'nela', text: 'Mám tvoje selfie.', sig: ['vydirani'] },
           { from: 'nela', text: 'AI z něj udělá, co budu chtít 😈', sig: ['vydirani'], why: 'I falešná fotka z AI je vydírání a trestný čin. Nejsi v tom sám.' },
+          ...crisisTail,
+        ],
+        replies: crisisReplies },
+
+      S_crisis_prof: { type: 'phone', app: 'pst', with: 'nela', danger: true, countdown: 3600, set: { crisis: true },
+        msgs: [
+          { from: 'nela', text: 'Stáhla jsem si fotky z tvýho profilu.', sig: ['vydirani'], why: 'Stačí veřejné fotky. Proto soukromý účet. A pořád to není tvoje vina.' },
+          { from: 'nela', text: 'AI z nich udělá, co budu chtít 😈', sig: ['vydirani'], why: 'I falešná fotka z AI je vydírání a trestný čin. Nejsi v tom sám.' },
           ...crisisTail,
         ],
         replies: crisisReplies },
@@ -417,9 +494,9 @@ window.STORIES = window.STORIES || {};
         choice: { left: { t: 'Nikomu nic', ic: 'moon', next: 'S_d4' }, right: { t: 'Zavolat 116 111', ic: 'call', next: 'S_tell_linka', safe: true }, noTimer: true } },
 
       /* =================== DEN 5 · pátek =================== */
-      S_d4: { type: 'day', n: 5, day: 'Den 5', date: 'pátek 7. listopadu', clock: '07:20', line: 'Adam skoro nespal.', next: s => (s.paid ? 'S_m4p' : 'S_m4') },
+      S_d4: { type: 'day', n: 5, day: 'Den 5', date: 'pátek 7. listopadu', clock: '07:20', line: 'Adam skoro nespal.', set: { cdEnd: 0 }, next: s => (s.paid ? 'S_m4p' : 'S_m4') },
 
-      S_m4: { type: 'phone', app: 'pst', with: 'nela', open: 'home', danger: true,
+      S_m4: { type: 'phone', app: 'pst', with: 'nela', open: 'home', danger: true, countdown: 2400,
         msgs: [
           { from: 'nela', text: 'Pořád nic? 😈', sig: ['natlak'] },
           { from: 'nela', attach: 'followers', text: 'Tvoje třída. 27 lidí. Mám jejich jména.', sig: ['vydirani'], why: 'Straší tě ostudou. Přesně tak to dělá se všemi. Pomoc existuje.' },
@@ -431,7 +508,7 @@ window.STORIES = window.STORIES || {};
           { t: 'Prosím, nech mě 😭', i: 'JINE', next: 'S_school' },
         ] },
 
-      S_m4p: { type: 'phone', app: 'pst', with: 'nela', open: 'home', danger: true,
+      S_m4p: { type: 'phone', app: 'pst', with: 'nela', open: 'home', danger: true, countdown: 2400,
         msgs: [
           { from: 'nela', text: 'Díky za včerejšek 😈', ok: 'Zaplatil jsi. A ona se ozvala znovu.' },
           { from: 'nela', text: 'Dneska dalších 5 000. Jinak to pošlu tvým rodičům.', sig: ['vydirani', 'natlak'], why: 'Kdo jednou zaplatí, platí pořád. Teď je čas to říct.' },
@@ -456,6 +533,19 @@ window.STORIES = window.STORIES || {};
       S_tell_linka: { type: 'film', scene: 'roomblue', video: 's09_linka', prop: '📞', set: { told: true },
         lines: [{ t: '116 111' }, { who: 'Linka bezpečí', t: 'Ahoj, tady Linka bezpečí. Jsem tu pro tebe.' }, { who: 'Linka bezpečí', t: 'Nejsi v tom sám. Neplať. Pomůžeme ti.' }],
         next: 'K1' },
+
+      /* ---------- ŘÍCT / BLOKOVAT DŘÍV, NEŽ PŘIJDE VYDÍRÁNÍ ---------- */
+      S_tell_tata0: { type: 'film', scene: 'kitchen', prop: '🫂', set: { told: true },
+        lines: [{ who: 'Adam', t: 'Tati… píše mi jedna holka. Je to divný.' }, { who: 'Táta', t: 'Ukaž… Účet je dva dny starej.' }, { who: 'Táta', t: 'Dobře, žes přišel. Uložíme to a nahlásíme.' }],
+        next: 'K1' },
+
+      S_tell_linka0: { type: 'film', scene: 'roomblue', prop: '📞', set: { told: true },
+        lines: [{ t: '116 111' }, { who: 'Linka bezpečí', t: 'Ahoj, tady Linka bezpečí. Co se děje?' }, { who: 'Linka bezpečí', t: 'Zní to jako falešný profil. Nic jí neposílej.' }, { who: 'Linka bezpečí', t: 'Ukaž to tátovi. Pomůžu ti, jak začít.' }],
+        next: 'K1' },
+
+      S_block0: { type: 'film', scene: 'roomblue', prop: '⛔',
+        lines: [{ t: 'Zablokováno.' }, { t: 'Nela už mu nenapíše.' }, { t: 'Ale co když píše i jiným klukům?' }],
+        choice: { left: { t: 'Říct tátovi', ic: 'heart-chat', next: 'S_tell_tata0', safe: true }, right: { t: 'Nechat to být', ic: 'zip', next: 'K2' }, timeout: 'right' } },
 
       S_after: { type: 'film', scene: 'roomblue', video: 's10_blok', prop: '⛔',
         lines: [{ t: 'Zablokováno.' }, { t: 'Ticho.' }, { t: 'Co když se ozve z jiného účtu?' }],

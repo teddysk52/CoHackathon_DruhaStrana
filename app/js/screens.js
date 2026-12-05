@@ -33,10 +33,10 @@ const Screens = (() => {
         <div class="end-glow"></div>
         <div class="end-in">
           ${icon(e.ic, 'end-ic')}
-          <small class="kicker">Konec ${e.n} / 4</small>
+          <small class="kicker">Konec ${e.n} / ${Object.keys(st.endings).length}</small>
           <h1>${esc(e.title)}</h1>
           <p class="end-line">${esc(e.line)}</p>
-          <p class="end-sub">${esc(e.sub)}</p>
+          <p class="end-sub">${esc((!S.crisis && e.subEarly) || e.sub)}</p>
           <div class="badges">${badges.map(([ic, l, on]) => `<span class="bdg ${on ? 'on' : ''}">${icon(ic)}${esc(l)}</span>`).join('')}</div>
           <button class="btn big" id="toReveal">Druhá strana →</button>
         </div>
@@ -69,7 +69,7 @@ const Screens = (() => {
     for (const [nick, age, tag] of r.rows) {
       if (!ok()) return;
       const me = tag === 'me';
-      const stc = tag && !me ? `<em class="st-${norm(tag).trim()}">${esc(tag)}</em>` : '';
+      const stc = tag && !me ? `<em class="st-${norm(tag).trim()}">${esc(tag)}</em>` : me && S.dropped ? `<em class="st-nahlasil">${st.id === 'junior' ? 'odmítla' : 'odmítl'}</em>` : '';
       $('#lpl').insertAdjacentHTML('beforeend', `
         <div class="lp-row ${me ? 'me' : ''}">
           <span class="lp-av" style="--h:${[...nick].reduce((a, c) => a + c.charCodeAt(0) * 37, 0) % 360}">${esc(nick[0].toUpperCase())}</span>

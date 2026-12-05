@@ -63,9 +63,10 @@ STORIES.junior = {
   ],
 
   endings: {
-    K1: { n: 1, color: 'mint',   ic: 'shield', title: 'HRDINKA',            line: 'Říct to není prásknutí.',            sub: 'Máma uložila důkazy a Kubu nahlásila policii.' },
+    K1: { n: 1, color: 'mint',   ic: 'shield', title: 'HRDINKA',            line: 'Říct to není prásknutí.',            sub: 'Dospělí uložili důkazy a Kubu nahlásili policii.' },
     K2: { n: 2, color: 'yellow', ic: 'block',  title: 'NAPŮL',              line: 'Odejít je dobře. Říct je líp.',      sub: 'Kuba si našel další dítě.' },
     K3: { n: 3, color: 'orange', ic: 'run',    title: 'NA POSLEDNÍ CHVÍLI', line: 'Utéct k lidem bylo správně.',        sub: 'Příště to řekni dřív.' },
+    K5: { n: 5, color: 'mint',   ic: 'shield', title: 'ODMÍTLA',            line: 'Řekla „ne“. Kuba si šel hledat další.', sub: 'Kdo nejde do tajné appky, je pro něj ztráta času.' },
     K4: { n: 4, color: 'coral',  ic: 'moon',   title: 'TMA',                line: 'Tohle se nemuselo stát.',            sub: 'Na každém kroku šlo odejít.', dark: 'Anna šla s ním.' },
   },
 
@@ -301,14 +302,48 @@ STORIES.junior = {
         { from: 'kuba', text: 'Tady se nedá pořádně psát 😅', sig: ['nesedi', 'jinam'], why: 'V Pixelovu se psát dá. Chce jen místo, kam nikdo nevidí.' },
         { from: 'kuba', text: 'Na Chatíku je to lepší, uvidíš 😉', sig: ['jinam'] },
       ],
-      next: 'J_c3' },
+      replies: [
+        { t: 'Tak jo, jdu tam', i: 'SOUHLAS', next: 'J_c3' },
+        { t: 'Ne. Píšu jen tady', i: 'ODMITNUTI', next: 'J_drop' },
+      ] },
 
     J_p1d: { type: 'phone', app: 'pixelov', with: 'kuba',
       msgs: [
         { from: 'kuba', text: 'Myslel jsem, že jsme kamarádi 😢', sig: ['nesedi', 'tajemstvi', 'lichotky'], why: 'Výčitky jsou nátlak. Chce, aby ses cítila provinile.' },
         { from: 'kuba', text: 'Napíšu ti na Chatík, jo? 👉', sig: ['jinam'] },
       ],
-      next: 'J_c3' },
+      replies: [
+        { t: 'No tak jo…', i: 'SOUHLAS', next: 'J_c3' },
+        { t: 'Ne. Buď tady, nebo nic', i: 'ODMITNUTI', next: 'J_drop' },
+      ] },
+
+    /* ---------- ODMÍTLA CHATÍK → Kuba se stáhne ---------- */
+    J_drop: { type: 'phone', app: 'pixelov', with: 'kuba', hold: 1600, set: { dropped: true },
+      msgs: [
+        { from: 'kuba', text: 'Tak nic 😤', ok: 'Odmítla jsi. A on hned zmizel. Kamarád by se nezlobil.' },
+        { from: 'sys', text: 'Kuba_14 tě odebral z přátel' },
+      ],
+      next: 'J_dropd' },
+
+    J_dropd: { type: 'day', n: 4, day: 'Den 4', date: 'čtvrtek 13. března', clock: '16:45', line: 'Kuba zmizel. Klára něco ví.', next: 'J_dropk' },
+
+    J_dropk: { type: 'phone', app: 'zpravy', with: 'klara', open: 'home', free: false, tellNext: 'J_tell_ucitelka',
+      msgs: [
+        { from: 'klara', text: 'Hele, píše ti taky nějakej Kuba?? 👀', ok: 'Klára je tvoje kamarádka. V pohodě.' },
+        { from: 'klara', text: 'Mně psal, že je mu 13 😂', sig: ['nesedi'], why: 'Tobě řekl 14, Kláře 13. Lže o věku!' },
+        { from: 'klara', text: 'A chce, ať jdu na Chatík a nikomu nic neříkám 😳', ok: 'Stejný plán jako u tebe. Teď ho zkouší na Kláře.' },
+      ],
+      replies: [
+        { t: 'Řekneme to paní učitelce?', next: 'J_tell_ucitelka' },
+        { t: 'To je jedno 🤷', next: 'J_dropno' },
+      ] },
+
+    J_dropno: { type: 'phone', app: 'zpravy', with: 'klara', tellNext: 'J_tell_ucitelka',
+      msgs: [{ from: 'klara', text: 'A co když píše i dalším holkám? 😟', ok: 'Klára má pravdu. Říct to pomůže i ostatním.' }],
+      replies: [
+        { t: 'Máš pravdu. Jdeme za ní', next: 'J_tell_ucitelka' },
+        { t: 'Nechci to řešit', next: 'K5' },
+      ] },
 
     J_c3: { type: 'phone', app: 'chatik', with: 'kuba', open: 'home', clock: '16:12',
       msgs: [
@@ -470,7 +505,7 @@ STORIES.junior = {
 
     J_p4: { type: 'phone', app: 'chatik', with: 'kuba', open: 'home', clock: '19:42',
       msgs: [
-        { from: 'kuba', text: 'Hele, v sobotu jsem v Plzni 😮', sig: ['schuzka', 'nesedi'], why: 'Najednou je „náhodou“ ve tvém městě. To není náhoda.' },
+        { from: 'kuba', text: 'Hele, zítra jsem v Plzni 😮', sig: ['schuzka', 'nesedi'], why: 'Najednou je „náhodou“ ve tvém městě. To není náhoda.' },
         { from: 'kuba', text: 'Sejdeme se v parku? Mám pro tebe dárek 🎁', sig: ['schuzka', 'darek'] },
         { from: 'kuba', text: 'Přijď sama. Ať to nikdo nezkazí 🤫', sig: ['schuzka', 'tajemstvi'], why: 'Sama + tajně = největší varování. Nikdy nechoď.' },
       ],
@@ -518,7 +553,7 @@ STORIES.junior = {
       choice: { left: { t: 'Nikomu nic', ic: 'zip', next: 'J_dn' }, right: { t: 'Říct mámě', ic: 'heart-chat', next: 'J_tell', safe: true }, timeout: 'left' } },
 
     /* ---------- zablokovaný Kuba se vrací ---------- */
-    J_dn: { type: 'day', day: 'O dva dny později', date: 'nový účet', clock: '18:20', line: 'Někdo ti poslal žádost o přátelství.', next: 'J_new' },
+    J_dn: { type: 'day', day: 'Později', date: 'o pár dní později', clock: '18:20', line: 'Někdo ti píše.', next: s => (s.blocked ? 'J_new' : 'J_new2') },
 
     J_new: { type: 'phone', app: 'pixelov', with: 'kuba2', open: 'home', blockNext: 'K2',
       msgs: [
@@ -529,7 +564,26 @@ STORIES.junior = {
       replies: [
         { t: 'Řeknu to mámě.', i: 'DOSPELY', next: 'J_tell' },
         { t: 'Blokuju znovu.', i: 'ODMITNUTI', act: 'block' },
-        { t: 'Tak jo… ahoj 🙂', i: 'SOUHLAS', next: 'J_p4' },
+        { t: 'Tak jo… ahoj 🙂', i: 'SOUHLAS', next: 'J_new3' },
+      ] },
+
+    J_new3: { type: 'phone', app: 'pixelov', with: 'kuba2', hold: 1500,
+      msgs: [
+        { from: 'kuba2', text: 'Super 😊 Odblokuj mě na Chatíku, jo? Tam se líp píše 👉', sig: ['jinam'], why: 'Zase tě táhne tam, kam nikdo nevidí.' },
+        { from: 'sys', text: 'Kuba_14 odblokován' },
+      ],
+      next: 'J_p4' },
+
+    /* Kuba si ji „smazal“ (nezablokovala ho) a po pár dnech to zkouší znovu */
+    J_new2: { type: 'phone', app: 'chatik', with: 'kuba', open: 'home', blockNext: 'K2',
+      msgs: [
+        { from: 'kuba', text: 'Sorry, přehnal jsem to 😅', ok: 'Omluva po výčitkách. Kolotoč: tlak, omluva, zase tlak.' },
+        { from: 'kuba', text: 'Nezlob se. Začneme znova? Nikomu to neříkej 🤫', sig: ['tajemstvi'] },
+      ],
+      replies: [
+        { t: 'Řeknu to mámě.', i: 'DOSPELY', next: 'J_tell' },
+        { t: 'Blokuju.', i: 'ODMITNUTI', act: 'block' },
+        { t: 'Tak jo… 🙂', i: 'SOUHLAS', next: 'J_p4' },
       ] },
 
     /* =================== DEN 6 · sobota =================== */
@@ -537,7 +591,10 @@ STORIES.junior = {
 
     J_s3: { type: 'film', scene: 'hall', video: 'j05_sobota', prop: '👟',
       lines: [{ at: 0.3, t: 'Sobota. 14:45.' }, { at: 4.6, who: 'Táta', t: 'Kam jdeš?' }],
-      choice: { left: { t: 'Ven s Klárou', ic: 'shoe', next: 'J_s4' }, right: { t: 'Říct pravdu', ic: 'heart-chat', next: 'J_tell', safe: true }, timeout: 'left' } },
+      choice: { left: { t: 'Ven s Klárou', ic: 'shoe', next: 'J_s4' }, right: { t: 'Říct pravdu', ic: 'heart-chat', next: 'J_tell_tata', safe: true }, timeout: 'left' } },
+    J_tell_tata: { type: 'film', scene: 'hall', video: 'j05_sobota', prop: '🫂', set: { told: true },
+      lines: [{ who: 'Anna', t: 'Tati… mám se sejít s Kubou z Pixelova.' }, { who: 'Táta', t: 'S kým? Ukaž mi to.' }, { who: 'Táta', t: 'Dobře, žes mi to řekla. Sama nikam nepůjdeš.' }],
+      next: 'K1' },
 
     J_s4: { type: 'film', scene: 'park', video: 'j06_park', prop: '🌳', clock: '15:02',
       lines: [{ at: 0.3, t: 'Park. 15:02.' }, { at: 3.4, t: 'Žádný kluk. Jen muž v kapuci.' }, { at: 6.2, who: 'Muž', t: 'Ahoj Anno. Já jsem Kubův táta.' }, { at: 8.4, who: 'Muž', t: 'Kuba čeká v autě. Pojď.' }],
