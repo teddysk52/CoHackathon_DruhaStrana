@@ -18,7 +18,7 @@
 | 2:50–3:20 | 8 · Hodina 45 min | A | **Učitel nás nepotřebuje:** metodika, režim pro projektor s větami, rozbor, Dítě se svěřilo, dopis rodičům, opakování za týden, tisk. |
 | 3:20–3:45 | 9 · Bezpečnost | A | Žádná AI s dětmi, nic se neodesílá, žádné tváře dětí. **STOP · ULOŽ · ŘEKNI prošel mentor Policie ČR, dvě věty jsme opravili.** |
 | 3:45–4:00 | 10 · Největší výzva | B | Jak mluvit s desetiletými a nevystrašit je → konec není trest, ale mapa, kde šlo odejít. |
-| 4:00–4:20 | 11 · Co funguje · co ne | B | Obě hry do konce. Senior 10/17 videí. Nezkoušeno s celou třídou. Konzultace ≠ schválení Policií ČR. |
+| 4:00–4:20 | 11 · Co funguje · co ne | B | Oba příběhy do konce, video v každé scéně. Nezkoušeno s celou třídou. Konzultace ≠ schválení Policií ČR. |
 | 4:20–4:35 | 12 · Budoucnost | A | Nový případ = 1 soubor. Zdarma, offline, bez účtu. |
 | 4:35–4:45 | 13 · Tým | все | Только имена и роли. |
 | 4:45–5:00 | 14 · Konec + QR + 116 111 | A+B | „Druhá strana. Protože to, co vidíš v chatu, je jen půlka příběhu. QR necháme na obrazovce, zahrajte si.“ |
@@ -41,7 +41,7 @@
 - **„Nebude to děti strašit?“** Konec TMA nic neukazuje. Každý konec vede k mapě, kde šlo odejít, a ke kontaktům. (Если тестировали с детьми, назвать сколько и что сказали.)
 - **„Co když dítě během hodiny řekne, že se mu to stalo?“** Tlačítko „Dítě se svěřilo“: klid, soukromí, nevyptávat, nic nemazat, metodik prevence, 158.
 - **„Funguje to bez internetu?“** Internet je potřeba jen při prvním otevření. Pak hra jede offline. Videa, která dítě ještě nevidělo, nahradí kreslená scéna, hra jde dohrát celá. Učitel si tlačítkem Offline stáhne všechno předem. Při úplném výpadku je tištěná verze.
-- **„Co je hotové a co ne?“** Obě hry, 5 konců, test, režim učitele, metodika, tisk, opakování, dopis rodičům fungují. Senior má 10 ze 17 videí. Nezkoušeno s celou třídou. UA verze a sdílené výsledky třídy jsou návrh.
+- **„Co je hotové a co ne?“** Obě hry, 5 konců, test, režim učitele, metodika, tisk, opakování, dopis rodičům fungují. Video je v každé scéně (33 klipů). Nezkoušeno s celou třídou. UA verze a sdílené výsledky třídy jsou návrh.
 - **„Jak víte, že se děti něco naučily?“** Test na nové situaci (signál / v pohodě + co udělám), společné ověření palcem, exit lístek a list Opakování za týden.
 - **„Bude to dostupné i po hackathonu?“** Ano, zdarma na webu, kód je veřejný, škola si ho může spustit i u sebe.
 

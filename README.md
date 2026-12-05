@@ -2,8 +2,8 @@
 
 Interaktivní film a telefon o kybergroomingu. Hráč několik dní píše s „kamarádem“ z internetu a pozná, kdo je na druhé straně.
 
-- **Junior (10–12):** Anna a Kuba z Pixelova
-- **Senior (13–15):** Adam a nela.zz
+- **Kamarád ze hry (10–12):** Anna a Kuba z Pixelova
+- **Holka z netu (13–15):** Adam a nela.zz
 
 Tým **Malý princ** · Co-hackathon Plzeň 2026
 
@@ -12,6 +12,12 @@ Tým **Malý princ** · Co-hackathon Plzeň 2026
 node serve.js
 ```
 → http://localhost:5173. Čistý HTML/CSS/JS, bez závislostí, po prvním načtení funguje i offline.
+
+## Kontroly (běží i v GitHub Actions)
+```bash
+node app/tools/check-story.mjs    # graf příběhů: odkazy, slepé uličky, signály, titulky vs. délka videa
+node app/tools/test-intents.mjs   # 70 vět: rozpoznání volného textu bez AI
+```
 
 ## Co je kde
 | | |

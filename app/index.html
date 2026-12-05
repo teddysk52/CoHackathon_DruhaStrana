@@ -2,7 +2,10 @@
 <html lang="cs">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- CSP: skripty jen vlastní, žádné připojení ven (connect-src 'self'). Hra nic neodesílá a prohlížeč to sám hlídá. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://api.fontshare.com; font-src 'self' https://cdn.fontshare.com https://api.fontshare.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0E0D12">
   <title>Druhá strana</title>
   <meta name="description" content="Interaktivní film o kybergroomingu pro děti 10–15 let. To, co vidíš v chatu, je jen půlka příběhu.">

@@ -14,14 +14,14 @@ ICONS.download = '⬇️';
 
 ICONS.mic = '🎙️'; ICONS.mask = '🎭'; ICONS.group = '👥'; ICONS.lock = ICONS.lock || '🔒';
 const ARROW = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function mode(id, ic, name, age) {
+function mode(id, ic) {
   let done = null;
   try { const d = JSON.parse(localStorage.getItem('ds_done') || '{}')[id]; done = d && STORIES[id].endings[d]; } catch (e) {}
   const st = STORIES[id];
-  return `<a class="mode m-${id}" href="#/hra/${id}" aria-label="${name} ${age}">
+  return `<a class="mode m-${id}" href="#/hra/${id}" aria-label="${esc(st.label)}, ${st.ages} let">
             ${icon(ic, 'mode-ic')}
             ${done ? `<i class="m-done c-${done.color}" title="${esc(done.title || '')}">${icon(done.ic)}</i>` : ''}
-            <span class="m-tx"><b>${name}</b><small>${age} · ${esc(st.hero)}</small></span>
+            <span class="m-tx"><b>${nbsp(st.label)}</b><small>${st.ages} let</small></span>
             <span class="m-go">${ARROW}</span>
           </a>`;
 }
@@ -32,8 +32,8 @@ function startScreen() {
       <main class="st-in">
         <h1 class="logo"><span class="l1">DRUHÁ</span><span class="l2">STRANA</span></h1>
         <div class="modes">
-          ${mode('junior', 'controller', 'JUNIOR', '10–12')}
-          ${mode('senior', 'phone-heart', 'SENIOR', '13–15')}
+          ${mode('junior', 'controller')}
+          ${mode('senior', 'phone-heart')}
         </div>
         <div class="soon" aria-label="Připravujeme">
           <small>Brzy</small>

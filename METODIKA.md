@@ -18,6 +18,8 @@ Metodika je řazená podle 10 otázek, na které má odpovědět. Stejný obsah 
 
 ---
 
+> **Názvy v aplikaci:** Junior = příběh **„Kamarád ze hry“ (10–12 let)**, Senior = příběh **„Holka z netu“ (13–15 let)**. V metodice používáme krátce Junior / Senior.
+
 ## 1. O co v té hodině jde?
 
 | | |
@@ -267,7 +269,7 @@ Konec **TMA** nic neukazuje: jen černá obrazovka a věta. Žádné násilí, �
 ## Příloha C. Co funguje a co je zatím návrh
 
 **Funguje:** obě verze (Junior, Senior) od začátku do konce, 5 konců, 7 signálů, pasti, ověření profilu, nástroje STOP·ULOŽ·ŘEKNI, staré chaty, Druhá strana, shrnutí, Zabezpeč telefon, test Nová situace, Kam se obrátit, domácí mise s QR pro rodiče, stránka Pro rodiče, režim učitele s QR a metodikou, dopis rodičům, tisk, offline, prezentace.
-**Zatím návrh:** zbývající videa pro Senior (hotovo 10 ze 17, místo chybějících kreslené scény), ukrajinská jazyková verze, další případy (viz níže), sdílené výsledky třídy online.
+**Zatím návrh:** ukrajinská jazyková verze, další případy (viz níže), sdílené výsledky třídy online.
 
 **Omezení prototypu**
 - Hra ještě **nebyla vyzkoušena ve škole** s celou třídou. Testovali ji zatím členové týmu a první testeři.

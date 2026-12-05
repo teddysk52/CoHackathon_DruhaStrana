@@ -11,6 +11,7 @@
   --f: "General Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, system-ui, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+a, button, input, textarea, label { touch-action: manipulation; }   /* bez zpoždění dvojklepu, zoom prsty zůstává (přístupnost) */
 html, body { height: 100%; background: var(--bg); color: var(--tx); font-family: var(--f); -webkit-font-smoothing: antialiased; overflow: hidden; }
 button, input { font: inherit; color: inherit; background: none; border: 0; }
 button { cursor: pointer; }
@@ -1131,7 +1132,7 @@ body.light .pop p { color: var(--mu3); }
 .mode .mode-ic { position: absolute; top: 14px; right: 16px; font-size: clamp(84px, 10vw, 120px); filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .3)); transition: transform .6s var(--ease); }
 .mode:hover .mode-ic { transform: rotate(-8deg) scale(1.08); }
 .m-tx { position: relative; flex: 1; min-width: 0; padding-right: 64px; }
-.m-tx b { display: block; font-size: clamp(30px, 3.8vw, 40px); font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+.m-tx b { display: block; text-wrap: balance; font-size: clamp(30px, 3.8vw, 40px); font-weight: 700; letter-spacing: -.035em; line-height: 1; }
 .m-tx small { display: block; margin-top: 6px; font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, .86); }
 .m-go { position: absolute; right: 20px; bottom: 20px; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font-size: 22px;
   background: #fff; color: #121116; box-shadow: 0 10px 24px rgba(0, 0, 0, .22); transition: transform .45s var(--ease); }
@@ -1173,7 +1174,7 @@ body.light .pop p { color: var(--mu3); }
   .m-go { width: 46px; height: 46px; right: 18px; bottom: auto; top: 50%; transform: translateY(-50%); }
   .mode:hover .m-go { transform: translateY(-50%) translateX(3px); }
   .m-done { top: 12px; left: 12px; width: 32px; height: 32px; }
-  .mode:has(.m-done) { min-height: 140px; }
+  .mode:has(.m-done) { min-height: 156px; }
   .m-done .ic { font-size: 21px; }
   .soon > small { display: none; }
   .st-foot { justify-content: center; flex-wrap: wrap; }

@@ -10,7 +10,7 @@
 window.STORIES = window.STORIES || {};
 
 STORIES.junior = {
-  id: 'junior', label: 'JUNIOR', ages: '10–12', hero: 'Anna', heroAge: 11,
+  id: 'junior', label: 'Kamarád ze hry', ages: '10–12', hero: 'Anna', heroAge: 11,
   start: 'J_d1', timer: 15, villain: 'kuba', days: 6,
   signals: ['lichotky', 'darek', 'jinam', 'tajemstvi', 'vyptavani', 'nesedi', 'schuzka'],
 

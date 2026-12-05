@@ -59,11 +59,11 @@ const Pitch = (() => {
         <p class="p-huge">Kubovi je <span class="co">34</span>.</p>
         <p class="p-a">Stejný plán psal <b>17 dětem</b>. Na konci hry ho dítě uvidí celý<br>a zeleně svítí signály, které samo našlo.</p>` },
 
-    { crit: 'Odborná správnost', notes: '[A · 2:00–2:25] „Dvě verze podle věku. Junior je prevence: dárek, tajemství, schůzka. Senior jde dál: falešný profil, nátlak na fotku, vydírání, i fotkou z AI. A pořád stejně: vina není na tobě. Neplať. Řekni to.“',
+    { crit: 'Odborná správnost', notes: '[A · 2:00–2:25] „Dva příběhy podle věku. Kamarád ze hry je prevence: dárek, tajemství, schůzka. Holka z netu jde dál: falešný profil, nátlak na fotku, vydírání, i fotkou z AI. A pořád stejně: vina není na tobě. Neplať. Řekni to.“',
       html: () => `
         <div class="p-cases">
-          <div><small>JUNIOR · 10–12 · prevence</small><b>Anna</b><div class="p-sigs">${['darek', 'tajemstvi', 'vyptavani', 'schuzka'].map(sigChip).join('')}</div></div>
-          <div><small>SENIOR · 13–15 · + co po incidentu</small><b>Adam</b><div class="p-sigs">${['lichotky', 'fotka', 'natlak', 'vydirani'].map(sigChip).join('')}</div></div>
+          <div><small>10–12 let · prevence</small><b>${nbsp(STORIES.junior.label)}</b><div class="p-sigs">${['darek', 'tajemstvi', 'vyptavani', 'schuzka'].map(sigChip).join('')}</div></div>
+          <div><small>13–15 let · + co po incidentu</small><b>${nbsp(STORIES.senior.label)}</b><div class="p-sigs">${['lichotky', 'fotka', 'natlak', 'vydirani'].map(sigChip).join('')}</div></div>
         </div>` },
 
     { crit: 'Uživatelská hodnota', notes: '[A · 2:25–2:50] „Hra končí, učení začíná. Shrnutí signálů, zabezpečení telefonu, test na úplně nové situaci a kam se obrátit. A mise domů: dítě ukáže zprávu rodičům nebo babičce a hádají spolu: signál, nebo v pohodě?“',
@@ -104,15 +104,15 @@ const Pitch = (() => {
         <p class="p-q">Jak o tom mluvit s desetiletými<br>a <span class="co">nevystrašit</span> je?</p>
         <p class="p-a">Konec není trest. Je to <span class="mi">mapa, kde šlo odejít.</span></p>` },
 
-    { notes: '[B · 4:00–4:20] „Poctivě: obě hry jdou dohrát do konce. Senior má zatím 10 ze 17 videí. S celou třídou jsme to ještě nezkoušeli a konzultace s mentorem není schválení Policií ČR. Pilot ve škole je další krok.“',
+    { notes: '[B · 4:00–4:20] „Poctivě: oba příběhy jdou dohrát do konce a každá scéna má video. S celou třídou jsme to ještě nezkoušeli a konzultace s mentorem není schválení Policií ČR. Pilot ve škole je další krok.“',
       html: () => `
         <small class="p-kick">Co funguje · co je zatím návrh</small>
         <div class="p-limits">
           <div class="ok"><b>${icon('check')} Funguje</b><ul>
-            <li>Junior i Senior od začátku do konce</li><li>Zpětná vazba u každé volby, 5 konců</li>
-            <li>Režim učitele, tisk, offline, dopis rodičům</li><li>Videa: Junior 17/17, Senior 10/17</li></ul></div>
+            <li>Oba příběhy od začátku do konce</li><li>Zpětná vazba u každé volby, 5 konců</li>
+            <li>Režim učitele, tisk, offline, dopis rodičům</li><li>Video v každé scéně (33 klipů)</li></ul></div>
           <div class="no"><b>${icon('hourglass')} Zatím ne</b><ul>
-            <li>Senior: 7 videí chybí (kreslené scény)</li><li>Nevyzkoušeno s celou třídou</li>
+            <li>Ukrajinská verze, další případy</li><li>Nevyzkoušeno s celou třídou</li>
             <li>Konzultováno s mentorem, ne schváleno Policií ČR</li><li>Výsledky třídy se nesdílí online</li></ul></div>
         </div>` },
 

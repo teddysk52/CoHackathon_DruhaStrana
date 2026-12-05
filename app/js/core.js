@@ -31,8 +31,28 @@ const ICON_FAIL = new Set(['star', 'laptop', 'back', 'avatar-me']);   // emoji b
 function icon(name, cls = '') {
   const e = ICONS[name] || name || '';
   if (!ICONS[name] || ICON_FAIL.has(name)) return `<span class="ic ${cls}" aria-hidden="true"><span class="ic-e">${e}</span></span>`;
-  return `<span class="ic ${cls}" aria-hidden="true"><img src="assets/icons/${name}.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="ICON_FAIL.add('${name}');this.remove()"><span class="ic-e">${e}</span></span>`;
+  return `<span class="ic ${cls}" aria-hidden="true"><img src="assets/icons/${name}.png" alt="" data-ic="${name}"><span class="ic-e">${e}</span></span>`;
 }
+/* Načtení obrázků bez inline onload/onerror (kvůli přísné CSP: script-src 'self').
+   load/error nebublají, proto capture na dokumentu + kontrola už načtených z cache. */
+function imgOk(t) {
+  if (t.dataset.ic) t.parentNode && t.parentNode.classList.add('ok');
+  else if (t.classList.contains('s-poster')) t.classList.add('ok');
+}
+function imgBad(t) {
+  if (t.dataset.ic) { ICON_FAIL.add(t.dataset.ic); t.remove(); }
+  else if (t.classList.contains('s-poster')) t.remove();
+}
+document.addEventListener('load', e => e.target.tagName === 'IMG' && imgOk(e.target), true);
+document.addEventListener('error', e => e.target.tagName === 'IMG' && imgBad(e.target), true);
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+  if (n.nodeType !== 1) return;
+  (n.tagName === 'IMG' ? [n] : n.querySelectorAll('img[data-ic], img.s-poster')).forEach(i => {
+    if (i.complete) (i.naturalWidth ? imgOk : imgBad)(i);
+  });
+}))).observe(document.documentElement, { childList: true, subtree: true });
+/* tlačítka bez inline onclick: data-act="print" */
+document.addEventListener('click', e => { if (e.target.closest('[data-act="print"]')) window.print(); });
 
 /* ---------- SIGNÁLY ---------- */
 const SIGNALS = {
@@ -53,11 +73,11 @@ const SIGNALS = {
 function norm(s) { return (' ' + s + ' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 function intentOf(text) {
   const t = norm(text);
-  if (/\b(zs|skol[aeuy]|skole|gymn\w*|ulic\w*|ul\.|bydlim|bydlis|adres\w*|psc)\b/.test(t) ||
+  if (/\b(zs|skol[aeuy]|skole|gymn\w*|gympl\w*|ulic\w*|ul\.|bydlim|bydlis|adres\w*|psc)\b/.test(t) ||
       /\d{3}\s?\d{3}\s?\d{3}/.test(t) || /@\w/.test(t) || /\b\w+(ova|ska|cka)\s+\d+/.test(t)) return 'OSOBNI_UDAJ';
-  if (/(mam[aeiu]\b|mamk|mamin|tat[aeiu]\b|tatk|rodic|ucitel|polic|rekn|segr|brach|116)/.test(t)) return 'DOSPELY';
-  if (/\b(ne|nechci|nebudu|neposlu|nepujdu|neprijdu|nepisu|stop|blok\w*|nikdy)\b/.test(t)) return 'ODMITNUTI';
-  if (/(proc|kdo jsi|kdo si|dokaz|video|over|opravdu|fakt\?|kolik ti je|znam)/.test(t)) return 'OVERENI';
+  if (/(mam[aeiuy]\b|mamk|mamin|mamou|tat[aeiuy]\b|tatk|tatov|tatou|rodic|ucitel|polic|rekn|segr|brach|116)/.test(t)) return 'DOSPELY';
+  if (/\b(ne|nn|nope|nechci|nebudu|nedam|neposlu|nepujdu|neprijdu|nepisu|stop|(za)?blok\w*|nahlas\w*|nikdy)\b|v zadnem pripade/.test(t)) return 'ODMITNUTI';
+  if (/(proc|kdo jsi|kdo si|dokaz|video|over|opravdu|fakt\?|\b(jsi|si) (fakt|vazne)|kolik ti je|znam)/.test(t)) return 'OVERENI';
   if (/\b(ok|oki|okej|jo|jj|jasne|dobre|ano|super|posl\w*|pujdu|prijdu|diky|dekuju|klidne|tak jo)\b/.test(t)) return 'SOUHLAS';
   return 'JINE';
 }
@@ -234,4 +254,6 @@ const publicUrl = () => (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.host
 const SPEED = /[?&]fast=1/.test(location.search) ? 0.12 : 1; // jen pro testování
 const wait = ms => new Promise(r => setTimeout(r, ms * SPEED));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// česká typografie: krátká předložka (z, ze, v…) nezůstane na konci řádku
+const nbsp = t => esc(t).replace(/ (\S{1,2}) /g, ' $1&nbsp;');
 const COLORS = { mint: '#3EE6A0', yellow: '#FFC94D', orange: '#FF8A3D', coral: '#FF5A4E' };

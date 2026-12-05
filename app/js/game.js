@@ -241,7 +241,7 @@ const Game = (() => {
         <div class="s-floor"></div>
         ${node.prop ? `<div class="s-prop ${node.prop === '📳' ? 'buzzing' : ''}">${PROP_IC[node.prop] ? icon(PROP_IC[node.prop], 'sp-ic') : node.prop}</div>` : ''}
       </div>
-      ${node.video ? `<img class="s-poster" alt="" src="assets/video/${node.video}.jpg" onload="this.classList.add('ok')" onerror="this.remove()">` : ''}`;
+      ${node.video ? `<img class="s-poster" alt="" src="assets/video/${node.video}.jpg">` : ''}`;
   }
 
   function loadVideo(name) {

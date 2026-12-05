@@ -19,7 +19,7 @@ window.STORIES = window.STORIES || {};
   ];
 
   STORIES.senior = {
-    id: 'senior', label: 'SENIOR', ages: '13–15', hero: 'Adam', heroAge: 14,
+    id: 'senior', label: 'Holka z netu', ages: '13–15', hero: 'Adam', heroAge: 14,
     start: 'S_d1', timer: 10, villain: 'nela', days: 5,
     signals: ['lichotky', 'jinam', 'tajemstvi', 'fotka', 'nesedi', 'natlak', 'vydirani'],
 
@@ -139,8 +139,8 @@ window.STORIES = window.STORIES || {};
         lines: [{ at: 0.7, n: 'nela', buzz: true, t: 'Ten kickflip 🔥🔥' }, { at: 2.2, n: 'nela', buzz: true, t: 'Haló? 🥺' }],
         choice: { left: { t: 'Odepsat', ic: 'phone', next: 'S_p1' }, right: { t: 'Nechat to být', ic: 'skate', next: 'S_ignore', safe: true }, timeout: 'left' } },
 
-      S_ignore: { type: 'film', scene: 'roomblue', prop: '🛹', clock: '22:10',
-        lines: [{ t: 'Adam neodpovídá.' }, { n: 'nela', t: 'Tak nic 🙄' }, { t: 'Nela to ale nevzdá.' }],
+      S_ignore: { type: 'film', scene: 'roomblue', video: 's15_noc', prop: '🛹', clock: '22:10',
+        lines: [{ at: 0.2, t: 'Adam neodpovídá.' }, { at: 2.2, n: 'nela', buzz: true, t: 'Tak nic 🙄' }, { at: 5.6, t: 'Nela to ale nevzdá.' }],
         next: 'S_again' },
 
       /* ---------- MOMENTY ---------- */
@@ -518,11 +518,11 @@ window.STORIES = window.STORIES || {};
         choice: { left: { t: 'Tati… potřebuju pomoc', ic: 'heart-chat', next: 'S_tell_tata', safe: true }, right: { t: 'Nic. Dobrý.', ic: 'zip', next: 'S_alone' }, timeout: 'right' } },
 
       S_tell_tata: { type: 'film', scene: 'kitchennight', video: 's06_pomoc', prop: '🫂', set: { told: true },
-        lines: [{ who: 'Adam', t: 'Někdo mě vydírá. Kvůli fotce.' }, { who: 'Táta', t: 'Dobře, žes mi to řekl. Není to tvoje vina.' }, { who: 'Táta', t: 'Platit nebudeme. Uložíme chat a jdeme na policii.' }],
+        lines: [{ at: 0.8, who: 'Adam', t: 'Někdo mě vydírá. Kvůli fotce.' }, { at: 4.0, who: 'Táta', t: 'Dobře, žes mi to řekl. Není to tvoje vina.' }, { at: 7.0, who: 'Táta', t: 'Platit nebudeme. Uložíme chat a jdeme na policii.' }],
         next: 'K1' },
 
-      S_alone: { type: 'film', scene: 'roomblue', video: 's07_sam', prop: '📱',
-        clock: '01:12', lines: [{ t: 'Pokoj. 01:12.' }, { t: 'Telefon pořád bliká.' }, { t: 'Adam neví, co dělat.' }],
+      S_alone: { type: 'film', scene: 'roomblue', video: 's15_noc', prop: '📱',
+        clock: '01:12', lines: [{ at: 0.2, t: 'Pokoj. 01:12.' }, { at: 2.2, buzz: true, t: 'Telefon pořád bliká.' }, { at: 5.6, t: 'Adam neví, co dělat.' }],
         choice: { left: { t: 'Nikomu nic', ic: 'moon', next: 'S_d4' }, right: { t: 'Zavolat 116 111', ic: 'call', next: 'S_tell_linka', safe: true }, noTimer: true } },
 
       /* =================== DEN 5 · pátek =================== */
@@ -551,19 +551,19 @@ window.STORIES = window.STORIES || {};
         ] },
 
       S_school: { type: 'film', scene: 'school', video: 's13_skola', prop: '🧢', clock: '08:10',
-        lines: [{ t: 'Škola. 8:10.' }, { t: 'Adam se nemůže soustředit.' }, { who: 'Ondra', t: 'Vypadáš hrozně. Co se děje?' }],
+        lines: [{ at: 0.3, t: 'Škola. 8:10.' }, { at: 1.9, t: 'Adam se nemůže soustředit.' }, { at: 3.9, who: 'Ondra', t: 'Vypadáš hrozně. Co se děje?' }],
         choice: { left: { t: 'Říct Ondrovi', ic: 'heart-chat', next: 'S_tell_ondra', safe: true }, right: { t: 'Nic. Dobrý.', ic: 'zip', next: 'S_n4' }, timeout: 'right' } },
 
       S_tell_ondra: { type: 'film', scene: 'school', video: 's14_ondra', prop: '🫂', set: { told: true },
-        lines: [{ who: 'Adam', t: 'Ta Nela… vydírá mě.' }, { who: 'Ondra', t: 'To je ten fake! Psala i mně.' }, { who: 'Ondra', t: 'Neplať. Jdeme za třídní a zavoláme tvýmu tátovi.' }, { t: 'Za hodinu už to věděl táta. A pak policie.' }],
+        lines: [{ at: 0.3, who: 'Adam', t: 'Ta Nela… vydírá mě.' }, { at: 2.6, who: 'Ondra', t: 'To je ten fake! Psala i mně.' }, { at: 4.8, who: 'Ondra', t: 'Neplať. Jdeme za třídní a zavoláme tvýmu tátovi.' }, { at: 7.6, t: 'Za hodinu už to věděl táta. A pak policie.' }],
         next: 'K1' },
 
       S_n4: { type: 'film', scene: 'roomblue', video: 's15_noc', prop: '📱', clock: '22:30',
-        lines: [{ t: 'Další noc.' }, { t: 'Telefon zase bliká.' }, { t: 'Adam už neví, co dělat.' }],
+        lines: [{ at: 0.2, t: 'Další noc.' }, { at: 2.2, buzz: true, t: 'Telefon zase bliká.' }, { at: 5.6, t: 'Adam už neví, co dělat.' }],
         choice: { left: { t: 'Nikomu nic', ic: 'moon', next: s => (s.paid ? 'K3' : 'K4') }, right: { t: 'Zavolat 116 111', ic: 'call', next: 'S_tell_linka', safe: true }, noTimer: true } },
 
       S_tell_linka: { type: 'film', scene: 'roomblue', video: 's09_linka', prop: '📞', set: { told: true },
-        lines: [{ t: '116 111' }, { who: 'Linka bezpečí', t: 'Ahoj, tady Linka bezpečí. Jsem tu pro tebe.' }, { who: 'Linka bezpečí', t: 'Nejsi v tom sám. Neplať. Pomůžeme ti.' }],
+        lines: [{ at: 0.3, t: '116 111' }, { at: 2.6, who: 'Linka bezpečí', t: 'Ahoj, tady Linka bezpečí. Jsem tu pro tebe.' }, { at: 6.2, who: 'Linka bezpečí', t: 'Nejsi v tom sám. Neplať. Pomůžeme ti.' }],
         next: 'K1' },
 
       /* ---------- ŘÍCT / BLOKOVAT DŘÍV, NEŽ PŘIJDE VYDÍRÁNÍ ---------- */
@@ -576,9 +576,9 @@ window.STORIES = window.STORIES || {};
         lines: [{ at: 0.4, who: 'Adam', t: 'Hele, píše mi nějaká Nela.' }, { at: 3.0, who: 'Ségra', t: 'Znáš ji naživo? Ne? Tak bacha.' },
                 { at: 5.4, who: 'Ségra', t: 'Žádný fotky. A žádný tajný appky.' }, { at: 7.6, who: 'Ségra', t: 'Kdyby něco, jsem vedle.' }],
         next: s => ((s.dayNo || 1) < 2 ? 'S_d2' : 'S_dv') },
-      S_e_linka: { type: 'film', scene: 'roomblue', prop: '📞', set: { toldEarly: true },
-        lines: [{ t: '116 111' }, { who: 'Linka bezpečí', t: 'Ahoj, jsem tu pro tebe.' },
-                { who: 'Linka bezpečí', t: 'Neposílej jí fotky ani nic o sobě.' }, { who: 'Linka bezpečí', t: 'A kdyby tlačila, řekni to tátovi.' }],
+      S_e_linka: { type: 'film', scene: 'roomblue', video: 's09_linka', prop: '📞', set: { toldEarly: true },
+        lines: [{ at: 0.3, t: '116 111' }, { at: 2.4, who: 'Linka bezpečí', t: 'Ahoj, jsem tu pro tebe.' },
+                { at: 5.0, who: 'Linka bezpečí', t: 'Neposílej jí fotky ani nic o sobě.' }, { at: 7.6, who: 'Linka bezpečí', t: 'A kdyby tlačila, řekni to tátovi.' }],
         next: s => ((s.dayNo || 1) < 2 ? 'S_d2' : 'S_dv') },
       S_e_blok: { type: 'film', scene: 'kitchen', video: 's16_snidane', prop: '🫂', set: { toldEarly: true },
         lines: [{ at: 0.4, who: 'Adam', t: 'Tati, zablokoval jsem jednu holku.' }, { at: 3.4, who: 'Táta', t: 'Dobře, žes to řekl.' },
@@ -599,17 +599,17 @@ window.STORIES = window.STORIES || {};
         lines: [{ at: 0.4, who: 'Adam', t: 'Tati… píše mi jedna holka. Je to divný.' }, { at: 3.6, who: 'Táta', t: 'Ukaž… Účet je dva dny starej.' }, { at: 6.6, who: 'Táta', t: 'Dobře, žes přišel. Uložíme to a nahlásíme.' }],
         next: 'K1' },
 
-      S_tell_linka0: { type: 'film', scene: 'roomblue', prop: '📞', set: { told: true },
-        lines: [{ t: '116 111' }, { who: 'Linka bezpečí', t: 'Ahoj, tady Linka bezpečí. Co se děje?' }, { who: 'Linka bezpečí', t: 'Zní to jako falešný profil. Nic jí neposílej.' }, { who: 'Linka bezpečí', t: 'Ukaž to tátovi. Pomůžu ti, jak začít.' }],
+      S_tell_linka0: { type: 'film', scene: 'roomblue', video: 's09_linka', prop: '📞', set: { told: true },
+        lines: [{ at: 0.3, t: '116 111' }, { at: 2.4, who: 'Linka bezpečí', t: 'Ahoj, tady Linka bezpečí. Co se děje?' }, { at: 5.0, who: 'Linka bezpečí', t: 'Zní to jako falešný profil. Nic jí neposílej.' }, { at: 7.6, who: 'Linka bezpečí', t: 'Ukaž to tátovi. Pomůžu ti, jak začít.' }],
         next: 'K1' },
 
-      S_block0: { type: 'film', scene: 'roomblue', prop: '⛔',
-        lines: [{ t: 'Zablokováno.' }, { t: 'Nela už mu nenapíše.' }, { t: 'Ale co když píše i jiným klukům?' }],
+      S_block0: { type: 'film', scene: 'roomblue', video: 's10_blok', prop: '⛔',
+        lines: [{ at: 0.4, t: 'Zablokováno.' }, { at: 4.2, t: 'Nela už mu nenapíše.' }, { at: 7.6, t: 'Ale co když píše i jiným klukům?' }],
         choice: { left: { t: 'Říct tátovi', ic: 'heart-chat', next: s => ((s.dayNo || 1) < 3 && !s.back ? 'S_e_blok' : 'S_tell_tata0'), safe: true },
                   right: { t: 'Nechat to být', ic: 'zip', next: s => ((s.dayNo || 1) < 3 && !s.back ? 'S_back' : 'K2') }, timeout: 'right' } },
 
       S_after: { type: 'film', scene: 'roomblue', video: 's10_blok', prop: '⛔',
-        lines: [{ t: 'Zablokováno.' }, { t: 'Ticho.' }, { t: 'Co když se ozve z jiného účtu?' }],
+        lines: [{ at: 0.4, t: 'Zablokováno.' }, { at: 6.0, t: 'Ticho.' }, { at: 7.6, t: 'Co když se ozve z jiného účtu?' }],
         choice: { left: { t: 'Říct tátovi', ic: 'heart-chat', next: 'S_tell_tata', safe: true }, right: { t: 'Nikomu nic', ic: 'zip', next: s => (s.paid ? 'K3' : 'K2') }, timeout: 'right' } },
     },
 

@@ -49,7 +49,7 @@ const Screens = (() => {
     const ok = () => run === RUN;
     app().innerHTML = `
       <div class="rv">
-        <div class="rv-title" id="rvt"><small>${esc(st.label)} · ${esc(st.hero)}</small><h1>Druhá strana</h1></div>
+        <div class="rv-title" id="rvt"><small>${esc(st.label)} · ${st.ages}</small><h1>Druhá strana</h1></div>
         <div class="laptop" id="lap">
           <div class="lp-bar"><i></i><i></i><i></i><span>${st.id === 'junior' ? 'Chatík · 17 konverzací' : 'Pšt · 46 konverzací'}</span></div>
           <div class="lp-body">
@@ -418,8 +418,8 @@ const Screens = (() => {
           <div class="pr-sign"><span>dítě</span><span>rodič</span></div>
         </div>
         <div class="pg-btns">
-          <a class="btn ghost" href="#/hra/junior">Zahrát Junior</a>
-          <a class="btn big" href="#/hra/senior">Zahrát Senior</a>
+          <a class="btn ghost" href="#/hra/junior">Kamarád ze hry · 10–12</a>
+          <a class="btn big" href="#/hra/senior">Holka z netu · 13–15</a>
         </div>
       </div></div>`;
     $('.pr-quiz').onclick = e => { const b = e.target.closest('.pr-q'); if (b) { b.classList.toggle('open'); sfx('tap'); } };

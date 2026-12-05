@@ -55,19 +55,19 @@ const Teacher = (() => {
   // Metodika: přesně 10 otázek, na které má odpovědět (podrobně v METODIKA.md)
   const METHOD = [
     { ic: 'flag', q: 'O co v té hodině jde?', a: [
-      '<b>Druhá strana</b> · téma: neznámý člověk online a kybergrooming. Junior = základní situace, Senior = složitější scénář (falešný profil, nátlak na fotku, vydírání).',
+      '<b>Druhá strana</b> · téma: neznámý člověk online a kybergrooming. „Kamarád ze hry“ (10–12) = základní situace, „Holka z netu“ (13–15) = složitější scénář (falešný profil, nátlak na fotku, vydírání).',
       '<b>Cíl 1:</b> pozná 5 ze 7 varovných signálů v nové situaci.',
       '<b>Cíl 2:</b> zvolí postup STOP · ULOŽ · ŘEKNI.',
       '<b>Cíl 3:</b> ví, na koho se obrátit, i po chybě (dospělý, 116 111, 158 / 112).'] },
     { ic: 'people', q: 'Pro koho to je?', a: [
-      '<b>Junior</b> 10–12 let (Anna) · <b>Senior</b> 13–15 let (Adam).',
+      '<b>Kamarád ze hry</b> 10–12 let · <b>Holka z netu</b> 13–15 let.',
       'Celá třída, 10–30 dětí. <b>Samostatně</b> se sluchátky, nikdo nevidí volby druhých.',
-      '<b>Ve dvojicích</b>, když chybí zařízení: jeden ovládá, druhý hledá 🚩, každý den se vymění. Senior raději samostatně.',
+      '<b>Ve dvojicích</b>, když chybí zařízení: jeden ovládá, druhý hledá 🚩, každý den se vymění. „Holka z netu“ raději samostatně.',
       'Víte o dítěti, které teď něco podobného prožívá? Mluvte s ním předem.'] },
     { ic: 'save', q: 'Co si mám připravit?', a: [
       '<b>Pomůcky:</b> počítač + projektor, mobil / tablet pro každé dítě (nebo dvojici), sluchátka, tištěná záloha (Tisk).',
       '<b>Týden předem:</b> pošlete rodičům <b>Dopis rodičům</b> (Word, tlačítko nahoře).',
-      '<b>Spuštění:</b> Pro učitele → Junior / Senior → Offline (stáhne videa jen do tohoto počítače) → vyzkoušet QR na svém mobilu.',
+      '<b>Spuštění:</b> Pro učitele → vybrat příběh → Offline (stáhne videa jen do tohoto počítače) → vyzkoušet QR na svém mobilu.',
       '<b>Náklady:</b> 0 Kč. Bez instalace, bez účtu, nic se neodesílá.',
       '<b>Po akci:</b> hra zůstává zdarma na webu, kód je veřejný. Internet jen pro první načtení, pak offline. Při výpadku tištěná varianta.'] },
     { ic: 'chat', q: 'Co mám dělat a říkat?', a: [
@@ -121,8 +121,8 @@ const Teacher = (() => {
         <header class="t-top">
           <a href="#/" class="t-logo">DRUHÁ <span>STRANA</span></a>
           <div class="seg" id="lvl">
-            <button class="${T.level === 'junior' ? 'on' : ''}" data-l="junior">Junior 10–12</button>
-            <button class="${T.level === 'senior' ? 'on' : ''}" data-l="senior">Senior 13–15</button>
+            <button class="${T.level === 'junior' ? 'on' : ''}" data-l="junior">Kamarád ze hry · 10–12</button>
+            <button class="${T.level === 'senior' ? 'on' : ''}" data-l="senior">Holka z netu · 13–15</button>
           </div>
           <div class="t-act">
             <a class="tbtn2" href="#/metodika">${icon('search')}<span>Metodika</span></a>
@@ -153,11 +153,11 @@ const Teacher = (() => {
     if (nx) $('#tnext').onclick = () => goStep(T.step + 1);
     const url = publicUrl();
     if (s.id === 'uvod') {
-      const mine = T.level === 'junior' ? ['controller', 'JUNIOR', '10–12 · Anna', 'm-junior'] : ['phone-heart', 'SENIOR', '13–15 · Adam', 'm-senior'];
+      const mine = T.level === 'junior' ? ['controller', STORIES.junior.label, '10–12 let', 'm-junior'] : ['phone-heart', STORIES.senior.label, '13–15 let', 'm-senior'];
       el.innerHTML = `<div class="t-hero">
         <div class="t-hero-l">
           <h1 class="t-logo-xl">DRUHÁ<br><span>STRANA</span></h1>
-          <div class="t-pick ${mine[3]}">${icon(mine[0])}<div><b>${mine[1]}</b><small>${mine[2]}</small></div></div>
+          <div class="t-pick ${mine[3]}">${icon(mine[0])}<div><b>${esc(mine[1])}</b><small>${mine[2]}</small></div></div>
         </div>
         <div class="t-join">${QR.svg(url, { dark: '#121116', light: '#ffffff', quiet: 2 })}<p class="t-url">${esc(url.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</p></div>
       </div>`;
@@ -239,9 +239,9 @@ const Teacher = (() => {
     document.body.classList.add('light');
     document.getElementById('app').innerHTML = `
       <div class="met">
-        <div class="prn-bar no-print"><a href="#/ucitel">← Zpět</a><a class="tbtn2" href="${DOPIS}" download>${icon('home')}<span>Dopis rodičům</span></a><button class="btn" onclick="window.print()">${icon('print')} Vytisknout</button></div>
+        <div class="prn-bar no-print"><a href="#/ucitel">← Zpět</a><a class="tbtn2" href="${DOPIS}" download>${icon('home')}<span>Dopis rodičům</span></a><button class="btn" data-act="print">${icon('print')} Vytisknout</button></div>
         <header class="met-h"><small>Metodika · 45 min</small><h1>DRUHÁ <span>STRANA</span></h1>
-          <p>Neznámý člověk online. Junior 10–12 · Senior 13–15. Odpovědi na 10 otázek, které má metodika mít.</p></header>
+          <p>Neznámý člověk online. Kamarád ze hry 10–12 · Holka z netu 13–15. Odpovědi na 10 otázek, které má metodika mít.</p></header>
         <div class="met-grid">${METHOD.map((m, i) => `
           <section class="met-c"><div class="met-q">${icon(m.ic, 'met-ic')}<small>${i < 10 ? i + 1 : '+'}</small><h2>${esc(m.q)}</h2></div>
             <ul>${m.a.map(x => `<li>${x}</li>`).join('')}</ul></section>`).join('')}
@@ -400,7 +400,7 @@ const Teacher = (() => {
       <div class="prn">
         <div class="prn-bar no-print"><a href="#/ucitel">← Zpět</a>
           <div class="seg"><a class="${rev ? '' : 'on'}" href="#/tisk">Na hodinu</a><a class="${rev ? 'on' : ''}" href="#/tisk/opakovani">Opakování (další hodina)</a></div>
-          <button class="btn" onclick="window.print()">${icon('print')} Vytisknout</button></div>
+          <button class="btn" data-act="print">${icon('print')} Vytisknout</button></div>
         ${lvls.map(rev ? id => reviewFor(id) + reviewKey(id) : sheetFor).join('')}
       </div>`;
   }
