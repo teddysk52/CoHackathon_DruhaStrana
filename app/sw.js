@@ -1,8 +1,8 @@
 /* Offline cache: aplikace se po prvním otevření spustí i bez internetu.
    Videa a ikony se ukládají při prvním přehrání nebo tlačítkem „Offline“ v režimu učitele. */
-const CORE = 'ds-core-v11';
+const CORE = 'ds-core-v12';
 const MEDIA = 'ds-media-v7';
-const FILES = ['./', 'index.html', 'css/app.css', 'js/core.js', 'js/qr.js', 'js/story-junior.js', 'js/story-senior.js', 'js/voices.js',
+const FILES = ['./', 'index.html', 'css/app.css', 'js/core.js', 'js/qr.js', 'js/story-junior.js', 'js/story-senior.js',
   'js/scenes.js', 'js/game.js', 'js/screens.js', 'js/teacher.js', 'js/pitch.js', 'js/main.js', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CORE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });

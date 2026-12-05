@@ -170,7 +170,7 @@ const Teacher = (() => {
     const vids = new Set();
     Object.values(STORIES).forEach(s => Object.values(s.nodes).forEach(n => n.video && vids.add(n.video)));
     const urls = [...vids].flatMap(v => [`assets/video/${v}.mp4`, `assets/video/${v}.jpg`])
-      .concat(Object.keys(ICONS).map(k => `assets/icons/${k}.png`), Object.keys(window.VOICE || {}).map(k => `assets/voice/${k}.m4a`));
+      .concat(Object.keys(ICONS).map(k => `assets/icons/${k}.png`));
     // stahuje se přes service worker, ten soubory uloží do své mediální cache (sw.js · MEDIA)
     await navigator.serviceWorker.ready;
     let ok = 0;
