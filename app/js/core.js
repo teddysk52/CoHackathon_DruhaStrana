@@ -75,7 +75,8 @@ const HELP_PARENTS = { ic: 'home', t: '606 021 021', s: 'Rodičovská linka', hr
 /* ---------- NASTAVENÍ ---------- */
 const SETTINGS = Object.assign({ mute: false, timer: true }, JSON.parse(localStorage.getItem('ds_settings') || '{}'));
 function saveSettings() { localStorage.setItem('ds_settings', JSON.stringify(SETTINGS)); }
-const DEV = /[?&]dev=1/.test(location.search);
+const DEV = /[?&]dev=[12]/.test(location.search);          // skok na uzel: ?dev=1#/hra/junior/J_p3
+const DEV_LABEL = /[?&]dev=2/.test(location.search);       // + vlevo dole id uzlu a video
 
 /* ---------- ZVUKY (bez souborů, WebAudio syntéza) ----------
    sfx(k)        krátké efekty

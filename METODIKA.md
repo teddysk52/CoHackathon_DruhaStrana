@@ -40,7 +40,7 @@ Po hodině dítě:
 | čas | učitel | děti |
 |---|---|---|
 | **0–5** Úvod | Promítne úvodní obrazovku s QR kódem (žáci naskenují, nebo opíšou adresu). Zeptá se: „Kdo si někdy psal s někým, koho nezná? Nemusíte odpovídat nahlas.“ Vysvětlí: dnes zahrajete film, rozhodujete vy, každý sám. | Otevřou odkaz, zvolí JUNIOR / SENIOR, nasadí sluchátka. |
-| **5–25** Hra | Spustí časovač v režimu učitele. Chodí po třídě. Když se dítě zarazí, nabídne pauzu. Neradí, co zvolit. | Sledují film, vybírají ze 2 voleb, v telefonu čtou zprávy, označují 🚩 podezřelé zprávy, mohou kdykoliv uložit, zablokovat, nahlásit nebo říct. Dostanou jeden ze 4 konců (v Senior 5 – kdo odmítne přejít na Pšt, „Nela“ se stáhne) a uvidí **Druhou stranu**. Pak **zabezpečí telefon postavy** (5 přepínačů soukromí, každý s vysvětlením) a projdou Novou situaci. Kdo dohraje, zahraje jinou cestu. |
+| **5–25** Hra | Spustí časovač v režimu učitele. Chodí po třídě. Když se dítě zarazí, nabídne pauzu. Neradí, co zvolit. | Sledují film, vybírají ze 2 voleb, v telefonu čtou zprávy, označují 🚩 podezřelé zprávy, mohou kdykoliv uložit, zablokovat, nahlásit nebo říct. Dostanou jeden z 5 konců (kdo hned odmítne, padouch se stáhne: konec ODMÍTL/A) a uvidí **Druhou stranu**. Pak **zabezpečí telefon postavy** (5 přepínačů soukromí, každý s vysvětlením) a projdou Novou situaci. Kdo dohraje, zahraje jinou cestu. |
 | **25–30** Konce | Krok „Konce“: „Zvedněte ruku podle barvy konce.“ Zapíše počty. Zeptá se zelených: „Co jste udělali jinak?“ | Hlásí se podle barvy. Nikdo nemusí říkat, co volil. |
 | **30–38** Rozbor | Krok „Rozbor“: čte 5 otázek, odpověď ukáže až po diskusi. Nacvičí s třídou **STOP · ULOŽ · ŘEKNI** (gestem: dlaň = stop, prsty = screenshot, ruka na srdci = řeknu). | Diskutují, nacvičí gesta. |
 | **38–43** Ověření | Krok „Ověření“: promítá 5 nových situací. Třída ukazuje palcem (dolů = signál, nahoru = v pohodě). U signálu: „Co uděláš?“ | Odpovídají. Každé dítě má navíc vlastní test v aplikaci (Nová situace). |
@@ -58,6 +58,7 @@ Kompletní řešení (každá zpráva, správný signál a proč) je v režimu *
 | Konec | Barva | Co znamená | Klíčová věta pro rozbor |
 |---|---|---|---|
 | HRDINKA / HRDINA | zelená | řeklo to dospělému / zavolalo 116 111 | „Říct to není prásknutí.“ |
+| ODMÍTLA / ODMÍTL | mátová | hned řeklo „ne“, padouch se stáhl | „Odmítnout je silné. Ale on píše dalším, řekni to.“ |
 | NAPŮL | žlutá | odešlo nebo zablokovalo, ale nikomu nic neřeklo | „Odejít je dobře. Říct je líp.“ |
 | NA POSLEDNÍ CHVÍLI / ZAPLATIL | oranžová | uteklo na poslední chvíli / zaplatilo | „Příště to řekni dřív.“ / „Placení nepomůže.“ |
 | TMA / SÁM | korálová | šlo s cizím / zůstalo s tím samo | „Tohle se nemuselo stát. Na každém kroku šlo odejít.“ |
@@ -117,7 +118,7 @@ Režim **Tisk** obsahuje pracovní list (zprávy + legenda signálů), **rozhodo
 **Licence:** písmo General Sans (Fontshare, ITF Free Font License); emoji jako záložní ikony (systémová písma zařízení). Kód: vlastní, lze sdílet pod MIT.
 
 ## 13. Co funguje a co je zatím návrh
-**Funguje:** obě verze (Junior, Senior) od začátku do konce, 4 konce, 7 signálů, pasti, ověření profilu, nástroje STOP·ULOŽ·ŘEKNI, Druhá strana, shrnutí, Zabezpeč telefon, test Nová situace, Kam se obrátit, domácí mise s QR pro rodiče, stránka Pro rodiče, režim učitele s QR, tisk, offline, prezentace.
+**Funguje:** obě verze (Junior, Senior) od začátku do konce, 5 konců, 7 signálů, pasti, ověření profilu, nástroje STOP·ULOŽ·ŘEKNI, Druhá strana, shrnutí, Zabezpeč telefon, test Nová situace, Kam se obrátit, domácí mise s QR pro rodiče, stránka Pro rodiče, režim učitele s QR, tisk, offline, prezentace.
 **Zatím návrh:** část videí (místo nich náhradní scény), ukrajinská jazyková verze, další případy (viz níže), sdílené výsledky třídy online.
 
 ## 14. Rozšíření

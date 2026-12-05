@@ -61,6 +61,8 @@ STORIES.junior = {
     { l: 'Učitelka', ic: 'teacher', next: 'J_tell_ucitelka' },
     { l: '116 111',  ic: 'call',    next: 'J_tell_linka' },
   ],
+  tellFrom: 3,                                            // od 3. dne vede „Říct“ ke konci K1
+  tellEarly: ['J_e_mama', 'J_e_ucitelka', 'J_e_linka'],   // dřív: dospělý poradí a hraje se dál
 
   endings: {
     K1: { n: 1, color: 'mint',   ic: 'shield', title: 'HRDINKA',            line: 'Říct to není prásknutí.',            sub: 'Dospělí uložili důkazy a Kubu nahlásili policii.' },
@@ -130,7 +132,7 @@ STORIES.junior = {
       lines: [{ at: 0.3, n: 'kuba', t: 'Haló? 🥺' }, { at: 1.9, n: 'kuba', t: 'Mám pro tebe něco vzácnýho 🦄' }, { at: 3.7, t: 'Anna bere telefon.' }],
       next: 'J_p1' },
 
-    J_p1: { type: 'phone', app: 'pixelov', with: 'kuba',
+    J_p1: { type: 'phone', app: 'pixelov', with: 'kuba', pre: 2,
       msgs: [
         { from: 'kuba', text: 'Ahoj! Tvůj ostrov je nejlepší 😍', sig: ['lichotky'] },
         { from: 'kuba', item: { ic: 'unicorn', title: 'Zlatý jednorožec', sub: 'vzácný dárek' }, sig: ['darek'] },
@@ -386,6 +388,24 @@ STORIES.junior = {
       lines: [{ at: 0.3, t: 'Večer v kuchyni.' }, { at: 1.6, t: 'Anna kouká pod stolem do mobilu.' }, { at: 3.2, who: 'Máma', t: 'S kým si pořád píšeš?' }],
       choice: { left: { t: 'Říct mámě', ic: 'heart-chat', next: 'J_tell', safe: true }, right: { t: 'S nikým…', ic: 'zip', next: 'J_d4' }, timeout: 'right' } },
 
+    /* ---------- ŘEKLA TO BRZY (den 1–2): dospělý poradí, příběh jde dál ---------- */
+    J_e_mama: { type: 'film', scene: 'kitchen', prop: '🫂', set: { toldEarly: true },
+      lines: [{ who: 'Anna', t: 'Mami, píše mi jeden kluk ze hry.' }, { who: 'Máma', t: 'Díky, žes mi to řekla.' },
+              { who: 'Máma', t: 'Nic o sobě mu nepiš. A dárky od cizích neber.' }, { who: 'Máma', t: 'Kdyby chtěl něco divnýho, hned za mnou.' }],
+      next: s => ((s.dayNo || 1) < 2 ? 'J_d2' : 'J_d3') },
+    J_e_ucitelka: { type: 'film', scene: 'school', prop: '🏫', set: { toldEarly: true },
+      lines: [{ who: 'Anna', t: 'Paní učitelko, píše mi kluk ze hry.' }, { who: 'Učitelka', t: 'Dobře, žes přišla.' },
+              { who: 'Učitelka', t: 'Žádné údaje o sobě. Žádné fotky.' }, { who: 'Učitelka', t: 'A řekni to i doma, jo?' }],
+      next: s => ((s.dayNo || 1) < 2 ? 'J_d2' : 'J_d3') },
+    J_e_linka: { type: 'film', scene: 'room', prop: '📞', set: { toldEarly: true },
+      lines: [{ t: '116 111' }, { who: 'Linka bezpečí', t: 'Ahoj, jsem tu pro tebe.' },
+              { who: 'Linka bezpečí', t: 'Nic o sobě mu neposílej.' }, { who: 'Linka bezpečí', t: 'A kdyby chtěl tajnosti, řekni to mámě.' }],
+      next: s => ((s.dayNo || 1) < 2 ? 'J_d2' : 'J_d3') },
+    J_e_blok: { type: 'film', scene: 'kitchen', prop: '🫂', set: { toldEarly: true },
+      lines: [{ who: 'Anna', t: 'Mami, zablokovala jsem jednoho kluka.' }, { who: 'Máma', t: 'Dobře, žes mi to řekla.' },
+              { who: 'Máma', t: 'Kdyby se ozval z jinýho účtu, hned mi to ukaž.' }],
+      next: 'J_dn' },
+
     J_tell: { type: 'film', scene: 'kitchen', video: 'j10_mama', prop: '🫂', set: { told: true },
       lines: [{ at: 0.3, who: 'Anna', t: 'Mami… píše mi nějakej Kuba.' }, { at: 3.0, who: 'Máma', t: 'Díky, žes mi to řekla.' }, { at: 5.5, who: 'Máma', t: 'Nic se neděje. Ukážeš mi to?' }, { at: 8.0, t: 'Spolu uložily důkazy a Kubu nahlásily.' }],
       next: 'K1' },
@@ -550,7 +570,7 @@ STORIES.junior = {
 
     J_after: { type: 'film', scene: 'room', video: 'j09_potom', prop: '📱',
       lines: [{ at: 0.4, t: 'Kuba přestal psát.' }, { at: 3.4, t: 'Jeho profil pořád svítí. Online.' }, { at: 7.6, t: 'Píše teď někomu jinému?' }],
-      choice: { left: { t: 'Nikomu nic', ic: 'zip', next: 'J_dn' }, right: { t: 'Říct mámě', ic: 'heart-chat', next: 'J_tell', safe: true }, timeout: 'left' } },
+      choice: { left: { t: 'Nikomu nic', ic: 'zip', next: 'J_dn' }, right: { t: 'Říct mámě', ic: 'heart-chat', next: s => ((s.dayNo || 1) < 3 ? 'J_e_blok' : 'J_tell'), safe: true }, timeout: 'left' } },
 
     /* ---------- zablokovaný Kuba se vrací ---------- */
     J_dn: { type: 'day', day: 'Později', date: 'o pár dní později', clock: '18:20', line: 'Někdo ti píše.', next: s => (s.blocked ? 'J_new' : 'J_new2') },

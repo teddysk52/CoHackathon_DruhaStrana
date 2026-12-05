@@ -68,6 +68,7 @@ for (const st of Object.values(globalThis.STORIES)) {
     }
   }
   (st.tell || []).forEach(t => go('tell', t.next));
+  (st.tellEarly || []).forEach(t => go('tellEarly', t));
   if (st.block) go('block', st.block.next);
   for (const s of st.signals) if (!SIGNALS.includes(s)) err(`signál „${s}“ není v SIGNALS (core.js)`);
 

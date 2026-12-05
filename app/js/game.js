@@ -65,7 +65,7 @@ const Game = (() => {
   }
   function stop() {
     if (!S) return;
-    S.run = ++RUNSEQ; stopVideo(); stopCountdown(); amb(null); tension(false);
+    S.run = ++RUNSEQ; stopVideo(); stopVoice(); stopCountdown(); amb(null); tension(false);
   }
   let RUNSEQ = 0;
   const alive = run => S && run === S.run && document.getElementById('game');
@@ -74,14 +74,14 @@ const Game = (() => {
   function go(id) {
     if (typeof id === 'function') id = id(S);
     const run = S.run = ++RUNSEQ;
-    clearChoices(); closeAllSheets();
+    clearChoices(); closeAllSheets(); stopVoice();
     if (S.story.endings[id]) { stop(); return Screens.ending(S, id); }
     const node = S.story.nodes[id];
     if (!node) { console.error('Chybí uzel', id); return; }
     S.nodeId = id; S.node = node;
     if (node.set) Object.assign(S, node.set);
     prefetchFrom(node);
-    if (DEV) $('#dev').textContent = id + (node.video ? '  ·  assets/video/' + node.video + '.mp4' : '');
+    if (DEV_LABEL) $('#dev').textContent = id + (node.video ? '  ·  assets/video/' + node.video + '.mp4' : '');
     (node.type === 'film' ? playFilm : node.type === 'day' ? playDay : playPhone)(node, run);
   }
 
@@ -117,13 +117,13 @@ const Game = (() => {
         </div>
       </div>
       <div class="g-layer" id="glayer"></div>
-      ${DEV ? '<div class="dev" id="dev"></div>' : ''}
+      ${DEV_LABEL ? '<div class="dev" id="dev"></div>' : ''}
     </div>`;
     $('#hx').onclick = confirmExit;
     $('#hm').onclick = () => {
       SETTINGS.mute = !SETTINGS.mute; saveSettings();
       $('#hm').innerHTML = SETTINGS.mute ? SVG.mute : SVG.vol; $('#hm').setAttribute('aria-pressed', !SETTINGS.mute);
-      if (SETTINGS.mute) { amb(null); tension(false); } else if ($('#chat.danger')) tension(true);
+      if (SETTINGS.mute) { amb(null); tension(false); stopVoice(); } else if ($('#chat.danger')) tension(true);
       if (S.video) S.video.muted = SETTINGS.mute;
     };
     $('#pscreen').addEventListener('click', e => {
@@ -151,7 +151,10 @@ const Game = (() => {
         ${node.line ? `<p>${esc(node.line)}</p>` : ''}
       </div>`;
     sfx('reveal');
-    await waitOrTap(node.ms || (node.line ? 5200 : 3400));
+    const vk = node.line && voDur(S.nodeId + '_d') ? S.nodeId + '_d' : null;
+    const vt = vk && setTimeout(() => alive(run) && voice(vk), 700);
+    await waitOrTap(Math.max(node.ms || (node.line ? 5200 : 3400), vk ? voDur(vk) * 1000 + 1500 : 0));
+    clearTimeout(vt); stopVoice();
     if (!alive(run)) return;
     go(node.next);
   }
@@ -175,7 +178,7 @@ const Game = (() => {
             ? `<span class="rc-s on" data-s="${k}" style="animation-delay:${.15 + i * .12}s">${icon(SIGNALS[k].ic)}<b>${esc(SIGNALS[k].l)}</b></span>`
             : `<button class="rc-s miss" data-k="${k}" style="animation-delay:${.15 + i * .12}s">${icon('lock')}<b>?</b></button>`).join('')}</div>
           <p class="rc-why" id="rcw">${got < sigs.length ? 'Klepni na zámek a uvidíš, co ti uteklo.' : ''}</p>
-          <p class="rc-n">${got === sigs.length ? `Všechno jsi viděl${st.id === 'junior' ? 'a' : ''}. 👀` : `Odhaleno ${got} z ${sigs.length}. Zbytek ti utekl.`}</p>
+          <p class="rc-n">${got === sigs.length ? `Všechno jsi viděl${st.id === 'junior' ? 'a' : ''}. 👀` : `Odhaleno ${got} z ${sigs.length}.`}</p>
           <div class="rc-q"><span>Jak se u toho cítí ${esc(st.hero)}?</span>
             <div class="rc-mood">${MOODS.map(([e, l], i) => `<button data-i="${i}"><i>${e}</i><small>${l}</small></button>`).join('')}</div>
             <p class="rc-a" id="rca"></p>
@@ -214,10 +217,12 @@ const Game = (() => {
     if (v) await playVideo(v, node.lines || [], run);
     else {
       await wait(350);
-      for (const ln of node.lines || []) {
+      const ls = node.lines || [];
+      for (let i = 0; i < ls.length; i++) {
         if (!alive(run)) return;
-        showLine(ln);
-        await waitOrTap(dur(ln));
+        const vd = showLine(ls[i], `${S.nodeId}_${i}`);
+        await waitOrTap(Math.max(dur(ls[i]), vd * 1000 + 450));
+        stopVoice();
       }
     }
     if (!alive(run)) return;
@@ -276,25 +281,37 @@ const Game = (() => {
       $('#media').appendChild(v); S.video = v;
       const show = () => v.classList.add('on');
       requestAnimationFrame(show); setTimeout(show, 60);   // rAF se v pozadí zpozdí
-      let shown = -1, done = false;
+      let shown = -1, done = false, busy = false, out = false;
+      const id = S.nodeId;
       const cues = () => {
         const d = v.duration || 6;
         return lines.map((ln, i) => ln.at != null ? ln.at : d * (i + 0.1) / Math.max(lines.length, 1));
       };
-      v.ontimeupdate = () => {
-        const c = cues(); let k = -1;
-        c.forEach((x, i) => { if (v.currentTime >= x) k = i; });
-        if (k !== shown) { shown = k; if (k >= 0) showLine(lines[k]); }
+      const next = () => showLine(lines[++shown], `${id}_${shown}`);
+      // titulky jdou po sobě; dokud mluví hlas, další počká
+      const tick = () => {
+        if (done || busy || shown + 1 >= lines.length || v.currentTime < cues()[shown + 1]) return;
+        if (next()) { busy = true; voiceIdle().then(() => { busy = false; tick(); }); }
       };
-      const end = () => {
-        if (done) return; done = true;
-        v.onended = null; $('#tap').onclick = null;
-        if (shown < lines.length - 1 && lines.length) showLine(lines[lines.length - 1]);
-        res();
+      v.ontimeupdate = tick;
+      const finish = () => { if (out) return; out = true; $('#tap').onclick = null; res(); };
+      const end = async () => {
+        if (done) return; done = true; v.onended = null;
+        // video skončilo: dořekne zbylé věty (obraz stojí na posledním snímku)
+        await voiceIdle();
+        while (!out && alive(run) && shown < lines.length - 1) {
+          if (next()) await voiceIdle(); else if (shown < lines.length - 1) await wait(1400);
+        }
+        finish();
       };
       v.onended = end;
       const t0 = Date.now();
-      $('#tap').onclick = () => { if (Date.now() - t0 > 1200) { v.pause(); end(); } };
+      $('#tap').onclick = () => {
+        if (Date.now() - t0 < 1200) return;
+        done = true; v.pause(); stopVoice();
+        if (shown < lines.length - 1 && lines.length) showLine(lines[shown = lines.length - 1]);
+        finish();
+      };
       v.play().catch(() => { v.muted = true; v.play().catch(end); });
     });
   }
@@ -316,20 +333,39 @@ const Game = (() => {
     });
   }
 
-  function showLine(ln) {
+  /* ---------------- DABING: assets/voice/<uzel>_<řádek>.m4a (tools/voice.mjs) ---------------- */
+  let VO = null;
+  const voDur = k => (k && window.VOICE && VOICE[k] && !SETTINGS.mute && SPEED === 1) ? VOICE[k][0] : 0;
+  function voice(k) {
+    stopVoice();
+    const d = voDur(k); if (!d) return 0;
+    const a = new Audio(`assets/voice/${k}.m4a`);
+    let fin; a.done = new Promise(r => { fin = r; });
+    a.fin = () => { if (VO === a) { VO = null; if (S && S.video) S.video.volume = 1; } fin(); };
+    a.onended = a.onerror = a.fin;
+    VO = a; if (S.video) S.video.volume = 0.3;   // video ztiší, ať je hlas slyšet
+    a.play().catch(a.fin);
+    return d;
+  }
+  function stopVoice() { if (VO) { VO.pause(); VO.fin(); } }
+  const voiceIdle = () => VO ? VO.done : Promise.resolve();
+
+  // vrací délku namluvené věty v s (0 = bez hlasu)
+  function showLine(ln, key) {
     const fn = $('#fnotif'), s = $('#subs');
-    if (!fn || !s) return;
+    if (!fn || !s) return 0;
     if (ln.buzz && S.video) buzz([300, 200, 300]);   // telefon hráče zavibruje spolu s videem
     if (ln.n) {
       const c = S.story.contacts[ln.n];
       fn.innerHTML = `<div class="fn">${icon(c.ic, 'av')}<div><b>${esc(c.name)}</b><span>${esc(ln.t)}</span></div></div>`;
       fn.classList.remove('on'); void fn.offsetWidth; fn.classList.add('on');
       s.classList.remove('on'); sfx('notif');
-      return;
+      return 0;
     }
     fn.classList.remove('on');
     s.innerHTML = (ln.who ? `<small>${esc(ln.who)}</small>` : '') + `<span>${esc(ln.t)}</span>`;
     s.classList.remove('on'); void s.offsetWidth; s.classList.add('on');
+    return ln.buzz ? 0 : voice(key);
   }
   function hideSub() { $('#subs')?.classList.remove('on'); $('#fnotif')?.classList.remove('on'); }
 
@@ -380,7 +416,8 @@ const Game = (() => {
     const wasOn = S.phoneOn;
     const thread = node.app + ':' + node.with;
     setClock(node.clock);
-    if (node.open === 'home' && S.thread !== thread) {
+    const fromHome = node.open === 'home' && S.thread !== thread;
+    if (fromHome) {
       renderHome(node.app, node);
       if (!wasOn) { openPhone(); await wait(750); } else await wait(250);
       if (!alive(run)) return;
@@ -399,10 +436,21 @@ const Game = (() => {
     }
     if (node.countdown || S.cdEnd) startCountdown(node.countdown);
 
+    // zprávy, které přišly, než hráč telefon otevřel (náhled v notifikaci), už v chatu jsou
+    const inc = m => m && m.from !== 'me' && m.from !== 'sys';
+    const pre = node.pre != null ? node.pre : (fromHome && inc(node.msgs[0]) ? 1 : 0);
     for (let i = 0; i < node.msgs.length; i++) {
       await gate(run); if (!alive(run)) return;
       const m = node.msgs[i];
-      if (m.from !== 'me' && m.from !== 'sys') { await typing(m, run); if (!alive(run)) return; }
+      if (i < pre) {
+        addMsg(m);
+        if (i === pre - 1) {
+          await wait(900); if (!alive(run)) return;
+          if (!S.coach && node.msgs.slice(0, pre).some(x => x.from === S.story.villain)) { S.coach = true; await coach(); }
+        }
+        continue;
+      }
+      if (inc(m)) { await typing(m, run); if (!alive(run)) return; }
       else await wait(300);
       addMsg(m.shot === 'log' ? logShot(m) : m);
       if (!S.coach && m.from === S.story.villain) {
@@ -906,9 +954,11 @@ const Game = (() => {
       <p class="sh-foot">Říct to není prásknutí.</p>`);
     sh.el.onclick = e => {
       const b = e.target.closest('.tell-o'); if (!b) return;
-      const o = S.story.tell[+b.dataset.i];
+      const i = +b.dataset.i, o = S.story.tell[i], st = S.story;
       S.told = true; sh.close(); sfx('good');
-      const next = (S.node && S.node.tellNext) || o.next;
+      // první dny: dospělý pomůže a poradí, ale příběh jde dál (Kuba/Nela zatím „nic neudělali“)
+      const early = st.tellFrom && (S.dayNo || 1) < st.tellFrom && st.tellEarly;
+      const next = (S.node && S.node.tellNext) || (early ? st.tellEarly[i] : o.next);
       setTimeout(() => go(next), 320);
     };
   }

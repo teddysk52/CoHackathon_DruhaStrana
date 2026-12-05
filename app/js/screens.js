@@ -33,7 +33,6 @@ const Screens = (() => {
         <div class="end-glow"></div>
         <div class="end-in">
           ${icon(e.ic, 'end-ic')}
-          <small class="kicker">${(n => `Jeden ${n === 4 ? 'ze' : 'z'} ${n} konců`)(Object.keys(st.endings).length)}</small>
           <h1>${esc(e.title)}</h1>
           <p class="end-line">${esc(e.line)}</p>
           <p class="end-sub">${esc((!S.crisis && e.subEarly) || e.sub)}</p>
@@ -160,7 +159,7 @@ const Screens = (() => {
       <div class="pg"><div class="pg-in">
         ${dots(2)}
         <h2 class="pg-h">${esc(sc.title)}</h2>
-        <p class="mis-p">Ať se to nestane znovu. Přepni, co je potřeba.</p>
+        <p class="mis-p">Přepni, co je potřeba.</p>
         <div class="sec-phone">
           <div class="sec-h">${esc(sc.app)}</div>
           <div class="sec-list" id="secl">${sc.items.map((it, i) => `
@@ -345,8 +344,8 @@ const Screens = (() => {
             <p class="mis-p">Vyber 3 vlajky, které ukážeš doma.</p>
             <div class="fl-sum pick" id="pick">${st.signals.map(k => `<button class="fs ${chosen.has(k) ? 'on' : ''}" data-k="${k}">${icon(SIGNALS[k].ic, 'fs-ic')}<span>${esc(SIGNALS[k].l)}</span></button>`).join('')}</div>
             <div class="mis-tasks">
-              <div class="mt">${icon('phone', 'mt-ic')}<span>Ukaž doma jednu zprávu z Nové situace. <b>Ať hádají: signál, nebo v pohodě?</b></span></div>
-              <div class="mt">${icon('home', 'mt-ic')}<span><b>Rodinná dohoda:</b> Když se mi online stane něco divného, řeknu to ________. Nikdo se nebude zlobit.</span></div>
+              <div class="mt">${icon('phone', 'mt-ic')}<span>Ukaž doma zprávu z testu. <b>Signál, nebo v pohodě?</b></span></div>
+              <div class="mt">${icon('home', 'mt-ic')}<span><b>Dohoda:</b> Když se online stane něco divného, řeknu to ________.</span></div>
             </div>
           </div>
           <div class="story-card" id="card"></div>

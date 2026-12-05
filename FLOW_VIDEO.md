@@ -129,9 +129,9 @@ Photorealistic cinematic still, 35mm, 16:9. An empty dark teenage boy's bedroom 
 Photorealistic cinematic still, 35mm, 16:9. An empty modern family kitchen in a Czech apartment, kitchen table with three chairs, counter with a coffee machine, fridge, window with soft morning daylight. Clean, slightly cold palette, film grain. No people, no text.
 ```
 
-**L8 · Skatepark Bory**
+**L8 · Skatepark Štvanice (Praha)**
 ```
-Photorealistic cinematic still, 35mm, 16:9. An empty concrete skatepark at golden hour, quarter-pipes and ledges with faded graffiti, long shadows, Czech panel-house blocks in the background, warm low sun and lens flare, film grain. No people, no text.
+Photorealistic cinematic still, 35mm, 16:9. An empty riverside concrete skatepark on an island in Prague at golden hour, quarter-pipes and ledges with faded graffiti, a railway bridge overhead, the Vltava river and old Prague rooftops in the background, warm low sun and lens flare, film grain. No people, no text.
 ```
 
 ---
@@ -324,7 +324,7 @@ Style: cinematic 35mm film look, shallow depth of field, soft film grain, deep b
 ### `s12_skatepark` · Den 2 — Ondra: «Nikdy jsem ji neviděl 🤔»
 Ингредиенты: **B1 Adam + B2 Ondra + L8 skatepark**
 ```
-Golden-hour concrete skatepark. Adam (navy hoodie) and Ondra (backwards red cap, olive overshirt) sit on the edge of a quarter-pipe, both with their backs to the camera, legs dangling, skateboards beside them, panel-house blocks and low sun ahead. 0–4s: wide shot, they sit and watch the park. 4–7s: Ondra leans over and points at the phone in Adam's hand. 7–10s: Adam shrugs and pulls the phone away; slow push-in on their silhouettes.
+Golden-hour concrete skatepark. Adam (navy hoodie) and Ondra (backwards red cap, olive overshirt) sit on the edge of a quarter-pipe, both with their backs to the camera, legs dangling, skateboards beside them, the river and Prague rooftops with low sun ahead. 0–4s: wide shot, they sit and watch the park. 4–7s: Ondra leans over and points at the phone in Adam's hand. 7–10s: Adam shrugs and pulls the phone away; slow push-in on their silhouettes.
 Style: cinematic 35mm film look, shallow depth of field, soft film grain, warm golden light and lens flare. Slow steady camera, both boys centered. Teenagers' faces are never shown. No readable graffiti text, no logos. Audio: distant skateboard wheels, wind, no speech, no music.
 ```
 
