@@ -1,0 +1,26 @@
+# DRUHÁ STRANA
+
+Interaktivní film a telefon o kybergroomingu. Hráč několik dní píše s „kamarádem“ z internetu a pozná, kdo je na druhé straně.
+
+- **Junior (10–12):** Anna a Kuba z Pixelova
+- **Senior (13–15):** Adam a nela.zz
+
+Tým **Malý princ** · Co-hackathon Plzeň 2026
+
+## Spuštění
+```bash
+node serve.js
+```
+→ http://localhost:5173. Čistý HTML/CSS/JS, bez závislostí, po prvním načtení funguje i offline.
+
+## Co je kde
+| | |
+|---|---|
+| [`app/`](app) | aplikace (podrobnosti v [app/README.md](app/README.md)) |
+| [`METODIKA.md`](METODIKA.md) | metodika pro učitele |
+| [`PITCH.md`](PITCH.md) | prezentace pro porotu (živě v aplikaci na `#/pitch`) |
+| [`KONCEPT_DRUHA_STRANA.md`](KONCEPT_DRUHA_STRANA.md) | koncept |
+| [`FLOW_VIDEO.md`](FLOW_VIDEO.md) | prompty a postup pro videa z Google Flow |
+| [`flow_ingredients/`](flow_ingredients) | referenční obrázky postav a míst pro Flow |
+
+Pomoc: **Linka bezpečí 116 111** (zdarma, nonstop).

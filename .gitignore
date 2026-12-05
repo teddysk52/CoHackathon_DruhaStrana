@@ -1,0 +1,7 @@
+.DS_Store
+.claude/
+node_modules/
+
+# surové klipy z Google Flow (zmenšené verze jsou v app/assets/video)
+flow/
+flow_originals/

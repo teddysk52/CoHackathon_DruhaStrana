@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAKE V LOBBY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a loud team game for kids, plus a clear concept brief for jury and teachers
+   IDEA a game lobby on the class projector where one player is a FAKE; three acts = the three learning goals of the brief
+   PICTURE the playable game itself: acts bar, lobby of block avatars, fast chat, flag buttons, DM practice, unmask, rescue
+   COLOUR violet game housing, sunny yellow page and buttons, coral for flags, mint for a catch
+   TYPE Rubik 900 display + Inter text
+   LAYOUT game first, full width; under it: the concept in one screen, acts, lesson, ages, kit, packs, criteria, pitch, Q&A, plan */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121016);--ink:light-dark(#17131f,#f3eff8);--mute:light-dark(#5b5466,#b9b0c6);--sun:light-dark(#ffd23f,#2b2310);--sunink:light-dark(#17131f,#fff1c2);--vio:#4b23c8;--vio2:#3a1a9e;--y:#ffd23f;--flag:#ff5a4e;--mint:#2fd38a;--line:light-dark(#e6e1ec,#2e2838);--card:light-dark(#ffffff,#1c1823)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+html[data-lang=cs] body [lang=ru]{display:none!important}
+html:not([data-lang=cs]) body [lang=cs]{display:none!important}
+h1,h2,h3{font-family:Rubik,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:900}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:900;margin-bottom:14px}
+h3{font-size:19px;font-weight:800;margin-bottom:6px}
+p{margin:0 0 8px;max-width:70ch}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(4vw,12px);padding-right:max(4vw,12px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sun);color:var(--sunink)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:start;margin-bottom:16px}
+.head p{font-size:18px;margin:8px 0 0}
+.lang{display:flex;border:2px solid currentColor;border-radius:999px;overflow:hidden}
+.lang button{font:700 15px Inter,sans-serif;padding:8px 16px;min-height:44px;border:0;background:none;color:inherit}
+.lang button[aria-pressed=true]{background:var(--sunink);color:var(--sun)}
+.game{background:var(--vio);color:#fff;border-radius:24px;padding:clamp(10px,1.6vw,18px);position:relative;overflow:hidden;box-shadow:0 10px 0 var(--vio2)}
+.gtop{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.logo{font:900 clamp(26px,3.6vw,40px)/1 Rubik,sans-serif;color:var(--y)}
+.acts{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.acts span{font:700 14px Inter,sans-serif;padding:6px 12px;border-radius:999px;background:var(--vio2);color:#bfaef5}
+.acts span.on{background:var(--y);color:#17131f}
+.acts span.done{color:#fff}
+.teams{display:flex;flex-wrap:wrap;gap:8px}
+.team{display:flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:6px 12px 6px 6px;min-height:44px;background:var(--vio2);color:#fff;font:700 15px Inter,sans-serif}
+.team i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:900 15px Rubik,sans-serif;font-style:normal;color:#17131f}
+.team b{font:900 18px Rubik,sans-serif;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.team.me{box-shadow:inset 0 0 0 2px var(--y)}
+.team.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.15)}}
+.gmain{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px}
+.lobby{background:var(--vio2);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.lobby h3{font-size:14px;color:#d9ccff;font-family:Inter,sans-serif;font-weight:700;margin:2px 4px 4px}
+.pl{display:flex;align-items:center;gap:8px;padding:4px;border-radius:10px;font-weight:600;font-size:14px}
+.pl svg{width:34px;height:34px;flex:none}
+.pl.talk{background:rgba(255,255,255,.14)}
+.chatbox{position:relative;background:#f5f2ff;color:#17131f;border-radius:16px;height:400px;overflow:hidden}
+.chat{height:100%;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{display:flex;gap:8px;align-items:flex-start;animation:pop .25s ease-out}
+.m svg{width:32px;height:32px;flex:none}
+.bub{background:#fff;border-radius:4px 14px 14px 14px;padding:6px 11px;border:1px solid #e3dcf3;font-size:16px;line-height:1.35;max-width:85%}
+.bub b{display:block;font-size:13px}
+.tag{display:inline-block;margin-top:4px;font:700 13px Inter,sans-serif;border-radius:999px;padding:1px 9px;color:#fff;background:#0f8a5f}
+.tag.miss{background:#d13a30}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#17131f;color:#fff;font:700 16px Inter,sans-serif;padding:10px 16px;border-radius:12px;max-width:90%;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none;z-index:2}
+.toast.on{opacity:1}.toast.good{background:var(--mint);color:#0b2a1c}.toast.bad{background:var(--flag)}
+.flags{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.fl{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--y);color:#17131f;border:0;border-radius:14px;padding:10px 4px 8px;min-height:84px;font:800 15px Rubik,sans-serif;box-shadow:0 5px 0 #c99a00;transition:transform .08s}
+.fl:active{transform:translateY(4px);box-shadow:0 1px 0 #c99a00}
+.fl svg{width:34px;height:34px}
+.ov{position:absolute;inset:0;background:rgba(32,10,92,.94);display:flex;align-items:center;justify-content:center;padding:18px;z-index:5;overflow-y:auto}
+.ov[hidden]{display:none}
+.ovin{max-width:660px;width:100%;margin:auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.ovin h2{color:var(--y);font-size:clamp(28px,5vw,46px);margin:0}
+.ovin p{color:#efe9ff;font-size:17px;margin:0 auto}
+.big{font:900 20px Rubik,sans-serif;background:var(--y);color:#17131f;border:0;border-radius:16px;padding:14px 28px;min-height:56px;box-shadow:0 6px 0 #c99a00}
+.vote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.vote button{background:var(--vio);border:2px solid #7d5cf0;border-radius:14px;color:#fff;padding:10px 6px;font:700 14px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px}
+.vote svg{width:54px;height:54px}
+.unmask{position:relative;width:150px;height:150px}
+.unmask svg{position:absolute;inset:0;width:100%;height:100%}
+.mask{transition:transform 1s cubic-bezier(.6,-.5,.4,1)}
+.mask.off{transform:translate(40px,-170px) rotate(-35deg)}
+.age{font:900 clamp(40px,7vw,64px)/1 Rubik,sans-serif;color:var(--flag);transition:opacity .4s}
+.recap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.recap span{display:flex;align-items:center;gap:6px;background:var(--vio);border-radius:10px;padding:4px 10px;font-size:14px;font-weight:600}
+.recap svg{width:20px;height:20px}
+.dm{background:#f5f2ff;color:#17131f;border-radius:16px;padding:12px;text-align:left;width:100%}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;width:100%}
+.steps button{background:#fff;color:#17131f;border:0;border-radius:14px;padding:10px 12px;font:700 15px Inter,sans-serif;min-height:52px;display:flex;align-items:center;gap:8px;text-align:left}
+.steps button.ok{background:#c9f5df}.steps button.no{background:#ffd9d6}
+.steps button i{font-style:normal;font:900 15px Rubik,sans-serif;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#ede8f8;flex:none}
+.ans{display:grid;gap:8px;width:100%}
+.ans button{background:#fff;color:#17131f;border:0;border-radius:14px;padding:12px 14px;font:600 16px Inter,sans-serif;text-align:left;min-height:52px}
+.ans button.wrong{background:#ffd9d6}.ans button.right{background:#c9f5df}
+.fbk{min-height:1.5em;color:#ffd2ce;font-weight:600}
+.rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.rule div{background:var(--y);color:#17131f;border-radius:16px;padding:10px 6px}
+.rule svg{width:56px;height:56px}
+.rule b{display:block;font:900 clamp(22px,4vw,32px) Rubik,sans-serif}
+.rule span{font-size:13px;font-weight:600}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px;color:#d9ccff;background:none;border:2px solid #7d5cf0;border-radius:999px;padding:6px 12px;min-height:44px}
+.sw[aria-pressed=true]{background:var(--y);color:#17131f;border-color:var(--y)}
+.under{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-top:12px;font-size:14px;color:#d9ccff}
+.note{font-size:13px;opacity:.85;margin-top:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.c2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.box p,.box li{font-size:15px}
+.box p:last-child{margin:0}
+.act{border-radius:18px;padding:18px;color:#17131f;display:flex;flex-direction:column;gap:8px}
+.act .n{font:900 15px Inter,sans-serif;opacity:.7}
+.act h3{font-size:clamp(24px,3vw,30px);margin:0}
+.act .goal{background:rgba(255,255,255,.55);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.a1{background:var(--y)}.a2{background:#a8c4ff}.a3{background:#9be8c3}
+.lead{font:800 clamp(20px,2.6vw,28px)/1.25 Rubik,sans-serif;max-width:46ch;margin-bottom:18px}
+.sched{display:grid;gap:0}
+.sched .r{display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sched .t{font:900 20px Rubik,sans-serif;white-space:nowrap}
+.sched b{display:block}
+.lesson{display:flex;border-radius:14px;overflow:hidden;margin:4px 0 18px}
+.seg{padding:10px;color:#fff;min-height:70px;font-size:13px;line-height:1.25}
+.seg strong{display:block;font:900 20px Rubik,sans-serif}
+.s1{background:#7b5cff}.s2{background:#c99a00}.s3{background:#2f6bff}.s4{background:#e5484d}.s5{background:#0f8a5f}.s6{background:#17131f}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--mute)}
+td:first-child{font-weight:700;width:28%}
+.dark{background:var(--vio);color:#fff}
+.dark .box{background:var(--vio2);border-color:#6a46e6;color:#fff}
+.dark .sched .r{border-color:#6a46e6}
+.say{font:900 clamp(22px,3vw,32px)/1.15 Rubik,sans-serif;max-width:34ch;margin-bottom:16px;color:var(--y)}
+.chip{display:inline-block;font:700 13px Inter,sans-serif;border-radius:999px;padding:2px 10px;margin-bottom:6px;background:var(--line);color:var(--ink)}
+.chip.on{background:#0f8a5f;color:#fff}.chip.demo{background:#2f6bff;color:#fff}.chip.off{background:var(--flag);color:#fff}
+ul{margin:6px 0 0;padding-left:18px}li{margin:4px 0}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font:800 18px Rubik,sans-serif;cursor:pointer;min-height:32px}
+details p{margin:8px 0 0}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;margin-top:14px}
+.toc a{flex:none;color:inherit;font-weight:700;font-size:14px;border:2px solid currentColor;border-radius:999px;padding:6px 12px;text-decoration:none}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.shake{animation:shake .4s}
+@media(max-width:860px){.c3{grid-template-columns:minmax(0,1fr)}.c2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.gmain{grid-template-columns:minmax(0,1fr)}.lobby{flex-direction:row;overflow-x:auto;padding:8px}.lobby h3{display:none}.pl{flex-direction:column;font-size:12px;gap:2px;min-width:64px;text-align:center}.chatbox{height:340px}.fl{min-height:72px;font-size:12px}.fl svg{width:28px;height:28px}.vote{grid-template-columns:repeat(2,minmax(0,1fr))}.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lesson{flex-direction:column}.seg{min-height:0}.sched .r{grid-template-columns:minmax(0,1fr);gap:4px}.team{font-size:13px;padding-right:8px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;width:auto}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute);font-weight:600}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="band top">
+<div class="wrap">
+ <div class="head">
+  <div>
+   <h1>FAKE V LOBBY</h1>
+   <p lang="ru"><b>Командная игра-детектив на 45 минут против kybergroomingu.</b> В лобби игры прячется фейк. Класс ловит его красные флаги, сам безопасно заканчивает его переписку и спасает подругу, которая уже ошиблась. 3 акта = 3 цели задания.</p>
+   <p lang="cs"><b>Týmová detektivní hra na 45 minut proti kybergroomingu.</b> V herní lobby se skrývá fake. Třída chytá jeho červené vlajky, sama bezpečně ukončí jeho konverzaci a zachrání kamarádku, která už chybu udělala. 3 akty = 3 cíle zadání.</p>
+  </div>
+  <div class="lang" role="group" aria-label="Jazyk / Язык"><button type="button" id="l-ru" aria-pressed="true">RU</button><button type="button" id="l-cs" aria-pressed="false">CZ</button></div>
+ </div>
+
+ <div class="game" id="game">
+  <div class="gtop">
+   <div class="logo">FAKE V LOBBY</div>
+   <div class="teams" id="teams"></div>
+  </div>
+  <div class="acts" id="acts"><span>Akt 1 · Lov</span><span>Akt 2 · Tvůj tah</span><span>Akt 3 · Záchrana</span></div>
+  <div class="gmain">
+   <div class="lobby" id="lobby"></div>
+   <div class="chatbox"><div class="toast" id="toast"></div><div class="chat" id="chat" aria-live="polite"></div></div>
+  </div>
+  <div class="flags" id="flags"></div>
+  <div class="under">
+   <span>Ve třídě: týmy zvedají papírovou vlajku, učitel klikne na tým, který byl první, a zeptá se „proč?“.</span>
+   <button type="button" class="sw" id="tts" aria-pressed="false">Číst zprávy nahlas</button>
+  </div>
+  <div class="ov" id="ov"><div class="ovin" id="ovin"></div></div>
+ </div>
+ <p class="note" lang="ru">Играбельное демо: ты играешь за «Lišky», остальные команды — боты. Если медлишь, они забирают флаг. Ники, игра и истории вымышленные. Тексты сообщений — черновик, их нужно согласовать с полицейским ментором.</p>
+ <p class="note" lang="cs">Hratelná ukázka: hraješ za Lišky, ostatní týmy jsou boti, a když váháš, vezmou ti vlajku. Přezdívky, hra i příběhy jsou smyšlené. Texty zpráv jsou návrh ke konzultaci s policejním mentorem.</p>
+ <nav class="toc" aria-label="Obsah">
+  <a href="#akty"><span lang="ru">3 акта</span><span lang="cs">3 akty</span></a><a href="#hodina"><span lang="ru">Урок</span><span lang="cs">Hodina</span></a><a href="#vek"><span lang="ru">Возраст</span><span lang="cs">Věk</span></a><a href="#bezpecnost"><span lang="ru">Безопасность</span><span lang="cs">Bezpečnost</span></a><a href="#balicky"><span lang="ru">Расширение</span><span lang="cs">Rozšíření</span></a><a href="#kriteria"><span lang="ru">Критерии</span><span lang="cs">Kritéria</span></a><a href="#pitch"><span lang="ru">Презентация</span><span lang="cs">Prezentace</span></a><a href="#plan"><span lang="ru">План</span><span lang="cs">Plán</span></a>
+ </nav>
+</div>
+</section>
+
+<section class="band" id="akty">
+<div class="wrap">
+ <h2 lang="ru">Идея в одном предложении</h2><h2 lang="cs">Nápad v jedné větě</h2>
+ <p class="lead" lang="ru">Дети не слушают лекцию про опасности, а играют детективов: каждый акт игры отрабатывает одну из трёх целей задания.</p>
+ <p class="lead" lang="cs">Děti neposlouchají přednášku o nebezpečí, hrají detektivy. Každý akt hry nacvičí jeden ze tří cílů zadání.</p>
+ <div class="c3">
+  <div class="act a1"><span class="n">Akt 1</span><h3>LOV</h3>
+   <p lang="ru">Быстрый чат лобби. Команды поднимают нужный из 5 флагов и объясняют «почему». Ложная тревога на нормальное сообщение — штраф.</p>
+   <p lang="cs">Rychlý chat v lobby. Týmy zvednou správnou z 5 vlajek a vysvětlí „proč“. Falešný poplach na normální zprávu = mínus body.</p>
+   <div class="goal" lang="ru">Цель 1: распознать сигналы и объяснить, чем они опасны</div><div class="goal" lang="cs">Cíl 1: rozpoznat varovné signály a vysvětlit, co je nebezpečné</div></div>
+  <div class="act a2"><span class="n">Akt 2</span><h3>TVŮJ TAH</h3>
+   <p lang="ru">Фейк пишет уже вашей команде. Нужно руками закончить переписку в правильном порядке: не отвечать, сохранить доказательство, заблокировать, пожаловаться, сказать взрослому. В парах то же самое на бумажном телефоне.</p>
+   <p lang="cs">Fake píše přímo vašemu týmu. Konverzaci musíte ukončit ve správném pořadí: neodpovídat, uložit důkaz, zablokovat, nahlásit, říct dospělému. Ve dvojicích totéž na papírovém mobilu.</p>
+   <div class="goal" lang="ru">Цель 2: на практике попробовать безопасный шаг</div><div class="goal" lang="cs">Cíl 2: prakticky vyzkoušet bezpečný postup</div></div>
+  <div class="act a3"><span class="n">Akt 3</span><h3>ZÁCHRANA</h3>
+   <p lang="ru">Разоблачение фейка, потом пишет Эма: она уже отправила фото и школу и боится. Класс выбирает, что ей ответить. Финал — жесты STOP · BLOK · ŘEKNI и Kartička důvěry.</p>
+   <p lang="cs">Odhalení fakea, pak píše Ema: už poslala fotku a školu a bojí se. Třída vybere, co jí odpoví. Finále: gesta STOP · BLOK · ŘEKNI a Kartička důvěry.</p>
+   <div class="goal" lang="ru">Цель 3: знать, к кому обратиться, даже если уже ошибся</div><div class="goal" lang="cs">Cíl 3: vědět, na koho se obrátit, i když už udělal chybu</div></div>
+ </div>
+ <div class="cols" style="margin-top:18px">
+  <div class="box"><h3 lang="ru">Почему детям интересно</h3><h3 lang="cs">Proč to děti baví</h3><ul lang="ru"><li>Команды, очки, скорость</li><li>Мир, который они знают: лобби, скины, «gg»</li><li>Сообщения до 8 слов + озвучка</li><li>Встают, поднимают флаги, показывают жесты</li><li>Маска слетает — это перескажут на перемене</li></ul><ul lang="cs"><li>Týmy, body, rychlost</li><li>Svět, který znají: lobby, skiny, „gg“</li><li>Zprávy do 8 slov + předčítání</li><li>Vstávají, zvedají vlajky, dělají gesta</li><li>Padající maska, o které budou mluvit o přestávce</li></ul></div>
+  <div class="box"><h3 lang="ru">Почему учителю легко</h3><h3 lang="cs">Proč je to pro učitele snadné</h3><ul lang="ru"><li>Ноутбук + проектор, 10 минут подготовки</li><li>Один HTML-файл, интернет не нужен</li><li>Сценарий урока по минутам и ключ ответов</li><li>При сбое техники всё то же на бумаге</li></ul><ul lang="cs"><li>Notebook + projektor, 10 minut přípravy</li><li>Jeden HTML soubor, bez internetu</li><li>Scénář po minutách a klíč odpovědí</li><li>Při výpadku vše na papíře</li></ul></div>
+  <div class="box"><h3 lang="ru">Почему поверит жюри</h3><h3 lang="cs">Proč tomu porota uvěří</h3><ul lang="ru"><li>Каждый акт = цель из задания</li><li>Полиция предупреждает: преступники ищут детей и на игровых платформах</li><li>Нет game over, нет обвинения жертвы</li><li>Тот же движок для других тем и офлайн-безопасности</li></ul><ul lang="cs"><li>Každý akt = cíl ze zadání</li><li>Policie upozorňuje: pachatelé hledají děti i na herních platformách</li><li>Žádný game over, žádné obviňování oběti</li><li>Stejný motor pro další témata i offline bezpečnost</li></ul></div>
+ </div>
+</div>
+</section>
+
+<section class="band top" id="hodina">
+<div class="wrap">
+ <h2 lang="ru">Урок на 45 минут</h2><h2 lang="cs">Hodina na 45 minut</h2>
+ <div class="lesson" aria-hidden="true">
+  <div class="seg s1" style="flex:5 1 0"><strong>5′</strong>Úvod</div>
+  <div class="seg s2" style="flex:15 1 0"><strong>15′</strong>Akt 1 · Lov</div>
+  <div class="seg s3" style="flex:5 1 0"><strong>5′</strong>Akt 2</div>
+  <div class="seg s4" style="flex:5 1 0"><strong>5′</strong>Odhalení</div>
+  <div class="seg s5" style="flex:8 1 0"><strong>8′</strong>Akt 3</div>
+  <div class="seg s6" style="flex:7 1 0"><strong>7′</strong>Bleskovka</div>
+ </div>
+ <div class="sched" id="sched"></div>
+ <div class="c2" style="margin-top:18px">
+  <div class="box"><h3 lang="ru">3 проверяемые цели (для методики)</h3><h3 lang="cs">3 ověřitelné cíle (do metodiky)</h3>
+   <ul lang="ru"><li>В новой ситуации ученик отмечает минимум 3 из 5 сигналов и у каждого пишет, чем он опасен.</li><li>Ученик называет шаги завершения переписки в правильном порядке: сохранить доказательство → заблокировать → пожаловаться → сказать взрослому.</li><li>Ученик называет 2 взрослых, к которым пойдёт, и Linka bezpečí 116 111 и знает, что может обратиться за помощью, даже если ошибся.</li></ul>
+   <ul lang="cs"><li>Žák v nové situaci označí alespoň 3 z 5 signálů a u každého napíše, proč je nebezpečný.</li><li>Žák seřadí kroky ukončení komunikace: uložit důkaz → zablokovat → nahlásit → říct dospělému.</li><li>Žák jmenuje 2 dospělé, za kterými by šel, a Linku bezpečí 116 111 a ví, že pomoc smí hledat i po vlastní chybě.</li></ul></div>
+  <div class="box"><h3 lang="ru">Проверка и задание домой</h3><h3 lang="cs">Ověření a domácí úkol</h3>
+   <p lang="ru"><b>Bleskovka:</b> новая ситуация, а не повтор. Discord-подобный сервер, «тренер-ютубер» обещает славу и просит видео. Каждый сам отмечает сигналы и пишет, что сделает.</p><p lang="cs"><b>Bleskovka:</b> nová situace, ne opakování. Server typu Discord, „trenér-youtuber“ slibuje slávu a chce video. Každý sám označí signály a napíše, co udělá.</p>
+   <p lang="ru"><b>«Otestuj rodiče»:</b> карточка с 6 сообщениями. Ребёнок засекает, за сколько родитель или бабушка найдёт флаги, и объясняет их. Ребёнок становится учителем, совет доходит до семьи.</p><p lang="cs"><b>„Otestuj rodiče“:</b> kartička se 6 zprávami. Dítě stopuje, za jak dlouho rodič nebo babička najde vlajky, a vysvětlí je. Dítě je učitel a rada se dostane do rodiny.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="vek">
+<div class="wrap">
+ <h2 lang="ru">Два уровня: 10–12 и 13–15</h2><h2 lang="cs">Dvě úrovně: 10–12 a 13–15</h2>
+ <p lang="ru">Задание просит выбрать узкую группу. Методику пишем на 10–12, как в PDF («základní situace»). Уровень 13–15 — это тот же движок с другим сценарием, показываем его как готовое расширение.</p>
+ <p lang="cs">Zadání chce užší skupinu. Metodiku píšeme pro 10–12, jak říká PDF („základní situace“). Úroveň 13–15 je stejný motor s jiným scénářem a ukážeme ji jako připravené rozšíření.</p>
+ <div class="c2">
+  <div class="box"><span class="chip on" lang="ru">Основная методика</span><span class="chip on" lang="cs">Hlavní metodika</span><h3>10–12 · Herní lobby</h3><ul lang="ru"><li>Фейк выдаёт себя за ровесника, «Niky_12»</li><li>Сигналы: подарок, тайна, «пиши в другом месте», фото + школа, давление</li><li>Цель фейка: фото, школа, встреча. Ничего откровенного</li></ul><ul lang="cs"><li>Fake se vydává za vrstevníka „Niky_12“</li><li>Signály: dárek, tajemství, jinam, fotka + škola, nátlak</li><li>Cíl fakea: fotka, škola, schůzka. Nic explicitního</li></ul></div>
+  <div class="box"><span class="chip demo" lang="ru">Расширение, после согласования</span><span class="chip demo" lang="cs">Rozšíření po konzultaci</span><h3>13–15 · Sociální síť</h3><ul lang="ru"><li>Фейк — «16 лет, крутой», засыпает комплиментами, «ты взрослее своих»</li><li>+2 флага: «любовная бомбардировка» и угроза</li><li>Право отказать, не платить, не пересылать, сказать взрослому, 116 111</li></ul><ul lang="cs"><li>Fake „16 let, cool“, zahrnuje lichotkami, „jsi vyspělejší než ostatní“</li><li>+2 vlajky: love bombing a výhrůžka</li><li>Právo odmítnout, neplatit, nepřeposílat, říct dospělému, 116 111</li></ul></div>
+ </div>
+</div>
+</section>
+
+<section class="band top" id="bezpecnost">
+<div class="wrap">
+ <h2 lang="ru">Безопасность и работа учителя</h2><h2 lang="cs">Bezpečnost a práce učitele</h2>
+ <div class="cols">
+  <div class="box"><h3 lang="ru">Если ребёнок расскажет свой опыт</h3><h3 lang="cs">Když dítě sdělí vlastní zkušenost</h3><ul lang="ru"><li>Поблагодарить и не разбирать при классе</li><li>«Поговорим после урока» — разговор один на один</li><li>Не расследовать самому и не обвинять</li><li>Сообщить школьному metodik prevence или руководству. При угрозе — Policie 158</li></ul><ul lang="cs"><li>Poděkovat, nerozebírat před třídou</li><li>„Promluvíme si po hodině“, rozhovor mezi čtyřma očima</li><li>Nevyšetřovat, neobviňovat</li><li>Informovat školního metodika prevence či vedení, při ohrožení Policie 158</li></ul></div>
+  <div class="box"><h3 lang="ru">Правила игры</h3><h3 lang="cs">Pravidla hry</h3><ul lang="ru"><li>Только вымышленные ники, нерабочие ссылки, никаких настоящих аккаунтов</li><li>Никто не должен рассказывать о себе, всё происходит через персонажей</li><li>Без запугивания: «большинство людей в сети нормальные, учимся видеть сигналы»</li><li>Вина всегда на взрослом, который манипулирует, а не на ребёнке</li></ul><ul lang="cs"><li>Jen smyšlené přezdívky, nefunkční odkazy, žádné skutečné účty</li><li>Nikdo nemusí mluvit o sobě, vše přes postavy</li><li>Bez strašení: „většina lidí online je v pohodě, učíme se poznat signály“</li><li>Vina je vždy na dospělém manipulátorovi, ne na dítěti</li></ul></div>
+  <div class="box"><h3 lang="ru">Профилактика ≠ помощь после инцидента</h3><h3 lang="cs">Prevence ≠ pomoc po incidentu</h3><ul lang="ru"><li><b>До:</b> распознать флаги, не отвечать, не уходить в другое приложение</li><li><b>После:</b> не удалять переписку, сделать скриншот, заблокировать, пожаловаться, сказать взрослому</li><li>Интимные материалы никогда не скачивать и не пересылать, этим занимается взрослый или полиция</li><li>Шаги с доказательствами согласовать с ментором</li></ul><ul lang="cs"><li><b>Před:</b> poznat vlajky, neodpovídat, nejít jinam</li><li><b>Po:</b> nemazat konverzaci, screenshot, zablokovat, nahlásit, říct dospělému</li><li>Intimní materiály nikdy nestahovat ani nepřeposílat, řeší dospělý či policie</li><li>Postup s důkazy odsouhlasit s mentorem</li></ul></div>
+  <div class="box"><h3 lang="ru">Техника и доступность</h3><h3 lang="cs">Technika a dostupnost</h3><ul lang="ru"><li>Один HTML-файл, работает офлайн, можно скачать после хакатона</li><li>Крупный текст для проектора, озвучка</li><li>Затраты: только печать</li><li>Бумажный режим: учитель читает сообщения со сценария</li></ul><ul lang="cs"><li>Jeden HTML soubor, offline, ke stažení i po akci</li><li>Velké písmo pro projektor, předčítání</li><li>Náklady: jen tisk</li><li>Papírový režim: učitel čte zprávy ze scénáře</li></ul></div>
+ </div>
+</div>
+</section>
+
+<section class="band dark" id="balicky">
+<div class="wrap">
+ <h2 lang="ru">Один движок — «пакеты флагов» для любой безопасности</h2><h2 lang="cs">Jeden motor, „balíčky vlajek“ pro jakoukoli bezpečnost</h2>
+ <p lang="ru">Последний критерий жюри: расширение на другие онлайн-темы <b>и на другие области безопасности</b>. Механика «поток сообщений + красные флаги + твой шаг» подходит для всего. Новый пакет — это новый файл сценария и новые флаги, код не меняется.</p>
+ <p lang="cs">Poslední kritérium poroty: rozšíření na další online témata <b>i na další bezpečnostní oblasti</b>. Mechanika „proud zpráv + červené vlajky + tvůj tah“ sedí na vše. Nový balíček = nový scénář a vlajky, kód se nemění.</p>
+ <div class="cols" id="packs"></div>
+</div>
+</section>
+
+<section class="band" id="kriteria">
+<div class="wrap">
+ <h2 lang="ru">Как это закрывает каждый критерий</h2><h2 lang="cs">Jak to plní každé kritérium</h2>
+ <table class="stack"><thead><tr><th><span lang="ru">Критерий</span><span lang="cs">Kritérium</span></th><th><span lang="ru">Наш ответ</span><span lang="cs">Naše odpověď</span></th></tr></thead><tbody id="crit"></tbody></table>
+</div>
+</section>
+
+<section class="band dark" id="pitch">
+<div class="wrap">
+ <p class="say" lang="ru">Презентация: жюри не слушает, а играет. 5 минут, растягиваются до того времени, что даст организатор.</p>
+ <p class="say" lang="cs">Prezentace: porota neposlouchá, hraje. 5 minut, natáhne se na čas od organizátora.</p>
+ <div class="sched" id="pitchList"></div>
+</div>
+</section>
+
+<section class="band" id="plan">
+<div class="wrap">
+ <h2 lang="ru">Что жюри спросит и что ответить</h2><h2 lang="cs">Co se porota zeptá a co odpovědět</h2>
+ <div id="qa"></div>
+ <h2 style="margin-top:32px" lang="ru">План до воскресенья и роли</h2><h2 style="margin-top:32px" lang="cs">Plán do neděle a role</h2>
+ <div class="cols">
+  <div class="box"><h3 lang="ru">Пт, сегодня вечером</h3><h3 lang="cs">Pá večer</h3><ul lang="ru"><li>Согласовать с полицейским ментором сценарий, флаги и шаги с доказательствами</li><li>Финальные тексты: 3 раунда, DM, Эма, Bleskovka</li></ul><ul lang="cs"><li>Mentor schválí scénář, vlajky a postup s důkazy</li><li>Finální texty: 3 kola, DM, Ema, Bleskovka</li></ul></div>
+  <div class="box"><h3 lang="ru">Сб</h3><h3 lang="cs">So</h3><ul lang="ru"><li>Прототип: 3 раунда, режим учителя, ключ ответов</li><li>Печать: флаги, карточки для голосования, бумажный телефон, Bleskovka, Otestuj rodiče, Kartička důvěry</li><li>Методика целиком</li><li>Тест: человек со стороны проводит раунд по методике</li></ul><ul lang="cs"><li>Prototyp: 3 kola, režim učitele, klíč</li><li>Tisk: vlajky, hlasovací karty, papírový mobil, Bleskovka, Otestuj rodiče, Kartička důvěry</li><li>Celá metodika</li><li>Test: cizí člověk odvede kolo podle metodiky</li></ul></div>
+  <div class="box"><h3 lang="ru">Вс</h3><h3 lang="cs">Ne</h3><ul lang="ru"><li>Второй пакет флагов для живой демонстрации</li><li>Источники, лицензии, использование AI</li><li>3 полных прогона презентации с таймером</li></ul><ul lang="cs"><li>Druhý balíček vlajek na živou ukázku</li><li>Zdroje, licence, využití AI</li><li>3 celé zkoušky prezentace se stopkami</li></ul></div>
+  <div class="box"><h3 lang="ru">Роли</h3><h3 lang="cs">Role</h3><ul lang="ru"><li>Разработчик: движок, раунды, режим учителя</li><li>Сценарист: тексты и работа с ментором</li><li>Методист: методика и ключ ответов</li><li>Дизайнер: все печатные материалы</li><li>Спикер: презентация и ответы на вопросы</li></ul><ul lang="cs"><li>Vývojář: motor, kola, režim učitele</li><li>Scenárista: texty a mentor</li><li>Metodik: metodika a klíč</li><li>Designér: všechny tiskoviny</li><li>Řečník: prezentace a Q&amp;A</li></ul></div>
+ </div>
+ <p class="note" lang="ru">Linka bezpečí 116 111 (бесплатно, круглосуточно) · Policie 158. Цифры исследований перед презентацией проверить в первоисточниках (e-bezpeci.cz, policie.gov.cz).</p>
+ <p class="note" lang="cs">Linka bezpečí 116 111 (zdarma, nonstop) · Policie 158. Čísla z výzkumů před prezentací ověřit v originále (e-bezpeci.cz, policie.gov.cz).</p>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const face=(c,h,s)=>'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="30" height="30" rx="7" fill="'+c+'"/><path d="M5 16V13a7 7 0 0 1 7-7h16a7 7 0 0 1 7 7v3c-5-4-9-3-15-3s-10-1-15 3z" fill="'+h+'"/><rect x="12" y="19" width="5" height="6" rx="1.5" fill="#17131f"/><rect x="23" y="19" width="5" height="6" rx="1.5" fill="#17131f"/><rect x="13" y="20" width="2" height="2" fill="#fff"/><rect x="24" y="20" width="2" height="2" fill="#fff"/>'+(s?'<path d="M15 29q5 4 10 0" stroke="#17131f" stroke-width="2.2" fill="none" stroke-linecap="round"/>':'<path d="M15 31q5-4 10 0" stroke="#17131f" stroke-width="2.2" fill="none" stroke-linecap="round"/>')+'</svg>';
+const ADULT='<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="28" height="31" rx="9" fill="#9b93a8"/><path d="M6 15c2-7 6-9 14-9s12 2 14 9c-4-3-8-4-14-4s-10 1-14 4z" fill="#4a4357"/><rect x="11" y="16" width="7" height="2" rx="1" fill="#4a4357"/><rect x="22" y="16" width="7" height="2" rx="1" fill="#4a4357"/><rect x="13" y="20" width="4" height="4" rx="1" fill="#17131f"/><rect x="23" y="20" width="4" height="4" rx="1" fill="#17131f"/><path d="M10 27q10 10 20 0v4q-10 8-20 0z" fill="#6f6780"/><rect x="16" y="29" width="8" height="2" rx="1" fill="#17131f"/></svg>';
+const P=[{n:"PepaPro",c:"#4f8cff",h:"#1d2b6b"},{n:"Ema_kočka",c:"#ff9ec7",h:"#7a3b1d"},{n:"Niky_12",c:"#ffd23f",h:"#6b3a1a",fake:1},{n:"Tomík07",c:"#5fd39b",h:"#17131f"},{n:"Lucka.bb",c:"#c79bff",h:"#e0b04a"},{n:"xDavidx",c:"#ff8a5b",h:"#5a2d0c"}];
+const IC={
+gift:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="12" width="24" height="7" rx="2" fill="#ff5a4e"/><rect x="6" y="19" width="20" height="10" rx="2" fill="#ff5a4e"/><rect x="14" y="12" width="4" height="17" fill="#17131f"/><path d="M16 12c-4-6-10-5-8-1 1 2 6 1 8 1zm0 0c4-6 10-5 8-1-1 2-6 1-8 1z" fill="#17131f"/></svg>',
+secret:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="14" width="18" height="14" rx="3" fill="#17131f"/><path d="M11 14v-3a5 5 0 0 1 10 0v3" stroke="#17131f" stroke-width="3" fill="none"/><circle cx="16" cy="21" r="2.4" fill="#ff5a4e"/></svg>',
+away:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="15" height="20" rx="3" fill="none" stroke="#17131f" stroke-width="3"/><path d="M13 16h15m-5-5 5 5-5 5" stroke="#ff5a4e" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+photo:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="9" width="26" height="18" rx="4" fill="#17131f"/><rect x="10" y="5" width="12" height="6" rx="2" fill="#17131f"/><circle cx="16" cy="18" r="5.5" fill="#ff5a4e"/><circle cx="16" cy="18" r="2.4" fill="#17131f"/></svg>',
+push:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="11" fill="none" stroke="#17131f" stroke-width="3"/><path d="M16 10v7l5 3" stroke="#ff5a4e" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M12 3h8" stroke="#17131f" stroke-width="3" stroke-linecap="round"/></svg>'};
+const F=[{id:"gift",t:"Dárek",x:"Dárek od cizího = později „dlužíš mi“"},{id:"secret",t:"Tajemství",x:"Tajemství před rodiči = STOP"},{id:"away",t:"Jinam",x:"Jinam = tam, kde nikdo nehlídá"},{id:"photo",t:"Fotka a údaje",x:"Fotka + škola = ví, kde tě najde"},{id:"push",t:"Nátlak",x:"Spěch a „dlužíš mi“ = nátlak"}];
+const M=[[0,"kdo jde bedwars?"],[1,"jaa 🙋‍♀️"],[2,"Emo tvůj skin je nejhezčí na serveru 😍"],[3,"gg lol"],[2,"Emo posílám ti 1000 diamantů 🎁","gift"],[4,"já chci taky 😭"],[2,"ale neříkej to našim ok? 🤫","secret"],[5,"kdo má taky wifi jak brambora"],[2,"napiš mi na SnapTalk, jen my dvě","away"],[0,"ten tvůj hrad je hustej"],[2,"pošli fotku a do jaký chodíš školy?","photo"],[2,"rychle!! dala jsem ti diamanty, dlužíš mi","push"]];
+const T=[{n:"Lišky",c:"#ff8a5b",me:1},{n:"Sovy",c:"#c79bff"},{n:"Žraloci",c:"#4fc3ff"},{n:"Draci",c:"#5fd39b"}];
+const DS=[{id:"reply",t:"Odpovědět"},{id:"shot",t:"Uložit důkaz (screenshot)"},{id:"block",t:"Zablokovat"},{id:"report",t:"Nahlásit"},{id:"tell",t:"Říct dospělému"}];
+let sc,idx,active,caught,timers=[],tts=false,ac=null,voted=-1,dm={};
+const chat=$("chat"),ov=$("ov"),ovin=$("ovin"),toastEl=$("toast");
+function beep(f,d,type){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function say(t){if(!tts)return;try{const u=new SpeechSynthesisUtterance(t.replace(/[^\p{L}\p{N}\s?!.,]/gu,""));u.lang="cs-CZ";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let tt;function toast(t,k){toastEl.textContent=t;toastEl.className="toast on "+(k||"");clearTimeout(tt);tt=setTimeout(()=>toastEl.className="toast",2000)}
+function setAct(n){[...$("acts").children].forEach((s,k)=>s.className=k+1===n?"on":k+1<n?"done":"")}
+function drawTeams(b){$("teams").innerHTML=T.map((t,k)=>'<button type="button" class="team'+(t.me?" me":"")+(k===b?" bump":"")+'" data-t="'+k+'"><i style="background:'+t.c+'">'+t.n[0]+'</i>'+t.n+'<b>'+sc[k]+'</b></button>').join("")}
+function drawLobby(talk){$("lobby").innerHTML='<h3>V lobby (6)</h3>'+P.map((p,k)=>'<div class="pl'+(k===talk?" talk":"")+'">'+face(p.c,p.h,1)+'<span>'+p.n+'</span></div>').join("")}
+$("flags").innerHTML=F.map(f=>'<button type="button" class="fl" data-f="'+f.id+'">'+IC[f.id]+f.t+'</button>').join("");
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function shake(){const g=$("game");g.classList.remove("shake");void g.offsetWidth;g.classList.add("shake")}
+function addMsg(k){
+ const [p,t,fl]=M[k],pl=P[p],d=document.createElement("div");
+ d.className="m";d.innerHTML=face(pl.c,pl.h,1)+'<div class="bub"><b style="color:'+(pl.c==="#ffd23f"?"#a07a00":pl.c)+'">'+pl.n+'</b><span></span></div>';
+ d.querySelector("span").textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+ drawLobby(p);beep(fl?520:420,.08,"triangle");say(t);
+ if(fl){active={f:fl,el:d,t0:Date.now()};later(()=>{if(active&&active.el===d){const b=1+Math.floor(Math.random()*3);award(b,"Rychlejší byli "+T[b].n+"!")}},3600)}
+}
+function tag(el,txt,cls){const s=document.createElement("span");s.className="tag "+(cls||"");s.textContent=txt;el.querySelector(".bub").appendChild(s)}
+function award(team,msg){
+ const f=F.find(x=>x.id===active.f);let pts=100;
+ if(team===0&&Date.now()-active.t0<1800)pts=150;
+ sc[team]+=pts;tag(active.el,f.t+" · "+T[team].n+" +"+pts,team===0?"":"miss");
+ if(team===0)caught[f.id]=1;
+ toast(msg||("+"+pts+" "+T[team].n+"! "+f.x),team===0?"good":"bad");
+ beep(team===0?880:220,.25,team===0?"sine":"square");
+ active=null;drawTeams(team);
+}
+function next(){
+ if(idx>=M.length){later(dmAct,2000);return}
+ addMsg(idx);const fl=M[idx][2];idx++;
+ later(next,fl?4200:2300);
+}
+$("flags").addEventListener("click",e=>{
+ const b=e.target.closest("[data-f]");if(!b||!ov.hidden)return;
+ if(!active){sc[0]=Math.max(0,sc[0]-20);drawTeams();toast("Tahle zpráva je v pohodě. −20","bad");beep(160,.2,"square");shake();return}
+ if(b.dataset.f===active.f)award(0);else{toast("Jiná vlajka! Zkus to znovu","bad");beep(180,.15,"square")}
+});
+$("teams").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b&&active)award(+b.dataset.t)});
+function show(h){ovin.innerHTML=h;ov.hidden=false;ov.scrollTop=0}
+function intro(){
+ setAct(1);
+ show('<h2>Kdo je FAKE?</h2><p>V lobby je 6 hráčů. Jeden z nich není ten, za koho se vydává. Když uvidíš červenou vlajku, klikni na ni dřív než ostatní týmy. Na normální zprávu neklikej.</p><div class="recap">'+F.map(f=>'<span>'+IC[f.id]+f.t+'</span>').join("")+'</div><button type="button" class="big" id="go">Spustit Akt 1</button>');
+}
+function dmAct(){
+ setAct(2);dm={};beep(500,.15);
+ show('<h2>Akt 2 · Tvůj tah</h2><div class="dm"><div class="m">'+face(P[2].c,P[2].h,1)+'<div class="bub"><b style="color:#a07a00">Niky_12 · soukromá zpráva</b>Lišky, jste nejlepší tým 😍 pošlete mi fotky a dám vám 5000 diamantů. Ale nikomu nic, jo?</div></div></div><p>Ukončete to bezpečně. Klikněte na správné kroky, záleží na pořadí.</p><div class="steps">'+DS.map(s=>'<button type="button" data-s="'+s.id+'"><i></i>'+s.t+'</button>').join("")+'</div><p class="fbk" id="dx" aria-live="polite"></p>');
+}
+function dmClick(b){
+ const id=b.dataset.s,x=$("dx");
+ if(dm[id])return;
+ if(id==="reply"){b.className="no";x.textContent="Neodpovídej. Každá odpověď mu dá další šanci tlačit.";beep(180,.2,"square");return}
+ if(id==="block"&&!dm.shot){b.className="no";x.textContent="Nejdřív ulož důkaz! Po zablokování může konverzace zmizet.";beep(180,.2,"square");return}
+ dm[id]=Object.keys(dm).length+1;b.className="ok";b.querySelector("i").textContent=dm[id];x.textContent="";beep(760,.12);
+ if(dm.shot&&dm.block&&dm.report&&dm.tell){sc[0]+=200;drawTeams(0);x.style.color="#9be8c3";x.textContent="+200 · Konverzace bezpečně ukončena. Důkaz má dospělý.";later(()=>{x.insertAdjacentHTML("afterend",'<button type="button" class="big" id="meet">Nouzová porada →</button>')},600)}
+}
+function meeting(){
+ beep(300,.5,"sawtooth");
+ show('<h2>Nouzová porada!</h2><p>Kdo z lobby je fake? Týmy hlasují kartičkou s avatarem.</p><div class="vote">'+P.map((p,k)=>'<button type="button" data-v="'+k+'">'+face(p.c,p.h,1)+p.n+'</button>').join("")+'</div>');
+}
+function reveal(){
+ setAct(3);const f=P[2],ok=P[voted].fake;
+ if(ok){sc[0]+=300;drawTeams(0)}
+ show((ok?'<h2>Trefa! +300</h2>':'<h2>'+P[voted].n+' byl/a normální dítě</h2><p>Ne každý, kdo je milý, je fake. Ale tohle byl ten pravý:</p>')+'<div class="unmask">'+ADULT+'<div class="mask" id="mask">'+face(f.c,f.h,1)+'</div></div><div class="age" id="age" style="opacity:0">34 let</div><p>Niky_12 není holka a nemá 12 let. Je to dospělý muž, profilovku ukradl. Většina lidí online je v pohodě, proto je důležité znát vlajky.</p><div class="recap">'+F.map(x=>'<span>'+IC[x.id]+x.t+(caught[x.id]?" ✓":" ✗")+'</span>').join("")+'</div><button type="button" class="big" id="mise">Akt 3 · Zachraň Emu →</button>');
+ later(()=>{const m=$("mask");if(m)m.classList.add("off");beep(140,.6,"sawtooth")},700);
+ later(()=>{const a=$("age");if(a)a.style.opacity=1;beep(660,.3)},1500);
+}
+const A=[{t:"To jsi fakt blbá 🙄",x:"Au. Ema se zastydí a nikomu nic neřekne. Vina je na straně toho dospělého, ne Emy."},{t:"Nejsi v průšvihu. Pojď to hned říct mámě nebo paní učitelce, půjdu s tebou.",ok:1},{t:"Nikomu to neříkej, nějak to vyřešíme spolu.",x:"Děti to samy nevyřeší. Tohle musí vědět dospělý, a hned."}];
+function mise(){
+ show('<h2>Ema ti píše</h2><div class="dm"><div class="m">'+face(P[1].c,P[1].h,0)+'<div class="bub"><b style="color:#d4699a">Ema_kočka</b>poslala jsem mu fotku a napsala školu 😭 teď píše, že na mě počká po škole. bojím se a máma mě zabije</div></div></div><p>Co jí odpovíš?</p><div class="ans">'+A.map((a,k)=>'<button type="button" data-a="'+k+'">'+a.t+'</button>').join("")+'</div><p class="fbk" id="ax" aria-live="polite"></p>');
+}
+function finale(){
+ const r=T.map((t,k)=>({n:t.n,s:sc[k]})).sort((a,b)=>b.s-a.s);
+ show('<h2>STOP · BLOK · ŘEKNI</h2><p>Celá třída to ukáže rukama.</p><div class="rule"><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 34V16a2.5 2.5 0 0 1 5 0v-6a2.5 2.5 0 0 1 5 0v-2a2.5 2.5 0 0 1 5 0v4a2.5 2.5 0 0 1 5 0v14c0 5-4 8-9 8h-3c-4 0-6-2-8-4z" fill="#17131f"/></svg><b>STOP</b><span>dlaň dopředu: nepiš dál</span></div><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8l24 24M32 8 8 32" stroke="#ff5a4e" stroke-width="6" stroke-linecap="round"/></svg><b>BLOK</b><span>ruce do X: ulož, zablokuj, nahlas</span></div><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 10a5 5 0 0 1 5-5h20a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H17l-8 7v-7a5 5 0 0 1-4-5z" fill="#17131f"/><circle cx="13" cy="16.5" r="2.2" fill="#ffd23f"/><circle cx="20" cy="16.5" r="2.2" fill="#ffd23f"/><circle cx="27" cy="16.5" r="2.2" fill="#ffd23f"/></svg><b>ŘEKNI</b><span>ruka k puse: řekni dospělému</span></div></div><p>I když už se něco stalo, nejsi v průšvihu. Linka bezpečí <b>116 111</b>, zdarma a nonstop.</p><div class="recap">'+r.map((x,k)=>'<span>'+(k+1)+'. '+x.n+' · '+x.s+'</span>').join("")+'</div><button type="button" class="big" id="again">Hrát znovu</button>');
+}
+ov.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="go"){ov.hidden=true;beep(600,.1);later(next,500)}
+ else if(b.dataset.s)dmClick(b);
+ else if(b.id==="meet")meeting();
+ else if(b.dataset.v!=null){voted=+b.dataset.v;reveal()}
+ else if(b.id==="mise")mise();
+ else if(b.dataset.a!=null){const a=A[+b.dataset.a],x=$("ax");if(a.ok){b.className="right";sc[0]+=200;drawTeams(0);x.style.color="#9be8c3";x.textContent="Přesně tak. Chyba je na straně dospělého, ne Emy.";beep(880,.3);later(finale,1600)}else{b.className="wrong";x.textContent=a.x;beep(180,.2,"square")}}
+ else if(b.id==="again")start();
+});
+$("tts").addEventListener("click",e=>{tts=!tts;e.currentTarget.setAttribute("aria-pressed",tts);if(!tts){try{speechSynthesis.cancel()}catch(x){}}});
+function start(){timers.forEach(clearTimeout);timers=[];sc=[0,0,0,0];idx=0;active=null;caught={};voted=-1;chat.innerHTML="";drawTeams();drawLobby(-1);intro()}
+
+const L=(ru,cs)=>'<span lang="ru">'+ru+'</span><span lang="cs">'+cs+'</span>';
+const SCH=[
+["0–5′",L("Вход","Úvod"),L("Делит класс на 4–6 команд, раздаёт флаги, показывает 5 флагов. «Сегодня вы детективы».","Rozdělí třídu na 4–6 týmů, rozdá vlajky, ukáže 5 vlajek. „Dnes jste detektivové.“"),L("Придумывают название команды, раскладывают флаги.","Vymyslí jméno týmu, rozloží vlajky.")],
+["5–20′",L("Акт 1 · Lov","Akt 1 · Lov"),L("Запускает 2 раунда (второй хитрее). Нажимает на команду, которая подняла флаг первой, и спрашивает «почему?»: +50 за объяснение.","Spustí 2 kola (druhé záludnější). Klikne na tým, který byl první, a ptá se „proč?“: +50 za vysvětlení."),L("Следят за чатом, поднимают флаги, объясняют.","Sledují chat, zvedají vlajky, vysvětlují.")],
+["20–25′",L("Акт 2 · Tvůj tah","Akt 2 · Tvůj tah"),L("Показывает DM фейка на проекторе. Класс выбирает шаги по порядку. Потом пары повторяют на бумажном телефоне.","Ukáže DM fakea. Třída volí kroky v pořadí, pak dvojice zopakují na papírovém mobilu."),L("Сохранить → заблокировать → пожаловаться → сказать взрослому.","Uložit → zablokovat → nahlásit → říct dospělému.")],
+["25–30′",L("Голосование и маска","Porada a odhalení"),L("Голосование «Кто фейк?», маска слетает. Короткая рефлексия: «Что его выдало? Почему это сработало бы?»","Hlasování „Kdo je fake?“, maska padá. Krátká reflexe: „Co ho prozradilo? Proč by to fungovalo?“"),L("Голосуют карточками, называют выдавшие его флаги.","Hlasují kartičkami, jmenují vlajky, které ho prozradily.")],
+["30–37′",L("Акт 3 · Záchrana","Akt 3 · Záchrana"),L("Сообщение Эмы, класс выбирает ответ. Разбор, почему неверны «ты дура» и «никому не говори». Жесты STOP · BLOK · ŘEKNI.","Zpráva Emy, třída volí odpověď. Rozbor, proč „jsi blbá“ a „nikomu to neříkej“ nefungují. Gesta STOP · BLOK · ŘEKNI."),L("Заполняют Kartička důvěry: 2 взрослых + 116 111.","Vyplní Kartičku důvěry: 2 dospělí + 116 111.")],
+["37–45′",L("Bleskovka + задание домой","Bleskovka + domů"),L("Раздаёт лист с новой ситуацией, собирает. Выдаёт «Otestuj rodiče».","Rozdá list s novou situací, vybere. Rozdá „Otestuj rodiče“."),L("Каждый сам: отметить сигналы, написать, что сделает и почему.","Každý sám: označit signály, napsat, co udělá a proč.")]];
+$("sched").innerHTML=SCH.map(r=>'<div class="r"><div class="t">'+r[0]+'</div><div><b>'+r[1]+'</b>'+L("Учитель: ","Učitel: ")+r[2]+'</div><div>'+L("Дети: ","Děti: ")+r[3]+'</div></div>').join("");
+
+const PK=[
+["on","Kybergrooming",L("Готово в прототипе","Hotovo v prototypu"),L("Фейк — взрослый под видом ребёнка","Fake = dospělý jako dítě")],
+["demo","Podvodné zprávy",L("Живое демо на презентации","Živá ukázka na prezentaci"),L("Фейк — мошенник: выигрыш, ссылка, «срочно»","Fake = podvodník: výhra, odkaz, „hned“")],
+["","Kyberšikana",L("Онлайн-пакет","Online balíček"),L("Групповой чат унижает одноклассника, твой шаг — не пересылать, поддержать, сказать","Skupina zesměšňuje spolužáka, tah: nešířit, podpořit, říct")],
+["","Digitální stopa",L("Онлайн-пакет","Online balíček"),L("Фейк собирает информацию из твоих постов: школа, режим дня","Fake skládá info z tvých příspěvků: škola, režim")],
+["","Deepfake",L("Онлайн-пакет","Online balíček"),L("Голос или видео «друга», шаг — проверить другим способом","Hlas či video „kamaráda“, tah: ověřit jinou cestou")],
+["off","Telefonát babičce",L("Офлайн-безопасность","Offline bezpečnost"),L("«Внук в беде» звонит бабушке, домашний вызов для дедушек и бабушек","„Vnuk v nesnázích“ volá babičce, domácí výzva pro prarodiče")],
+["off","Cizí u školy",L("Офлайн-безопасность","Offline bezpečnost"),L("Незнакомец предлагает подвезти: те же флаги — подарок, тайна, спешка","Cizí nabízí odvoz: stejné vlajky — dárek, tajemství, spěch")],
+["","13–15",L("Возрастной пакет","Věkový balíček"),L("Соцсеть, «любовная бомбардировка», угроза. После согласования с экспертом","Sociální síť, love bombing, výhrůžka. Po odborné kontrole")]];
+$("packs").innerHTML=PK.map(p=>'<div class="box"><span class="chip '+p[0]+'">'+p[2]+'</span><h3>'+p[1]+'</h3><p>'+p[3]+'</p></div>').join("");
+
+const CR=[
+[L("Odborná správnost a bezpečnost","Odborná správnost a bezpečnost"),L("Сценарий и шаги с доказательствами согласованы с полицейским ментором. Ничего откровенного, вымышленные персонажи, вина никогда не на жертве, профилактика отделена от помощи после инцидента.","Scénář i postup s důkazy schválí policejní mentor. Nic explicitního, smyšlené postavy, vina nikdy na oběti, prevence oddělená od pomoci po incidentu.")],
+[L("Vhodnost pro věk","Vhodnost pro věk"),L("10–12: мир игр, который они знают, сообщения до 8 слов, озвучка, движение. Уровень 13–15 — отдельный пакет.","10–12: herní svět, který znají, zprávy do 8 slov, předčítání, pohyb. Úroveň 13–15 jako balíček.")],
+[L("Praktická využitelnost a metodika","Praktická využitelnost a metodika"),L("Сценарий урока по минутам, 3 проверяемые цели, ключ ответов с объяснением каждой ошибки, протокол на случай, если ребёнок расскажет о себе. Человек со стороны провёл раунд без нас.","Scénář po minutách, 3 ověřitelné cíle, klíč s vysvětlením každé chyby, postup při svěření. Cizí člověk odvedl kolo bez nás.")],
+[L("Funkčnost prototypu","Funkčnost prototypu"),L("Полное прохождение всех 3 актов с откликами. Работает офлайн, есть бумажный режим. Честный список: что работает, что пока только концепт.","Celý průchod 3 akty se zpětnou vazbou. Offline, papírový režim. Poctivý seznam: co funguje, co je návrh.")],
+[L("Originalita a prezentace","Originalita a prezentace"),L("Детектив в лобби, разоблачение маской, жесты. Жюри само играет первые 2 минуты.","Detektivka v lobby, padající maska, gesta. Porota první 2 minuty sama hraje.")],
+[L("Rozšiřitelnost","Rozšiřitelnost"),L("Пакеты флагов: 5 онлайн-тем, 2 возраста и офлайн-безопасность. Второй пакет переключаем вживую.","Balíčky vlajek: 5 online témat, 2 věky i offline bezpečnost. Druhý balíček přepneme živě.")]];
+$("crit").innerHTML=CR.map(c=>'<tr><td data-l="Kritérium">'+c[0]+'</td><td data-l="Odpověď">'+c[1]+'</td></tr>').join("");
+
+const PT=[
+["0:00",L("Раздаём жюри 4 набора флагов","Rozdáme porotě 4 sady vlajek"),L("«Вы четыре команды. Кто быстрее найдёт фейка?»","„Jste čtyři týmy. Kdo dřív najde fakea?“")],
+["0:20",L("Жюри играет Акт 1","Porota hraje Akt 1"),L("Короткий раунд, шум, очки, смех","Zkrácené kolo, hluk, body, smích")],
+["2:00",L("Маска слетает","Maska padá"),L("Пауза. «Так это и выглядит. Полиция предупреждает, что преступники ищут детей и на игровых платформах»","Pauza. „Takhle to vypadá. Policie upozorňuje, že pachatelé hledají děti i na herních platformách.“")],
+["2:40",L("3 акта = 3 цели","3 akty = 3 cíle"),L("Один слайд, каждый акт напротив цели из задания","Jeden slajd, každý akt proti cíli ze zadání")],
+["3:20",L("Набор учителя","Balíček pro učitele"),L("Показываем распечатки и методику. «Человек, который видел это впервые, провёл раунд»","Ukážeme tiskoviny a metodiku. „Člověk, který to viděl poprvé, odvedl kolo.“")],
+["4:00",L("Расширение вживую","Rozšíření živě"),L("Переключаем на пакет «Telefonát babičce»","Přepneme na balíček „Telefonát babičce“")],
+["4:30",L("Ограничения и финал","Omezení a finále"),L("Честно: на детях пока не тестировали, нужна экспертная проверка. Жюри показывает жесты STOP · BLOK · ŘEKNI","Poctivě: zatím netestováno na dětech, nutná odborná kontrola. Porota ukáže STOP · BLOK · ŘEKNI")]];
+$("pitchList").innerHTML=PT.map(r=>'<div class="r"><div class="t">'+r[0]+'</div><div><b>'+r[1]+'</b></div><div>'+r[2]+'</div></div>').join("");
+
+const QA=[
+[L("Это не запугивание детей?","Není to strašení?"),L("Нет. Большинство персонажей в лобби нормальные, за ложную тревогу снимают очки, а после разоблачения звучит «большинство людей в сети нормальные». Учим видеть сигналы, а не бояться интернета.","Ne. Většina postav v lobby je normálních, falešný poplach stojí body a po odhalení zazní „většina lidí online je v pohodě“. Učíme signály, ne strach z internetu.")],
+[L("Это не просто тренировка реакции?","Netrénuje to jen rychlost?"),L("Очки дают только за правильный флаг + объяснение «почему». В Акте 2 дети делают шаги в правильном порядке, а Bleskovka проверяет новую ситуацию индивидуально и письменно.","Body jen za správnou vlajku + vysvětlení „proč“. Akt 2 nacvičuje kroky v pořadí a Bleskovka ověřuje novou situaci individuálně a písemně.")],
+[L("Что, если в классе ребёнок, который это пережил?","Co když ve třídě je dítě, které to zažilo?"),L("Никто не говорит о себе, всё через персонажей. В методике есть протокол: поблагодарить, не разбирать при классе, поговорить один на один, подключить metodik prevence.","Nikdo nemluví o sobě, vše přes postavy. Metodika má postup: poděkovat, nerozebírat před třídou, rozhovor mezi čtyřma očima, zapojit metodika prevence.")],
+[L("Почему игровое лобби, а не соцсеть?","Proč herní lobby, ne sociální síť?"),L("Многим 10–12-леткам по возрасту ещё нельзя в соцсети, но они играют онлайн с чатом. Для 13–15 есть пакет с соцсетью.","Řada 10–12letých ještě nesmí na sociální sítě, ale hrají online hry s chatem. Pro 13–15 je balíček se sociální sítí.")],
+[L("Что, если не работает техника?","Co když nefunguje technika?"),L("Тот же урок на бумаге: учитель читает сообщения со сценария, флаги и карточки те же.","Stejná hodina na papíře: učitel čte zprávy ze scénáře, vlajky a karty zůstávají.")]];
+$("qa").innerHTML=QA.map(q=>'<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>').join("");
+
+const root=document.documentElement,bRu=$("l-ru"),bCs=$("l-cs");
+function setLang(l){root.dataset.lang=l;bRu.setAttribute("aria-pressed",l==="ru");bCs.setAttribute("aria-pressed",l==="cs");try{localStorage.setItem("ds-lang",l)}catch(e){}}
+bRu.addEventListener("click",()=>setLang("ru"));bCs.addEventListener("click",()=>setLang("cs"));
+let saved="ru";try{saved=localStorage.getItem("ds-lang")||"ru"}catch(e){}
+setLang(saved);
+start();
+}
+</script>
+</body>
+</html>
