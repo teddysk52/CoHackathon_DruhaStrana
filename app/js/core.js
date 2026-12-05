@@ -227,6 +227,10 @@ function tension(on) {
 /* ---------- POMOCNÉ ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+// veřejná adresa (GitHub Pages): QR kódy vedou sem, i když hra běží na localhostu
+const PUBLIC_URL = 'https://teddysk52.github.io/CoHackathon_DruhaStrana/';
+const publicUrl = () => (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:')
+  ? PUBLIC_URL : location.origin + location.pathname;
 const SPEED = /[?&]fast=1/.test(location.search) ? 0.12 : 1; // jen pro testování
 const wait = ms => new Promise(r => setTimeout(r, ms * SPEED));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

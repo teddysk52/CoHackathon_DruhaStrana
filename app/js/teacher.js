@@ -85,7 +85,7 @@ const Teacher = (() => {
   function stage(st) {
     const s = STEPS[T.step], el = $('#tstage');
     $('#tprompt').innerHTML = `<div><small>Řekněte</small>${s.say.map(x => `<p>${esc(x)}</p>`).join('')}</div><div class="t-tip"><small>Tip</small><p>${esc(s.tip)}</p></div>`;
-    const url = location.origin + location.pathname;
+    const url = publicUrl();
     if (s.id === 'uvod') {
       const mine = T.level === 'junior' ? ['controller', 'JUNIOR', '10–12 · Anna', 'm-junior'] : ['phone-heart', 'SENIOR', '13–15 · Adam', 'm-senior'];
       el.innerHTML = `<div class="t-hero">

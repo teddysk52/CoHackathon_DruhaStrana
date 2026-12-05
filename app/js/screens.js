@@ -5,7 +5,7 @@
 const Screens = (() => {
   let RUN = 0;
   const app = () => document.getElementById('app');
-  const appUrl = () => location.origin + location.pathname;
+  const appUrl = publicUrl;
   const qrFor = hash => { try { return QR.svg(appUrl() + hash, { dark: '#0E0D12', light: '#F4F1EA', quiet: 2 }); } catch (e) { return ''; } };
   const dots = n => `<div class="pg-dots">${['Shrnutí', 'Zabezpeč', 'Nová situace', 'Pomoc', 'Domů'].map((l, i) => `<i class="${i < n ? 'on' : ''}" title="${l}"></i>`).join('')}</div>`;
 

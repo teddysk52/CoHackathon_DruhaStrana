@@ -324,7 +324,7 @@ ffmpeg -v error -y -i flow/s05_tata.mp4 -lavfi "showspectrumpic=s=600x160:legend
 - [ ] (опц.) Перегенерировать `j03` целиком, если нужен полный кадр «Анна берёт телефон». Сейчас лицо вырезано, клип 6.5 s.
 - [ ] Перед питчем: поднять `CORE` в `sw.js`, в режиме учителя нажать «Offline» (скачает все медиа), прогнать `#/pitch` на проекторе.
 - [ ] Блок «Připravujeme / Brzy» на стартовом экране = будущие кейсы: Falešný hlas (голосовой дипфейк), Fake profil, Skin za fotku, Skupinový chat. Это идеи для «roadmap» на питче, а не обязательная работа.
-- [ ] Деплой (GitHub Pages из папки `app/`) — **только по решению команды**.
+- [x] Деплой: GitHub Pages из `app/` через `.github/workflows/pages.yml` (каждый push в main). QR-коды на localhost ведут на `PUBLIC_URL` из `core.js`.
 
 ---
 

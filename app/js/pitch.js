@@ -13,7 +13,7 @@ const Pitch = (() => {
   ];
   const SCHOOLS = '';   // např. 'Gymnázium X + SPŠ Y' (bonus za tým ze 2 škol)
 
-  const url = () => location.origin + location.pathname;
+  const url = publicUrl;
   const open = hash => `${url()}${hash}`;
 
   const SLIDES = [
