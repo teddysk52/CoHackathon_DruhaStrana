@@ -255,5 +255,5 @@ const SPEED = /[?&]fast=1/.test(location.search) ? 0.12 : 1; // jen pro testová
 const wait = ms => new Promise(r => setTimeout(r, ms * SPEED));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // česká typografie: krátká předložka (z, ze, v…) nezůstane na konci řádku
-const nbsp = t => esc(t).replace(/ (\S{1,2}) /g, ' $1&nbsp;');
+const nbsp = t => { const r = /(^| |;)(\S{1,2}) /g; return esc(t).replace(r, '$1$2&nbsp;').replace(r, '$1$2&nbsp;').replace(/(\d) (?=\S)/g, '$1&nbsp;'); };
 const COLORS = { mint: '#3EE6A0', yellow: '#FFC94D', orange: '#FF8A3D', coral: '#FF5A4E' };

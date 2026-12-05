@@ -18,6 +18,7 @@ node serve.js
 node app/tools/check-story.mjs    # graf příběhů: odkazy, slepé uličky, signály, titulky vs. délka videa
 node app/tools/test-intents.mjs   # 70 vět: rozpoznání volného textu bez AI
 ```
+Automatický hráč v prohlížeči: `http://localhost:5173/?fast=1&auto=safe#/hra/senior` (`safe` → K1, `pay` → K3, `silent` → K4).
 
 ## Co je kde
 | | |

@@ -41,6 +41,7 @@ node app/tools/import-videos.mjs --check     # каких видео не хва
 | `?dev=1#/hra/senior/S_p2` | **dev-режим: прыжок на любой узел** |
 | `?dev=2#/hra/senior/S_p2` | то же + слева внизу id узла и какой видеофайл он ждёт |
 | `?fast=1` | всё в 8 раз быстрее (для прогона) |
+| `?fast=1&auto=safe#/hra/senior` | **автоигрок** (`app/tools/autoplay.js`): сам проходит игру (`safe` → K1, `pay` → K3, `silent` → K4), справа вверху узлы и ошибки |
 | `#/ucitel` | режим учителя (проектор, QR для учеников, офлайн-скачивание) |
 | `#/pitch` | **презентация для жюри**: ←/→, `N` заметки, `F` полный экран |
 | `#/druha-strana/junior` | сцена разоблачения отдельно (для питча) |
@@ -69,7 +70,7 @@ node app/tools/import-videos.mjs --check     # каких видео не хва
 4. **Минимум текста.** Короткие чешские фразы. Интерфейс в стиле Gen Z: тёмный, минималистичный, «вау». **Текст никогда не наезжает на текст.**
 5. **Две акцентные цвета:** коралловый `--co` = опасность, мятный `--mi` = безопасность. Плюс `--ye` и `--or` только для концовок. Новые цвета не добавлять.
 6. **Без зависимостей.** Не тащи React, npm-пакеты или CDN. Всё должно работать офлайн из папки `app/`.
-6б. **CSP в `index.html`** (`script-src 'self'`, `connect-src 'self'`): никаких inline `onclick=`/`onload=` в HTML-строках. Для кнопки печати `data-act="print"`, загрузка картинок ловится глобально в `core.js` (`imgOk`/`imgBad`). CI (`.github/workflows/check.yml`) гоняет check-story, test-intents и `node --check`.
+6б. **CSP в `index.html`** (`script-src 'self'`, `connect-src 'self'`): никаких inline `onclick=`/`onload=` в HTML-строках. Для кнопки печати `data-act="print"`, загрузка картинок ловится глобально в `core.js` (`imgOk`/`imgBad`). CI (`.github/workflows/check.yml`) гоняет check-story, test-intents и `node --check`. Шрифт General Sans лежит локально в `app/assets/fonts/` (никаких запросов к Fontshare/CDN).
 7. **Не публиковать и не деплоить** (GitHub Pages, Netlify) без явного решения команды. Репо публичный: **никаких секретов, личных email и телефонов** в файлах и коммитах.
 8. **Не коммитить** `flow/` и `flow_originals/`: это сырые клипы, 60 МБ. Они уже в `.gitignore`.
 

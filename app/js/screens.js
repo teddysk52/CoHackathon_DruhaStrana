@@ -100,7 +100,7 @@ const Screens = (() => {
     $('#rvw').classList.add('on'); $('#lap').classList.add('dim'); sfx('trap');
     await wait(2000); if (!ok()) return;
     $('#lap').classList.add('dim2'); $('#rvw').classList.add('gone');
-    $('#rvh').innerHTML = `<h2>${esc(r.head)}</h2><p>${esc(r.sub)}</p>`;
+    $('#rvh').innerHTML = `<h2>${nbsp(r.head)}</h2><p>${nbsp(r.sub)}</p>`;
     $('#rvh').classList.add('on'); sfx('end-bad');
     await wait(1300); if (!ok()) return;
     $('#rvn').classList.add('on');
@@ -209,7 +209,7 @@ const Screens = (() => {
         <div class="t-stage" id="stage"></div>
         <div class="t-btns" id="tbtns">
           <button class="tbtn red" data-v="1">${icon('flag', 'tb-ic')}<span>Signál</span></button>
-          <button class="tbtn mint" data-v="0">${icon('check', 'tb-ic')}<span>V pohodě</span></button>
+          <button class="tbtn mint" data-v="0">${icon('check', 'tb-ic')}<span>V&nbsp;pohodě</span></button>
         </div>
       </div></div>`;
     const stage = $('#stage'), btns = $('#tbtns');
@@ -222,7 +222,7 @@ const Screens = (() => {
         <div class="tcard" id="tc">
           <div class="tc-from">${icon(c.ic, 'av')}<div><b>${esc(c.from)}</b><small>${esc(c.ctx)}</small></div></div>
           <div class="tc-msg">${esc(c.text)}</div>
-          <div class="tc-tag l">${icon('flag')} Signál</div><div class="tc-tag r">${icon('check')} V pohodě</div>
+          <div class="tc-tag l">${icon('flag')} Signál</div><div class="tc-tag r">${icon('check')} V&nbsp;pohodě</div>
         </div>`;
       drag($('#tc'));
     }

@@ -74,6 +74,9 @@ function route() {
 window.addEventListener('hashchange', route);
 route();
 
+/* ?auto=safe|pay|silent: automatický hráč pro testování (app/tools/autoplay.js) */
+if (/[?&]auto=/.test(location.search)) { const sc = document.createElement('script'); sc.src = 'tools/autoplay.js'; document.body.appendChild(sc); }
+
 /* 3D ikony načíst na pozadí, aby se emoji neproblikly; chybějící si zapamatovat */
 (window.requestIdleCallback || (f => setTimeout(f, 600)))(() => {
   Object.keys(ICONS).forEach(n => {

@@ -11,6 +11,11 @@
   --f: "General Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, system-ui, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+/* písmo uložené lokálně (žádné požadavky na cizí servery, funguje offline) */
+@font-face { font-family: 'General Sans'; src: url('../assets/fonts/GeneralSans-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('../assets/fonts/GeneralSans-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('../assets/fonts/GeneralSans-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('../assets/fonts/GeneralSans-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
 a, button, input, textarea, label { touch-action: manipulation; }   /* bez zpoždění dvojklepu, zoom prsty zůstává (přístupnost) */
 html, body { height: 100%; background: var(--bg); color: var(--tx); font-family: var(--f); -webkit-font-smoothing: antialiased; overflow: hidden; }
 button, input { font: inherit; color: inherit; background: none; border: 0; }
