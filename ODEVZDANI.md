@@ -39,10 +39,12 @@ Konzultace ani ocenění v soutěži neznamená schválení materiálu Policií 
 
 | adresa | co ukazuje |
 |---|---|
-| `#/` | start: výběr Junior / Senior |
+| `#/` | start: výběr příběhu (Kamarád ze hry 10–12 · Holka z netu 13–15) |
 | `#/ucitel` | režim učitele (kroky hodiny, šipky / PageDown na ovladači) |
 | `#/metodika` | metodika na obrazovce |
 | `#/tisk` · `#/tisk/opakovani` | materiály k tisku |
 | `#/rodice` | stránka pro rodiče |
 | `#/pomoc` | kam se obrátit (kontakty) |
 | `#/pitch` | prezentace |
+| `#/graf/junior` · `#/graf/senior` | mapa příběhu: všechny scény a volby jako graf, zvýrazní cestu, kterou hráč právě prošel |
+| `?fast=1&auto=safe#/hra/senior` | automatický hráč: hra se sama dohraje (`safe` / `pay` / `silent`) a vypíše chyby |

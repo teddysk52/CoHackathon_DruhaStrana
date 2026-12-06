@@ -1398,3 +1398,56 @@ body.light .pop p { color: var(--mu3); }
 .p-how li .ic { font-size: 1.7em; flex: none; }
 .p-how li b { color: var(--tx); }
 .p-note { font-size: 1.7em; color: var(--mu); }
+
+/* ---------- MAPA PŘÍBĚHU #/graf ---------- */
+.gr { position: fixed; inset: 0; display: grid; grid-template-rows: auto auto 1fr; background: var(--bg); color: var(--tx); }
+.gr-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 20px 8px; }
+.gr .seg { background: var(--card); }
+.gr .seg a { padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; color: var(--mu); white-space: nowrap; }
+.gr .seg a.on { background: var(--tx); color: var(--bg); }
+.gr-stats { font-size: 13px; color: var(--mu); line-height: 1.5; }
+.gr-stats b { color: var(--tx); }
+.gr-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 0 20px 10px; font-size: 12px; color: var(--mu); }
+.gr-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; margin-right: 10px; }
+.gr-legend .lg { border-radius: 4px; }
+.lg.day { box-shadow: inset 0 0 0 2px var(--tx); }
+.lg.film { background: var(--card2); box-shadow: inset 0 0 0 1px var(--mu2); }
+.lg.phone { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.lg.danger { box-shadow: inset 0 0 0 2px var(--co); }
+.lg.walk { background: var(--tx); }
+.gr-scroll { overflow: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid var(--line); }
+.gr-scroll svg { display: block; }
+.gr-lane { fill: var(--mu2); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.ge { fill: none; stroke: rgba(244, 241, 234, .14); stroke-width: 1.5; }
+.ge.safe { stroke: var(--mi); stroke-opacity: .55; }
+.ge.walk { stroke: var(--tx); stroke-width: 3; stroke-opacity: .9; }
+.gn { cursor: pointer; outline: none; }
+.gn rect { fill: var(--card); stroke: var(--line); stroke-width: 1.5; transition: .2s; }
+.gn text { fill: var(--mu); font-size: 11.5px; font-weight: 500; pointer-events: none; }
+.gn.g-film rect { fill: var(--card2); }
+.gn.g-day rect { fill: none; stroke: var(--tx); stroke-opacity: .5; }
+.gn.g-day text { fill: var(--tx); font-weight: 700; }
+.gn.g-danger rect { stroke: var(--co); }
+.gn.g-start rect { stroke: var(--tx); stroke-width: 2.5; }
+.gn.g-end text { fill: var(--tx); font-weight: 700; letter-spacing: .02em; }
+.gn.seen rect { stroke: var(--tx); stroke-width: 2.5; }
+.gn.seen text { fill: var(--tx); }
+.gn:hover rect, .gn:focus-visible rect, .gn.on rect { stroke: var(--tx); stroke-width: 2.5; }
+.gr-info { position: fixed; right: 16px; bottom: 16px; width: min(340px, calc(100vw - 32px)); max-height: 46vh; overflow: auto; padding: 14px 16px; border-radius: var(--r-m);
+  background: rgba(28, 26, 34, .92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 20px 50px rgba(0, 0, 0, .5), inset 0 0 0 1px var(--line); font-size: 14px; line-height: 1.45; }
+.gr-info small { display: block; color: var(--mu); font-size: 12px; margin-bottom: 4px; }
+.gr-info code { display: inline-block; font-size: 11px; color: var(--mu2); margin-bottom: 6px; }
+.gr-info b { display: block; font-size: 20px; margin-bottom: 4px; }
+.gr-info p { margin-top: 4px; }
+.gr-info i { font-style: normal; color: var(--mu); }
+.gr-sig { color: var(--co); font-weight: 600; }
+.map-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--tx); opacity: .8; text-decoration: underline; text-underline-offset: 3px; }
+.map-link .ic { font-size: 20px; }
+.map-link:hover { opacity: 1; }
+.gk text { fill: #0E0D12; font-size: 8.5px; font-weight: 700; text-anchor: middle; }
+.gk .ge { stroke: var(--mu2); }
+.gr-fit { margin-left: auto; padding: 8px 16px; font-size: 14px; }
+.gr-scroll svg.fit { width: 100%; height: auto; }
+.ge.x { stroke-dasharray: 2 6; stroke-opacity: .5; }
+.ge.x.safe { stroke-opacity: .35; }
+.gr-band { stroke: var(--line); }

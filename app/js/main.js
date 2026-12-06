@@ -7,6 +7,7 @@
    #/metodika    metodika pro učitele (10 otázek)
    #/pomoc       kam se obrátit
    #/rodice      stránka pro rodiče (QR z mise domů)
+   #/graf/junior mapa příběhu (graf scén a voleb, zvýrazní poslední cestu)
    #/pitch       prezentace pro porotu (←/→, N poznámky, F celá obrazovka)
    #/druha-strana/junior   ukázka odhalení pro prezentaci
    ========================================================= */
@@ -67,6 +68,7 @@ function route() {
   else if (a === 'pomoc') Screens.helpStandalone();
   else if (a === 'rodice') Screens.parents();
   else if (a === 'pitch') Pitch.start(b);
+  else if (a === 'graf') Graph.render(b);
   else if (a === 'druha-strana' && STORIES[b]) Screens.demoReveal(b);
   else startScreen();
 }

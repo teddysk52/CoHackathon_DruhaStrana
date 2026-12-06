@@ -127,6 +127,7 @@ const Teacher = (() => {
           <div class="t-act">
             <a class="tbtn2" href="#/metodika">${icon('search')}<span>Metodika</span></a>
             <a class="tbtn2" href="${DOPIS}" download>${icon('home')}<span>Dopis rodičům</span></a>
+            <a class="tbtn2" href="#/graf/${T.level}">${icon('map')}<span>Mapa příběhu</span></a>
             <a class="tbtn2" href="#/tisk">${icon('print')}<span>Tisk</span></a>
             <button class="tbtn2" id="offline">${icon('download')}<span>Offline</span></button>
             <button class="tbtn2 alert" id="proto">${icon('heart-chat')}<span>Dítě se svěřilo</span></button>

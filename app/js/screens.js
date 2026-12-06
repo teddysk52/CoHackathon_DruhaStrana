@@ -128,6 +128,7 @@ const Screens = (() => {
           <div class="mst fin" style="--c:${COLORS[e.color]}"><i class="dot"></i>${icon(e.ic, 'mst-ic')}<span>${esc(e.title)}</span></div>
         </div>
         <p class="legend"><i class="lg safe"></i>bezpečná <i class="lg risk"></i>riskantní <i class="lg missed"></i>tady šlo odejít</p>
+        <a class="map-link" href="#/graf/${S.story.id}">${icon('map')}<span>Celá mapa příběhu: kudy všude šlo jít</span></a>
         <div class="pg-btns">
           <button class="btn ghost" id="again">Hrát znovu</button>
           <button class="btn big" id="next">${S.story.secure ? 'Zabezpeč telefon →' : 'Nová situace →'}</button>

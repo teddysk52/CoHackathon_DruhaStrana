@@ -75,6 +75,9 @@ const Game = (() => {
     if (typeof id === 'function') id = id(S);
     const run = S.run = ++RUNSEQ;
     clearChoices(); closeAllSheets();
+    // stopa pro mapu příběhu (#/graf): jen v tomto prohlížeči, do zavření karty
+    (S.trail = S.trail || []).push(id);
+    try { sessionStorage.setItem('ds_trail_' + S.story.id, JSON.stringify(S.trail)); } catch (e) {}
     if (S.story.endings[id]) { stop(); return Screens.ending(S, id); }
     const node = S.story.nodes[id];
     if (!node) { console.error('Chybí uzel', id); return; }
