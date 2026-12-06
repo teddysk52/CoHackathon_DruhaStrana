@@ -1,7 +1,7 @@
 /* Offline cache: aplikace se po prvním otevření spustí i bez internetu.
    Videa a ikony se ukládají při prvním přehrání nebo tlačítkem „Offline“ v režimu učitele. */
-const CORE = 'ds-core-v24';
-const MEDIA = 'ds-media-v10';
+const CORE = 'ds-core-v25';
+const MEDIA = 'ds-media-v11';
 const FILES = ['./', 'index.html', 'css/app.css', 'js/core.js', 'js/qr.js', 'js/story-junior.js', 'js/story-senior.js',
   'js/scenes.js', 'js/game.js', 'js/screens.js', 'js/teacher.js', 'js/pitch.js', 'js/graph.js', 'js/main.js', 'manifest.webmanifest',
   'assets/fonts/GeneralSans-400.woff2', 'assets/fonts/GeneralSans-500.woff2', 'assets/fonts/GeneralSans-600.woff2', 'assets/fonts/GeneralSans-700.woff2'];

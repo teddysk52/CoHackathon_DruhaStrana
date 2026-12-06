@@ -1,164 +1,202 @@
 /* =========================================================
-   PREZENTACE pro porotu: #/pitch
-   ←/→ nebo mezerník = další snímek · N = poznámky řečníka · F = celá obrazovka · Esc = domů
-   Světlý motiv kvůli projektoru. Štítek nahoře = kritérium poroty, které slajd dokládá.
-   Živé demo není: porota si hru zahraje sama přes QR (slajd 4 a 14).
-   Jména týmu doplňte do TEAM (prázdné jméno = zobrazí se jen role).
+   PREZENTACE pro porotu: #/pitch   (5 minut, z toho 1:29 video)
+   ←/→ nebo mezerník = další snímek · N = poznámky řečníka · F = celá obrazovka
+   L = světlý motiv (když projektor špatně ukazuje tmavou) · Esc = domů
+   Snímky jsou ze skutečné hry (assets/pitch/*.jpg), video = assets/video/promo.mp4.
    ========================================================= */
 ICONS['app-icon'] = ICONS['app-icon'] || '🚩'; ICONS.film = ICONS.film || '🎬'; ICONS.robot = ICONS.robot || '🤖';
+ICONS.mic = ICONS.mic || '🎙️'; ICONS.group = ICONS.group || '👥';
 const Pitch = (() => {
   const TEAM = [
-    { name: 'Bohdan Slyusarchuk', role: 'Vývoj · video a design', school: 'INFIS' },
-    { name: 'Ivan Alipov', role: 'Vývoj · video a design', school: 'INFIS' },
-    { name: 'Yaroslava Ohorodnia', role: 'Příběh', school: 'G+SOŠ Rokycany' },
-    { name: 'Oleksii Logosha', role: 'Příběh', school: 'INFIS' },
-    { name: 'Yana Kutyshenko', role: '', school: 'SOUE' },
+    { name: 'Ivan Alipov', role: 'Data · Coding', school: 'INFIS' },
+    { name: 'Yana Kutyshenko', role: 'UI & UX Design', school: 'SOUE' },
+    { name: 'Bohdan Slyusarchuk', role: 'Coding · Story', school: 'INFIS' },
+    { name: 'Yaroslava Ohorodnia', role: 'Story', school: 'G+SOŠ Rokycany' },
+    { name: 'Oleksii Logosha', role: 'Coding', school: 'INFIS' },
   ];
-  const SCHOOLS = '3 školy: INFIS · SOUE · G+SOŠ Rokycany';   // bonus za tým z více škol
-
+  const SCHOOLS = '3 školy · INFIS · SOUE · G+SOŠ Rokycany';
   const url = publicUrl;
+  const P = n => `assets/pitch/${n}.jpg`;
+  const r = (d, cls = '') => `class="r ${cls}" style="--d:${d}"`;          // náběh s pořadím
+  const phone = (img, ic, t, d) => `<figure ${r(d, 'pv-phf')}><div class="pv-ph"><img src="${P(img)}" alt=""></div>
+    <figcaption>${icon(ic)}<span>${t}</span></figcaption></figure>`;
+  const chip = k => { const s = SIGNALS[k]; return s ? `<span data-k="${k}">${icon(s.ic)}${esc(s.l)}</span>` : ''; };
 
-  // crit = kritérium poroty, které slajd dokládá (štítek nahoře vlevo)
   const SLIDES = [
-    { notes: '[A · 0:00–0:10] Ticho. Nechte notifikaci 3 vteřiny působit. „Tohle je zpráva, kterou dnes dostávají děti. Vypadá nevinně.“',
+    /* 1 · HÁČEK */
+    { cls: 'black', notes: '[0:00–0:10] 3 vteřiny ticho. Pak: „Tohle dnes dostávají děti. Vypadá to nevinně. Je to začátek.“',
       html: () => `
-        <div class="p-notif">${icon('avatar-kuba', 'p-av')}<div><b>Kuba_14</b><span>Ahoj! Tvůj ostrov je nejlepší 😍</span></div><small>teď</small></div>` },
-
-    { notes: '[A · 0:10–0:20] „My jsme vytvořili hru, která dětem ukáže, co je na druhé straně.“',
-      html: () => `
-        ${icon('app-icon', 'p-appic')}
-        <h1 class="logo p-logo"><span class="l1">DRUHÁ</span><span class="l2">STRANA</span></h1>
-        <p class="p-tag">To, co vidíš v chatu, je jen půlka příběhu.</p>
-        <p class="p-team">Malý princ${SCHOOLS ? ` · ${esc(SCHOOLS)}` : ''}</p>` },
-
-    { crit: 'Uživatelská hodnota', notes: '[A · 0:20–0:50] „Co: interaktivní film, ve kterém dítě samo rozhoduje a drží v ruce telefon postavy. Pro koho: děti 10–12 a 13–15 a učitel, který hodinu vede sám. Proč: grooming nezačíná výhrůžkou, ale kamarádem. Dárek, tajemství, nikomu to neříkej.“',
-      html: () => `
-        <div class="p-three">
-          <div><small>CO</small><b>Interaktivní film</b><span>+ telefon, který držíš v ruce</span></div>
-          <div><small>PRO KOHO</small><b>10–15 let</b><span>a jejich učitelé</span></div>
-          <div><small>PROČ</small><b>Grooming vypadá jako kamarád</b><span>dárek · tajemství · „nikomu to neříkej“</span></div>
+        <div class="pv-lock">
+          <p ${r(0, 'pv-time')}>21:47</p>
+          <p ${r(1, 'pv-date')}>úterý 4. března</p>
+          <div ${r(4, 'pv-notif')}>${icon('avatar-nela', 'pv-av')}<div><b>nela.zz</b><span>Líbí se mi tvoje videa 😍</span></div><small>teď</small></div>
         </div>` },
 
-    { crit: 'Originalita a kreativita', notes: '[B · 0:50–1:30] „Naskenujte si to a hrajte s námi, bez účtu, na mobilu. Jak se hraje: dítě sleduje film a rozhoduje za Annu nebo Adama. Drží v ruce jejich telefon a píše mu cizí člověk. Varovné signály označí vlajkou. Když udělá chybu, hra ho zastaví a vysvětlí proč. A na konci uvidí druhou stranu.“ Nechat QR aspoň 10 vteřin.',
+    /* 2 · DATA */
+    { crit: 'Uživatelská hodnota', notes: '[0:10–0:30] „Kde jsou děti online? Skoro všechny sledují videa, skoro všechny si píšou s kamarády, čtyři z pěti hrají hry. Data Ofcom 2025, děti 10 až 15 let.“',
       html: () => `
-        <div class="p-try">
-          <div class="p-qr">${QR.svg(url(), { dark: '#121116', light: '#ffffff', quiet: 2 })}<small>Zahrajte si sami</small></div>
-          <div class="p-how">
-            <small class="p-kick">Jak se hraje</small>
-            <ol>
-              <li>${icon('film')}<span><b>Sleduješ film</b> a rozhoduješ za Annu (11) nebo Adama (14)</span></li>
-              <li>${icon('phone-heart')}<span><b>Držíš jejich telefon.</b> Píše ti cizí člověk.</span></li>
-              <li>${icon('flag')}<span><b>Označíš varovné signály.</b> Chyba = hra zastaví a vysvětlí.</span></li>
-              <li>${icon('eye')}<span><b>Uvidíš druhou stranu.</b> Kdo psal a proč.</span></li>
-            </ol>
-            <p class="p-note">Mobil i počítač · bez účtu · nic se neodesílá · 10–15&nbsp;min</p>
+        <p ${r(0, 'pv-kick')}>Kde jsou děti 10–15 let online</p>
+        <div class="pv-stats">
+          ${[['film', 99, 'sleduje videa a seriály'], ['chat', 97, 'si píše s kamarády'], ['controller', 81, 'hraje online hry']]
+            .map(([ic, n, t], k) => `<div ${r(1 + k)}>${icon(ic)}<b><i data-n="${n}">0</i><small>%</small></b><span>${t}</span></div>`).join('')}
+        </div>
+        <p ${r(5, 'pv-src')}>Ofcom 2025 · podíl dětí, které to dělají</p>` },
+
+    /* 3 · INSIGHT */
+    { crit: 'Originalita a kreativita', notes: '[0:30–0:40] „Tak jsme to spojili. Film, hra a chat. Přesně tam, kde děti jsou.“',
+      html: () => `
+        <div class="pv-venn">
+          <div class="c c1"><span>${icon('film')}Film</span></div>
+          <div class="c c2"><span>${icon('controller')}Hra</span></div>
+          <div class="c c3"><span>${icon('chat')}Chat</span></div>
+          <div class="core">${icon('app-icon')}</div>
+        </div>
+        <p ${r(7, 'pv-h2')}>Spojili jsme všechny tři.</p>` },
+
+    /* 4 · LOGO */
+    { notes: '[0:40–0:50] „Druhá strana. Interaktivní film, ve kterém dítě drží telefon postavy a samo rozhoduje. Podívejte se.“ → hned další snímek (video).',
+      html: () => `
+        <div ${r(0, 'pv-appic')}>${icon('app-icon')}</div>
+        <h1 ${r(1, 'logo pv-logo')}><span class="l1">DRUHÁ</span><span class="l2">STRANA</span></h1>
+        <p ${r(2, 'pv-tag')}>Interaktivní film, ve kterém držíš telefon postavy.</p>
+        <p ${r(3, 'pv-for')}><span>10–12 let</span><span>13–15 let</span><span>pro školy</span></p>` },
+
+    /* 5 · VIDEO */
+    { cls: 'black video', notes: '[0:50–2:20] VIDEO 1:29, mluví samo. Nic neříkat. Klik na video = pauza. Po konci šipka dál.',
+      html: () => `<video class="pv-video" src="assets/video/promo.mp4" poster="assets/video/promo.jpg" playsinline preload="auto"></video>` },
+
+    /* 6 · SVOBODA */
+    { crit: 'Originalita a kreativita', tone: 'mi', notes: '[2:20–2:40] „Video ukázalo jednu cestu. Ale dítě může cokoli: označit zprávu vlajkou, ověřit profil, napsat vlastní odpověď. Když udělá chybu, hra ho zastaví a ukáže, co by se stalo. A kdykoli to může říct někomu blízkému.“',
+      html: () => `
+        <p ${r(0, 'pv-h2')}>Rozhoduje dítě. Ne scénář.</p>
+        <div class="pv-phones">
+          ${phone('vlajka', 'flag', 'Označí signál', 1)}
+          ${phone('profil', 'search', 'Ověří profil', 2)}
+          ${phone('stop', 'siren', 'Uvidí, co by se stalo', 3)}
+          ${phone('rict', 'tell', 'Řekne to', 4)}
+        </div>
+        <p ${r(6, 'pv-plus')}>+ vlastní slova · zablokovat · nahlásit · uložit důkazy</p>` },
+
+    /* 7 · MAPA */
+    { cls: 'map', notes: '[2:40–2:55] „Není to jedna linka. 156 scén, pět konců. Na mapě příběhu dítě vidí svou cestu i tu, kterou nešlo.“',
+      html: () => `
+        <div class="pv-mapbg"><img src="${P('mapa')}" alt=""></div>
+        <div class="pv-mapin">
+          <p ${r(0, 'pv-h2 left')}>Každé dítě dojde jinam.</p>
+          <div class="pv-nums">${[[156, 'scén'], [5, 'konců'], [2, 'příběhy']].map(([n, t], k) => `<div ${r(1 + k)}><b data-n="${n}">0</b><span>${t}</span></div>`).join('')}</div>
+        </div>` },
+
+    /* 8 · DVA PŘÍBĚHY */
+    { crit: 'Odborná správnost', notes: '[2:55–3:15] „Dva příběhy podle věku. Kamarád ze hry: dárek, tajemství, schůzka. Holka z netu: falešný profil, nátlak na fotku, vydírání. Pořád stejná zpráva: nejsi vinen. Neplať. Řekni to.“',
+      html: () => `
+        <div class="pv-cases">
+          ${[['junior', 'j06_park', '10–12 let', ['darek', 'tajemstvi', 'schuzka']], ['senior', 's01_intro', '13–15 let', ['fotka', 'natlak', 'vydirani']]]
+            .map(([id, img, age, sg], k) => `<div ${r(k * 2)}><img src="assets/video/${img}.jpg" alt=""><div class="pv-cin">
+              <small>${age}</small><b>${nbsp(STORIES[id].label)}</b><div class="pv-sigs">${sg.map(chip).join('<i>→</i>')}</div></div></div>`).join('')}
+        </div>` },
+
+    /* 9 · PO HŘE */
+    { crit: 'Uživatelská hodnota', tone: 'co', notes: '[3:15–3:30] „Hra končí, učení začíná. Dítě uvidí druhou stranu: jeden skript pro 46 kluků. Pak úplně novou situaci, signál, nebo v pohodě. A misi domů pro celou rodinu.“',
+      html: () => `
+        <p ${r(0, 'pv-h2')}>Hra končí. Učení začíná.</p>
+        <div class="pv-phones">
+          ${phone('odhaleni', 'eye', 'Druhá strana', 1)}
+          ${phone('test', 'check', 'Nová situace', 2)}
+          ${phone('mise', 'home', 'Mise domů', 3)}
+        </div>` },
+
+    /* 10 · UČITEL */
+    { crit: 'Uživatelská hodnota', notes: '[3:30–3:50] „Učitel nás nepotřebuje. Celá hodina na jedné obrazovce: QR pro třídu, časovač, rozbor s otázkami, proč byla Nela podezřelá. Pracovní listy, metodika, dopis rodičům.“',
+      html: () => `
+        <div class="pv-teach">
+          <div class="pv-fan">
+            <img ${r(3, 'f3')} src="${P('list')}" alt="">
+            <img ${r(2, 'f2')} src="${P('metodika')}" alt="">
+            <img ${r(1, 'f1')} src="${P('rozbor')}" alt="">
+          </div>
+          <div class="pv-tlist">
+            <p ${r(0, 'pv-h2 left')}>Hodinu odučí každý učitel.</p>
+            <ul>${[['phone', 'QR kód pro třídu'], ['hourglass', 'Časovač, 45 minut'], ['search', 'Rozbor s otázkami'], ['print', 'Pracovní listy'], ['teacher', 'Metodika'], ['heart-chat', 'Dopis rodičům']]
+              .map(([ic, t], k) => `<li ${r(2 + k)}>${icon(ic)}<span>${t}</span></li>`).join('')}</ul>
           </div>
         </div>` },
 
-    { crit: 'Originalita a kreativita', notes: '[B · 1:30–2:00] Chvíli mlčet. „Na konci se dítě podívá na druhou stranu. Kubovi je 34. Stejný plán poslal 17 dětem. Signály, které dítě našlo, svítí zeleně. Teď ten plán zná i ono.“',
+    /* 11 · BEZPEČNOST */
+    { crit: 'Odborná správnost a bezpečnost', notes: '[3:50–4:05] „Bezpečné od základu. Žádná AI s dětmi nepíše, všechno je předem napsané. Nic se neodesílá. Žádné tváře dětí. Postup STOP, ULOŽ, ŘEKNI jsme prošli s mentorem Policie ČR.“',
       html: () => `
-        <p class="p-huge">Kubovi je <span class="co">34</span>.</p>
-        <p class="p-a">Stejný plán psal <b>17 dětem</b>. Na konci hry ho dítě uvidí celý<br>a zeleně svítí signály, které samo našlo.</p>` },
+        <div class="pv-safe">${[['robot', 'Žádná AI', 'nepíše s dětmi'], ['lock', 'Nic se', 'neodesílá'], ['mask', 'Žádné tváře', 'dětí'], ['shield', 'Prošel mentor', 'Policie ČR']]
+          .map(([ic, a, b], k) => `<div ${r(k)}>${icon(ic)}<b>${a}</b><span>${b}</span></div>`).join('')}</div>
+        <p ${r(5, 'pv-sur')}><span class="co">STOP</span><i>·</i><span>ULOŽ</span><i>·</i><span class="mi">ŘEKNI</span></p>` },
 
-    { crit: 'Odborná správnost', notes: '[A · 2:00–2:25] „Dva příběhy podle věku. Kamarád ze hry je prevence: dárek, tajemství, schůzka. Holka z netu jde dál: falešný profil, nátlak na fotku, vydírání, i fotkou z AI. A pořád stejně: vina není na tobě. Neplať. Řekni to.“',
+    /* 12 · CO FUNGUJE */
+    { crit: 'Technická kvalita', notes: '[4:05–4:20] „Poctivě. Funguje: oba příběhy do konce, 33 videí, offline, bez instalace, zdarma. Lighthouse přístupnost 100. Zatím ne: pilot s celou třídou a oficiální schválení Policií ČR, to je další krok.“',
       html: () => `
-        <div class="p-cases">
-          <div><small>10–12 let · prevence</small><b>${nbsp(STORIES.junior.label)}</b><div class="p-sigs">${['darek', 'tajemstvi', 'vyptavani', 'schuzka'].map(sigChip).join('')}</div></div>
-          <div><small>13–15 let · + co po incidentu</small><b>${nbsp(STORIES.senior.label)}</b><div class="p-sigs">${['lichotky', 'fotka', 'natlak', 'vydirani'].map(sigChip).join('')}</div></div>
+        <div class="pv-lh">${[[90, 'Výkon'], [100, 'Přístupnost'], [100, 'Správné postupy'], [100, 'SEO']]
+          .map(([n, t], k) => `<div ${r(k)}><svg viewBox="0 0 36 36" style="--v:${n}"><circle cx="18" cy="18" r="16"/><circle class="v" cx="18" cy="18" r="16" pathLength="100"/></svg><b data-n="${n}">0</b><span>${t}</span></div>`).join('')}</div>
+        <div class="pv-two">
+          <div ${r(4, 'ok')}><b>${icon('check')}Funguje</b><span>Oba příběhy do konce · 33 videí · offline · zdarma, bez účtu</span></div>
+          <div ${r(5, 'no')}><b>${icon('hourglass')}Zatím ne</b><span>Pilot s celou třídou · schválení Policií ČR</span></div>
         </div>` },
 
-    { crit: 'Uživatelská hodnota', notes: '[A · 2:25–2:50] „Hra končí, učení začíná. Shrnutí signálů, zabezpečení telefonu, test na úplně nové situaci a kam se obrátit. A mise domů: dítě ukáže zprávu rodičům nebo babičce a hádají spolu: signál, nebo v pohodě?“',
+    /* 13 · BUDOUCNOST */
+    { crit: 'Potenciál do budoucna', notes: '[4:20–4:30] „Engine je univerzální. Nový příběh je jeden textový soubor. Další: falešný hlas z AI, fake profil, skin za fotku, skupinový chat.“',
       html: () => `
-        <div class="p-path">
-          ${[['flag', 'Vlajky'], ['eye', 'Druhá strana'], ['lock', 'Zabezpeč'], ['check', 'Nová situace'], ['call', 'Pomoc'], ['heart-chat', 'Mise domů']]
-            .map(([ic, t], i) => `<div style="--i:${i}">${icon(ic)}<span>${t}</span></div>`).join('')}
-        </div>
-        <p class="p-big">Hra končí. Učení začíná.</p>` },
+        <div class="pv-shelf">${[['controller', 'Kamarád ze hry', 1], ['phone-heart', 'Holka z netu', 1], ['mic', 'Falešný hlas'], ['mask', 'Fake profil'], ['money', 'Skin za fotku'], ['group', 'Skupinový chat']]
+          .map(([ic, t, on], k) => `<div ${r(k, on ? 'on' : '')}>${icon(ic)}<span>${t}</span></div>`).join('')}</div>
+        <p ${r(7, 'pv-h2')}>Nový příběh = <span class="co">1 soubor</span>.</p>` },
 
-    { crit: 'Uživatelská hodnota', notes: '[A · 2:50–3:20] „Učitel nás nepotřebuje. Metodika na 45 minut, režim pro projektor s větami, co říct, otázky k rozboru a tlačítko Dítě se svěřilo. K tomu dopis rodičům a list na opakování za týden. Bez internetu tištěná verze.“',
+    /* 14 · TÝM */
+    { crit: 'Spolupráce', notes: '[4:30–4:42] Celý tým vpředu. Každý řekne jen jméno a roli.',
       html: () => `
-        <small class="p-kick">Hodina · 45 min · učitel ji vede sám</small>
-        <div class="p-lesson">
-          ${[['Úvod', 5], ['Hra', 20], ['Konce', 5], ['Rozbor', 8], ['Ověření', 5], ['Mise', 2]]
-            .map(([t, m]) => `<div style="flex:${m}"><b>${t}</b><span>${m}′</span></div>`).join('')}
-        </div>
-        <div class="p-pills">
-          <span>${icon('search')}Metodika</span>
-          <span>${icon('teacher')}Režim učitele</span>
-          <span>${icon('print')}Pracovní list + karty</span>
-          <span>${icon('check')}Opakování za týden</span>
-          <span>${icon('heart-chat')}Dopis rodičům</span>
-          <span class="co">${icon('call')}Dítě se svěřilo</span>
-        </div>` },
+        <p ${r(0, 'pv-kick')}>Tým Malý princ</p>
+        <div class="pv-team">${TEAM.map((m, k) => `<div ${r(1 + k)}><b>${esc(m.name)}</b><span>${esc(m.role)}</span><small>${esc(m.school)}</small></div>`).join('')}</div>
+        <p ${r(7, 'pv-src')}>${esc(SCHOOLS)}</p>` },
 
-    { crit: 'Odborná správnost a bezpečnost', notes: '[A · 3:20–3:45] „Bezpečnost: žádná AI s dětmi nepíše, nic se neodesílá, žádné tváře dětí. Postup STOP, ULOŽ, ŘEKNI a všechny odborné věty jsme prošli s mentorem Policie ČR. Dvě věty jsme podle něj opravili.“',
+    /* 15 · KONEC */
+    { cls: 'end', notes: '[4:42–5:00] „Druhá strana. Aby to děti poznaly dřív, než se to stane doopravdy. QR necháme na obrazovce, zahrajte si.“',
       html: () => `
-        <div class="p-safe">
-          ${[['robot', 'Žádná AI s dětmi nepíše'], ['lock', 'Nic se neodesílá'], ['mask', 'Žádné skutečné tváře'], ['heart-chat', 'Vina není na dítěti']]
-            .map(([ic, t]) => `<div>${icon(ic)}<b>${t}</b></div>`).join('')}
-        </div>
-        <p class="p-a"><b>STOP · ULOŽ · ŘEKNI</b></p>` },
-
-    { crit: 'Originalita a kreativita', notes: '[B · 3:45–4:00] „Největší výzva: jak mluvit o groomingu s desetiletými a nevystrašit je. Řešení: konec není trest, ale mapa, kde šlo odejít.“',
-      html: () => `
-        <small class="p-kick">Největší výzva</small>
-        <p class="p-q">Jak o tom mluvit s desetiletými<br>a <span class="co">nevystrašit</span> je?</p>
-        <p class="p-a">Konec není trest. Je to <span class="mi">mapa, kde šlo odejít.</span></p>` },
-
-    { notes: '[B · 4:00–4:20] „Poctivě: oba příběhy jdou dohrát do konce a každá scéna má video. S celou třídou jsme to ještě nezkoušeli a konzultace s mentorem není schválení Policií ČR. Pilot ve škole je další krok.“',
-      html: () => `
-        <small class="p-kick">Co funguje · co je zatím návrh</small>
-        <div class="p-limits">
-          <div class="ok"><b>${icon('check')} Funguje</b><ul>
-            <li>Oba příběhy od začátku do konce</li><li>Zpětná vazba u každé volby, 5 konců</li>
-            <li>Režim učitele, tisk, offline, dopis rodičům</li><li>Video v každé scéně (33 klipů)</li></ul></div>
-          <div class="no"><b>${icon('hourglass')} Zatím ne</b><ul>
-            <li>Ukrajinská verze, další případy</li><li>Nevyzkoušeno s celou třídou</li>
-            <li>Konzultováno s mentorem, ne schváleno Policií ČR</li><li>Výsledky třídy se nesdílí online</li></ul></div>
-        </div>` },
-
-    { crit: 'Potenciál do budoucna', notes: '[A · 4:20–4:35] (když nestíháte, přeskočit a říct v Q&A) „Engine je univerzální: nový případ je jeden textový soubor. Další: falešný hlas z AI, fake profil, skin za fotku, skupinový chat. Zdarma, offline, bez účtu.“',
-      html: () => `
-        <div class="p-future">
-          <div class="p-shelf">${[['controller', 'Anna', 1], ['phone-heart', 'Adam', 1], ['mic', 'Falešný hlas'], ['mask', 'Fake profil'], ['money', 'Skin za fotku'], ['group', 'Skupinový chat']]
-            .map(([ic, t, on]) => `<div class="${on ? 'on' : ''}">${icon(ic)}<span>${t}</span></div>`).join('')}</div>
-          <p class="p-big">Nový případ = 1 soubor.</p>
-          <p class="p-sub">Zdarma · offline · bez účtu · mobil i projektor</p>
-        </div>` },
-
-    { crit: 'Spolupráce a prezentace', notes: '[všichni · 4:35–4:45] Celý tým vpředu. Jen jména a role, bez dalších vět.',
-      html: () => `
-        <small class="p-kick">Tým Malý princ</small>
-        <div class="p-teamgrid" style="grid-template-columns:repeat(${TEAM.length},minmax(0,1fr))">${TEAM.map(m => `<div><b>${esc(m.name || m.role)}</b>${m.name && m.role ? `<span>${esc(m.role)}</span>` : ''}${m.school ? `<span class="p-school">${esc(m.school)}</span>` : ''}</div>`).join('')}</div>
-        <p class="p-sub">Metodiku jsme dělali všichni${SCHOOLS ? ` · ${esc(SCHOOLS)}` : ''}</p>` },
-
-    { cls: 'p-end', notes: '[A+B · 4:45–5:00] „Druhá strana. Protože to, co vidíš v chatu, je jen půlka příběhu. QR necháme na obrazovce, zahrajte si.“',
-      html: () => `
-        <div class="p-endgrid">
+        <div class="pv-end">
           <div>
-            <h1 class="logo p-logo sm"><span class="l1">DRUHÁ</span><span class="l2">STRANA</span></h1>
-            <p class="p-sos">${icon('call')} Linka bezpečí <b>116 111</b></p>
+            <h1 ${r(0, 'logo pv-logo sm')}><span class="l1">DRUHÁ</span><span class="l2">STRANA</span></h1>
+            <p ${r(1, 'pv-tag left')}>Aby to děti poznaly dřív,<br>než se to stane doopravdy.</p>
+            <p ${r(2, 'pv-sos')}>${icon('call')} Linka bezpečí <b>116 111</b></p>
           </div>
-          <div class="p-qr">${QR.svg(url(), { dark: '#121116', light: '#ffffff', quiet: 2 })}<small>Zahrajte si</small></div>
+          <div ${r(3, 'pv-qr')}>${QR.svg(url(), { dark: '#121116', light: '#ffffff', quiet: 2 })}<small>Zahrajte si</small></div>
         </div>` },
   ];
 
-  function sigChip(k) { const s = SIGNALS[k]; return s ? `<span data-k="${k}">${icon(s.ic)}${esc(s.l)}</span>` : ''; }
+  let i = 0, notes = false, light = false, keyH = null, raf = 0;
 
-  let i = 0, notes = false, keyH = null;
+  // čísla naběhnou od nuly
+  function count(root) {
+    cancelAnimationFrame(raf);
+    const els = [...root.querySelectorAll('[data-n]')]; if (!els.length) return;
+    const t0 = performance.now() + 300, D = 1200;
+    const step = now => {
+      const k = Math.min(1, Math.max(0, (now - t0) / D)), e = 1 - Math.pow(1 - k, 3);
+      els.forEach(el => { el.textContent = Math.round(+el.dataset.n * e); });
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
 
   function render() {
     const s = SLIDES[i];
+    const old = document.querySelector('.pv-video'); if (old) old.pause();
     document.getElementById('app').innerHTML = `
-      <div class="pitch ${s.cls || ''}">
-        <div class="p-stage">${s.crit ? `<small class="p-crit">${icon('check')}${esc(s.crit)}</small>` : ''}<div class="p-slide">${s.html()}</div></div>
-        <div class="p-bar"><i style="width:${(i + 1) / SLIDES.length * 100}%"></i></div>
-        <div class="p-n">${i + 1} / ${SLIDES.length}</div>
-        <div class="p-notes ${notes ? 'on' : ''}">${esc(s.notes || '')}</div>
+      <div class="pv ${s.cls || ''} ${light ? 'light' : ''}" data-tone="${s.tone || ''}">
+        <div class="pv-glow"></div>
+        <div class="pv-stage">${s.crit ? `<small class="pv-crit">${esc(s.crit)}</small>` : ''}<div class="pv-slide">${s.html()}</div></div>
+        <div class="pv-bar"><i style="width:${(i + 1) / SLIDES.length * 100}%"></i></div>
+        <div class="pv-notes ${notes ? 'on' : ''}"><b>${i + 1} / ${SLIDES.length}</b> ${esc(s.notes || '')}</div>
       </div>`;
-    const p = document.querySelector('.pitch');
+    const p = document.querySelector('.pv');
+    count(p);
+    const v = p.querySelector('.pv-video');
+    if (v) v.play().catch(() => {});
     p.onclick = e => {
       if (e.target.closest('a,button')) return;
+      if (v && e.target === v) { v.paused ? v.play() : v.pause(); return; }
       go(e.clientX > innerWidth / 3 ? 1 : -1);
     };
   }
@@ -168,22 +206,37 @@ const Pitch = (() => {
     i = n; history.replaceState(null, '', `#/pitch/${i + 1}`); render();
   }
 
+  // vše pro prezentaci stáhnout předem do offline cache (sw.js), aby video jelo i bez Wi-Fi v sále
+  let pre = false;
+  function prefetch() {
+    if (pre) return; pre = true;
+    ['vlajka', 'profil', 'stop', 'rict', 'odhaleni', 'test', 'mise', 'mapa', 'rozbor', 'metodika', 'list'].map(P)
+      .concat(['assets/video/promo.mp4', 'assets/video/promo.jpg', 'assets/video/j06_park.jpg', 'assets/video/s01_intro.jpg'])
+      .forEach(u => fetch(u).then(r => r.blob()).catch(() => {}));
+  }
+
   function start(n) {
+    prefetch();
     i = Math.max(0, Math.min(SLIDES.length - 1, (parseInt(n, 10) || 1) - 1));
     render();
     if (keyH) return;
     keyH = e => {
-      if (!document.querySelector('.pitch')) return;
+      if (!document.querySelector('.pv')) return;
       if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); go(1); }
       else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(-1); }
-      else if (e.key === 'n' || e.key === 'N') { notes = !notes; document.querySelector('.p-notes').classList.toggle('on', notes); }
+      else if (e.key === 'n' || e.key === 'N') { notes = !notes; document.querySelector('.pv-notes').classList.toggle('on', notes); }
+      else if (e.key === 'l' || e.key === 'L') { light = !light; document.querySelector('.pv').classList.toggle('light', light); }
       else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
       else if (e.key === 'Home') { i = 1; go(-1); }
       else if (e.key === 'Escape' && !document.fullscreenElement) location.hash = '#/';
     };
     addEventListener('keydown', keyH);
   }
-  function leave() { if (keyH) { removeEventListener('keydown', keyH); keyH = null; } }
+  function leave() {
+    cancelAnimationFrame(raf);
+    const v = document.querySelector('.pv-video'); if (v) v.pause();
+    if (keyH) { removeEventListener('keydown', keyH); keyH = null; }
+  }
 
   return { start, leave };
 })();
