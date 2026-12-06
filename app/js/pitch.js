@@ -24,7 +24,7 @@ const Pitch = (() => {
 
   const SLIDES = [
     /* 1 · HÁČEK */
-    { cls: 'black', notes: '[0:00–0:10] 3 vteřiny ticho. Pak: „Tohle dnes dostávají děti. Vypadá to nevinně. Je to začátek.“',
+    { cls: 'black', notes: '[0:00–0:08] 3 vteřiny ticho. Pak: „Tohle dnes dostávají děti. Vypadá to nevinně. Je to začátek.“',
       html: () => `
         <div class="pv-lock">
           <p ${r(0, 'pv-time')}>21:47</p>
@@ -33,7 +33,7 @@ const Pitch = (() => {
         </div>` },
 
     /* 2 · DATA */
-    { crit: 'Uživatelská hodnota', notes: '[0:10–0:30] „Kde jsou děti online? Skoro všechny sledují videa, skoro všechny si píšou s kamarády, čtyři z pěti hrají hry. Data Ofcom 2025, děti 10 až 15 let.“',
+    { notes: '[0:08–0:25] „Kde jsou děti online? Skoro všechny sledují videa, skoro všechny si píšou s kamarády, čtyři z pěti hrají hry. Data Ofcom 2025, děti 10 až 15 let.“',
       html: () => `
         <p ${r(0, 'pv-kick')}>Kde jsou děti 10–15 let online</p>
         <div class="pv-stats">
@@ -43,7 +43,7 @@ const Pitch = (() => {
         <p ${r(5, 'pv-src')}>Ofcom 2025 · podíl dětí, které to dělají</p>` },
 
     /* 3 · INSIGHT */
-    { crit: 'Originalita a kreativita', notes: '[0:30–0:40] „Tak jsme to spojili. Film, hra a chat. Přesně tam, kde děti jsou.“',
+    { notes: '[0:25–0:35] „Tak jsme to spojili. Film, hra a chat. Přesně tam, kde děti jsou.“',
       html: () => `
         <div class="pv-venn">
           <div class="c c1"><span>${icon('film')}Film</span></div>
@@ -54,7 +54,7 @@ const Pitch = (() => {
         <p ${r(7, 'pv-h2')}>Spojili jsme všechny tři.</p>` },
 
     /* 4 · LOGO */
-    { notes: '[0:40–0:50] „Druhá strana. Interaktivní film, ve kterém dítě drží telefon postavy a samo rozhoduje. Podívejte se.“ → hned další snímek (video).',
+    { notes: '[0:35–0:45] „Druhá strana. Interaktivní film, ve kterém dítě drží telefon postavy a samo rozhoduje. Podívejte se.“ → hned další snímek (video).',
       html: () => `
         <div ${r(0, 'pv-appic')}>${icon('app-icon')}</div>
         <h1 ${r(1, 'logo pv-logo')}><span class="l1">DRUHÁ</span><span class="l2">STRANA</span></h1>
@@ -62,11 +62,19 @@ const Pitch = (() => {
         <p ${r(3, 'pv-for')}><span>10–12 let</span><span>13–15 let</span><span>pro školy</span></p>` },
 
     /* 5 · VIDEO */
-    { cls: 'black video', notes: '[0:50–2:20] VIDEO 1:29, mluví samo. Nic neříkat. Klik na video = pauza. Po konci šipka dál.',
+    { cls: 'black video', notes: '[0:45–2:15] VIDEO 1:29, mluví samo. Nic neříkat. Klik na video = pauza. Po konci šipka dál.',
       html: () => `<video class="pv-video" src="assets/video/promo.mp4" poster="assets/video/promo.jpg" playsinline preload="auto"></video>` },
 
-    /* 6 · SVOBODA */
-    { crit: 'Originalita a kreativita', tone: 'mi', notes: '[2:20–2:40] „Video ukázalo jednu cestu. Ale dítě může cokoli: označit zprávu vlajkou, ověřit profil, napsat vlastní odpověď. Když udělá chybu, hra ho zastaví a ukáže, co by se stalo. A kdykoli to může říct někomu blízkému.“',
+    /* 6 · VOLBA */
+    { notes: '[2:15–2:30] „Tohle je hlavní mechanika. Dítě se nedívá, rozhoduje. Kuba pošle dárek: otevřít, nebo hrát dál? Pár vteřin. Každá volba vede jinam. Dítě píše příběh samo, jako by to bylo jeho.“',
+      html: () => `
+        <p ${r(0, 'pv-h2')}>Příběh píše dítě.</p>
+        <div ${r(1, 'pv-shot')}><img src="${P('volba')}" alt=""></div>
+        <div class="pv-facts">${[[18, 'voleb ve filmu'], [129, 'odpovědí v chatu'], ['10–15 s', 'na každou volbu']]
+          .map(([n, t], k) => `<div ${r(2 + k)}><b ${typeof n === 'number' ? `data-n="${n}"` : ''}>${typeof n === 'number' ? 0 : n}</b><span>${t}</span></div>`).join('')}</div>` },
+
+    /* 7 · SVOBODA */
+    { tone: 'mi', notes: '[2:30–2:45] „A v telefonu může cokoli: označit zprávu vlajkou, ověřit profil, napsat vlastní odpověď. Když udělá chybu, hra ho zastaví a ukáže, co by se stalo. A kdykoli to může říct někomu blízkému.“',
       html: () => `
         <p ${r(0, 'pv-h2')}>Rozhoduje dítě. Ne scénář.</p>
         <div class="pv-phones">
@@ -77,8 +85,8 @@ const Pitch = (() => {
         </div>
         <p ${r(6, 'pv-plus')}>+ vlastní slova · zablokovat · nahlásit · uložit důkazy</p>` },
 
-    /* 7 · MAPA */
-    { cls: 'map', notes: '[2:40–2:55] „Není to jedna linka. 156 scén, pět konců. Na mapě příběhu dítě vidí svou cestu i tu, kterou nešlo.“',
+    /* 8 · MAPA */
+    { cls: 'map', notes: '[2:45–2:55] „Není to jedna linka. 156 scén, pět konců. Na mapě příběhu dítě vidí svou cestu i tu, kterou nešlo.“',
       html: () => `
         <div class="pv-mapbg"><img src="${P('mapa')}" alt=""></div>
         <div class="pv-mapin">
@@ -86,8 +94,8 @@ const Pitch = (() => {
           <div class="pv-nums">${[[156, 'scén'], [5, 'konců'], [2, 'příběhy']].map(([n, t], k) => `<div ${r(1 + k)}><b data-n="${n}">0</b><span>${t}</span></div>`).join('')}</div>
         </div>` },
 
-    /* 8 · DVA PŘÍBĚHY */
-    { crit: 'Odborná správnost', notes: '[2:55–3:15] „Dva příběhy podle věku. Kamarád ze hry: dárek, tajemství, schůzka. Holka z netu: falešný profil, nátlak na fotku, vydírání. Pořád stejná zpráva: nejsi vinen. Neplať. Řekni to.“',
+    /* 9 · DVA PŘÍBĚHY */
+    { notes: '[2:55–3:10] „Dva příběhy podle věku. Kamarád ze hry: dárek, tajemství, schůzka. Holka z netu: falešný profil, nátlak na fotku, vydírání. Pořád stejná zpráva: nejsi vinen. Neplať. Řekni to.“',
       html: () => `
         <div class="pv-cases">
           ${[['junior', 'j06_park', '10–12 let', ['darek', 'tajemstvi', 'schuzka']], ['senior', 's01_intro', '13–15 let', ['fotka', 'natlak', 'vydirani']]]
@@ -95,8 +103,8 @@ const Pitch = (() => {
               <small>${age}</small><b>${nbsp(STORIES[id].label)}</b><div class="pv-sigs">${sg.map(chip).join('<i>→</i>')}</div></div></div>`).join('')}
         </div>` },
 
-    /* 9 · PO HŘE */
-    { crit: 'Uživatelská hodnota', tone: 'co', notes: '[3:15–3:30] „Hra končí, učení začíná. Dítě uvidí druhou stranu: jeden skript pro 46 kluků. Pak úplně novou situaci, signál, nebo v pohodě. A misi domů pro celou rodinu.“',
+    /* 10 · PO HŘE */
+    { tone: 'co', notes: '[3:10–3:25] „Hra končí, učení začíná. Dítě uvidí druhou stranu: jeden skript pro 46 kluků. Pak úplně novou situaci, signál, nebo v pohodě. A misi domů pro celou rodinu.“',
       html: () => `
         <p ${r(0, 'pv-h2')}>Hra končí. Učení začíná.</p>
         <div class="pv-phones">
@@ -105,8 +113,8 @@ const Pitch = (() => {
           ${phone('mise', 'home', 'Mise domů', 3)}
         </div>` },
 
-    /* 10 · UČITEL */
-    { crit: 'Uživatelská hodnota', notes: '[3:30–3:50] „Učitel nás nepotřebuje. Celá hodina na jedné obrazovce: QR pro třídu, časovač, rozbor s otázkami, proč byla Nela podezřelá. Pracovní listy, metodika, dopis rodičům.“',
+    /* 11 · UČITEL */
+    { notes: '[3:25–3:45] „Učitel nás nepotřebuje. Celá hodina na jedné obrazovce: QR pro třídu, časovač, rozbor s otázkami, proč byla Nela podezřelá. Pracovní listy, metodika, dopis rodičům.“',
       html: () => `
         <div class="pv-teach">
           <div class="pv-fan">
@@ -121,15 +129,15 @@ const Pitch = (() => {
           </div>
         </div>` },
 
-    /* 11 · BEZPEČNOST */
-    { crit: 'Odborná správnost a bezpečnost', notes: '[3:50–4:05] „Bezpečné od základu. Žádná AI s dětmi nepíše, všechno je předem napsané. Nic se neodesílá. Žádné tváře dětí. Postup STOP, ULOŽ, ŘEKNI jsme prošli s mentorem Policie ČR.“',
+    /* 12 · BEZPEČNOST */
+    { notes: '[3:45–4:00] „Bezpečné od základu. Žádná AI s dětmi nepíše, všechno je předem napsané. Nic se neodesílá. Žádné tváře dětí. Postup STOP, ULOŽ, ŘEKNI jsme prošli s mentorem Policie ČR.“',
       html: () => `
         <div class="pv-safe">${[['robot', 'Žádná AI', 'nepíše s dětmi'], ['lock', 'Nic se', 'neodesílá'], ['mask', 'Žádné tváře', 'dětí'], ['shield', 'Prošel mentor', 'Policie ČR']]
           .map(([ic, a, b], k) => `<div ${r(k)}>${icon(ic)}<b>${a}</b><span>${b}</span></div>`).join('')}</div>
         <p ${r(5, 'pv-sur')}><span class="co">STOP</span><i>·</i><span>ULOŽ</span><i>·</i><span class="mi">ŘEKNI</span></p>` },
 
-    /* 12 · CO FUNGUJE */
-    { crit: 'Technická kvalita', notes: '[4:05–4:20] „Poctivě. Funguje: oba příběhy do konce, 33 videí, offline, bez instalace, zdarma. Lighthouse přístupnost 100. Zatím ne: pilot s celou třídou a oficiální schválení Policií ČR, to je další krok.“',
+    /* 13 · CO FUNGUJE */
+    { notes: '[4:00–4:15] „Poctivě. Funguje: oba příběhy do konce, 33 videí, offline, bez instalace, zdarma. Lighthouse přístupnost 100. Zatím ne: pilot s celou třídou a oficiální schválení Policií ČR, to je další krok.“',
       html: () => `
         <div class="pv-lh">${[[90, 'Výkon'], [100, 'Přístupnost'], [100, 'Správné postupy'], [100, 'SEO']]
           .map(([n, t], k) => `<div ${r(k)}><svg viewBox="0 0 36 36" style="--v:${n}"><circle cx="18" cy="18" r="16"/><circle class="v" cx="18" cy="18" r="16" pathLength="100"/></svg><b data-n="${n}">0</b><span>${t}</span></div>`).join('')}</div>
@@ -138,22 +146,22 @@ const Pitch = (() => {
           <div ${r(5, 'no')}><b>${icon('hourglass')}Zatím ne</b><span>Pilot s celou třídou · schválení Policií ČR</span></div>
         </div>` },
 
-    /* 13 · BUDOUCNOST */
-    { crit: 'Potenciál do budoucna', notes: '[4:20–4:30] „Engine je univerzální. Nový příběh je jeden textový soubor. Další: falešný hlas z AI, fake profil, skin za fotku, skupinový chat.“',
+    /* 14 · BUDOUCNOST */
+    { notes: '[4:15–4:25] „Engine je univerzální. Nový příběh je jeden textový soubor. Další: falešný hlas z AI, fake profil, skin za fotku, skupinový chat.“',
       html: () => `
         <div class="pv-shelf">${[['controller', 'Kamarád ze hry', 1], ['phone-heart', 'Holka z netu', 1], ['mic', 'Falešný hlas'], ['mask', 'Fake profil'], ['money', 'Skin za fotku'], ['group', 'Skupinový chat']]
           .map(([ic, t, on], k) => `<div ${r(k, on ? 'on' : '')}>${icon(ic)}<span>${t}</span></div>`).join('')}</div>
         <p ${r(7, 'pv-h2')}>Nový příběh = <span class="co">1 soubor</span>.</p>` },
 
-    /* 14 · TÝM */
-    { crit: 'Spolupráce', notes: '[4:30–4:42] Celý tým vpředu. Každý řekne jen jméno a roli.',
+    /* 15 · TÝM */
+    { notes: '[4:25–4:40] Celý tým vpředu. Každý řekne jen jméno a roli.',
       html: () => `
         <p ${r(0, 'pv-kick')}>Tým Malý princ</p>
         <div class="pv-team">${TEAM.map((m, k) => `<div ${r(1 + k)}><b>${esc(m.name)}</b><span>${esc(m.role)}</span><small>${esc(m.school)}</small></div>`).join('')}</div>
         <p ${r(7, 'pv-src')}>${esc(SCHOOLS)}</p>` },
 
-    /* 15 · KONEC */
-    { cls: 'end', notes: '[4:42–5:00] „Druhá strana. Aby to děti poznaly dřív, než se to stane doopravdy. QR necháme na obrazovce, zahrajte si.“',
+    /* 16 · KONEC */
+    { cls: 'end', notes: '[4:40–5:00] „Druhá strana. Aby to děti poznaly dřív, než se to stane doopravdy. QR necháme na obrazovce, zahrajte si.“',
       html: () => `
         <div class="pv-end">
           <div>
@@ -186,7 +194,7 @@ const Pitch = (() => {
     document.getElementById('app').innerHTML = `
       <div class="pv ${s.cls || ''} ${light ? 'light' : ''}" data-tone="${s.tone || ''}">
         <div class="pv-glow"></div>
-        <div class="pv-stage">${s.crit ? `<small class="pv-crit">${esc(s.crit)}</small>` : ''}<div class="pv-slide">${s.html()}</div></div>
+        <div class="pv-stage"><div class="pv-slide">${s.html()}</div></div>
         <div class="pv-bar"><i style="width:${(i + 1) / SLIDES.length * 100}%"></i></div>
         <div class="pv-notes ${notes ? 'on' : ''}"><b>${i + 1} / ${SLIDES.length}</b> ${esc(s.notes || '')}</div>
       </div>`;
@@ -210,7 +218,7 @@ const Pitch = (() => {
   let pre = false;
   function prefetch() {
     if (pre) return; pre = true;
-    ['vlajka', 'profil', 'stop', 'rict', 'odhaleni', 'test', 'mise', 'mapa', 'rozbor', 'metodika', 'list'].map(P)
+    ['volba', 'vlajka', 'profil', 'stop', 'rict', 'odhaleni', 'test', 'mise', 'mapa', 'rozbor', 'metodika', 'list'].map(P)
       .concat(['assets/video/promo.mp4', 'assets/video/promo.jpg', 'assets/video/j06_park.jpg', 'assets/video/s01_intro.jpg'])
       .forEach(u => fetch(u).then(r => r.blob()).catch(() => {}));
   }

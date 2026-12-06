@@ -1,29 +1,30 @@
 # DRUHÁ STRANA — питч ровно на 5 минут
 
 **Слайды:** `#/pitch` (←/→ или клик, `N` = подсказки спикеру с таймингом, `F` = полный экран, **`L` = светлая тема**, если проектор плохо показывает тёмную).
-15 слайдов, тёмная тема как в игре. Все экраны на слайдах — **настоящие скрины игры** (`app/assets/pitch/`).
+16 слайдов, тёмная тема как в игре. **То же самое в PowerPoint:** `prezentace/DruhaStrana_pitch.pptx` (видео вшито, заметки спикера внутри; видео запускается кликом). Все экраны на слайдах — **настоящие скрины игры** (`app/assets/pitch/`).
 **Видео 1:29** на слайде 5 (`app/assets/video/promo.mp4`). Само запускается со звуком при переходе на слайд, клик по видео = пауза.
 Говорим по-чешски. **A** = история, смысл, урок. **B** = как играть, честность. Остальные стоят рядом и выходят на слайде «Tým».
 
 | время | слайд | кто | что говорим (коротко) |
 |---|---|---|---|
-| 0:00–0:10 | 1 · экран блокировки, уведомление nela.zz | A | 3 секунды тишины. „Tohle dnes dostávají děti. Vypadá to nevinně. Je to začátek.“ |
-| 0:10–0:30 | 2 · 99 % · 97 % · 81 % | A | „Kde jsou děti online? Skoro všechny sledují videa, skoro všechny si píšou s kamarády, čtyři z pěti hrají hry.“ Ofcom 2025, 10–15 let. |
-| 0:30–0:40 | 3 · Film × Hra × Chat | A | „Tak jsme to spojili. Film, hra a chat. Přesně tam, kde děti jsou.“ |
-| 0:40–0:50 | 4 · логотип | A | „Druhá strana. Interaktivní film, ve kterém dítě drží telefon postavy a samo rozhoduje. Podívejte se.“ |
-| 0:50–2:20 | 5 · **ВИДЕО 1:29** | — | Молчим. Видео говорит само. |
-| 2:20–2:40 | 6 · Rozhoduje dítě (4 телефона) | B | Vlajka, ověření profilu, vlastní slova, STOP = co by se stalo, kdykoli to říct blízkým. |
-| 2:40–2:55 | 7 · mapa příběhu 156 · 5 · 2 | B | „Není to jedna linka. 156 scén, pět konců. Na mapě dítě vidí svou cestu i tu, kterou nešlo.“ |
-| 2:55–3:15 | 8 · Kamarád ze hry / Holka z netu | A | Dárek → tajemství → schůzka. Fotka → nátlak → vydírání. „Nejsi vinen. Neplať. Řekni to.“ |
-| 3:15–3:30 | 9 · Hra končí. Učení začíná. | A | Druhá strana (46 kluků), nová situace, mise domů. |
-| 3:30–3:50 | 10 · Učitel | A | QR, časovač 45 min, rozbor, pracovní listy, metodika, dopis rodičům. „Učitel nás nepotřebuje.“ |
-| 3:50–4:05 | 11 · Bezpečnost + STOP · ULOŽ · ŘEKNI | A | Žádná AI s dětmi, nic se neodesílá, žádné tváře dětí, texty prošel mentor Policie ČR. |
-| 4:05–4:20 | 12 · Lighthouse + Funguje / Zatím ne | B | Funguje: oba příběhy, 33 videí, offline, zdarma. **Zatím ne: pilot s třídou, schválení Policií ČR.** |
-| 4:20–4:30 | 13 · Nový příběh = 1 soubor | A | Falešný hlas, fake profil, skin za fotku, skupinový chat. |
-| 4:30–4:42 | 14 · Tým | все | Каждый: имя и роль. |
-| 4:42–5:00 | 15 · Konec + QR + 116 111 | A+B | „Aby to děti poznaly dřív, než se to stane doopravdy. QR necháme na obrazovce, zahrajte si.“ |
+| 0:00–0:08 | 1 · экран блокировки, уведомление nela.zz | A | 3 секунды тишины. „Tohle dnes dostávají děti. Vypadá to nevinně. Je to začátek.“ |
+| 0:08–0:25 | 2 · 99 % · 97 % · 81 % | A | „Kde jsou děti online? Skoro všechny sledují videa, skoro všechny si píšou s kamarády, čtyři z pěti hrají hry.“ Ofcom 2025, 10–15 let. |
+| 0:25–0:35 | 3 · Film × Hra × Chat | A | „Tak jsme to spojili. Film, hra a chat. Přesně tam, kde děti jsou.“ |
+| 0:35–0:45 | 4 · логотип | A | „Druhá strana. Interaktivní film, ve kterém dítě drží telefon postavy a samo rozhoduje. Podívejte se.“ |
+| 0:45–2:15 | 5 · **ВИДЕО 1:29** | — | Молчим. Видео говорит само. |
+| 2:15–2:30 | 6 · **Příběh píše dítě** (выбор в фильме) | B | „Tohle je hlavní mechanika. Dítě se nedívá, rozhoduje. Kuba pošle dárek: otevřít, nebo hrát dál? Pár vteřin. Každá volba vede jinam.“ 18 voleb ve filmu, 129 odpovědí v chatu. |
+| 2:30–2:45 | 7 · Rozhoduje dítě (4 телефона) | B | Vlajka, ověření profilu, vlastní slova, STOP = co by se stalo, kdykoli to říct blízkým. |
+| 2:45–2:55 | 8 · mapa příběhu 156 · 5 · 2 | B | „Není to jedna linka. 156 scén, pět konců. Na mapě dítě vidí svou cestu i tu, kterou nešlo.“ |
+| 2:55–3:10 | 9 · Kamarád ze hry / Holka z netu | A | Dárek → tajemství → schůzka. Fotka → nátlak → vydírání. „Nejsi vinen. Neplať. Řekni to.“ |
+| 3:10–3:25 | 10 · Hra končí. Učení začíná. | A | Druhá strana (46 kluků), nová situace, mise domů. |
+| 3:25–3:45 | 11 · Učitel | A | QR, časovač 45 min, rozbor, pracovní listy, metodika, dopis rodičům. „Učitel nás nepotřebuje.“ |
+| 3:45–4:00 | 12 · Bezpečnost + STOP · ULOŽ · ŘEKNI | A | Žádná AI s dětmi, nic se neodesílá, žádné tváře dětí, texty prošel mentor Policie ČR. |
+| 4:00–4:15 | 13 · Lighthouse + Funguje / Zatím ne | B | Funguje: oba příběhy, 33 videí, offline, zdarma. **Zatím ne: pilot s třídou, schválení Policií ČR.** |
+| 4:15–4:25 | 14 · Nový příběh = 1 soubor | A | Falešný hlas, fake profil, skin za fotku, skupinový chat. |
+| 4:25–4:40 | 15 · Tým | все | Каждый: имя и роль. |
+| 4:40–5:00 | 16 · Konec + QR + 116 111 | A+B | „Aby to děti poznaly dřív, než se to stane doopravdy. QR necháme na obrazovce, zahrajte si.“ |
 
-**Если не успеваете:** пропустить 13 (Budoucnost), сказать в Q&A. **Слайд 12 не пропускать** (признание ограничений требует задание).
+**Если не успеваете:** пропустить 14 (Budoucnost), сказать в Q&A. **Слайд 13 не пропускать** (признание ограничений требует задание).
 **Видео:** при первом открытии `#/pitch` всё (видео 14 МБ + скрины) само скачивается в офлайн-кэш. Открыть презентацию **заранее**, пока есть Wi-Fi, и один раз пролистать до конца.
 **Если звук видео не идёт:** проверить выход звука ноутбука на колонки/HDMI до начала.
 **Репетиция:** 3 прогона с секундомером. Цель — 4:45.
@@ -55,7 +56,7 @@
 
 ## Чек-лист перед сценой
 - [ ] Открывать презентацию **с публичной ссылки**, не с localhost, иначе QR поведёт не туда
-- [ ] Проверить QR со слайда 15 своим телефоном (ведёт на публичную ссылку)
+- [ ] Проверить QR со слайда 16 своим телефоном (ведёт на публичную ссылку)
 - [ ] Пролистать `#/pitch` до конца заранее (видео сохранится офлайн) и проверить звук видео
 - [ ] На ноутбуке нажать «Offline» в режиме учителя (на случай, если Wi-Fi в зале упадёт)
 - [ ] Запушить, чтобы на публичной ссылке была свежая версия (CORE в `sw.js` уже поднят)
