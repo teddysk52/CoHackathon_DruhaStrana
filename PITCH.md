@@ -18,7 +18,7 @@
 | 2:45–2:55 | 8 · mapa příběhu 156 · 5 · 2 | B | „Není to jedna linka. 156 scén, pět konců. Na mapě dítě vidí svou cestu i tu, kterou nešlo.“ |
 | 2:55–3:10 | 9 · Kamarád ze hry / Holka z netu | A | Dárek → tajemství → schůzka. Fotka → nátlak → vydírání. „Nejsi vinen. Neplať. Řekni to.“ |
 | 3:10–3:25 | 10 · Hra končí. Učení začíná. | A | Druhá strana (46 kluků), nová situace, mise domů. |
-| 3:25–3:45 | 11 · Učitel | A | QR, časovač 45 min, rozbor, pracovní listy, metodika, dopis rodičům. „Učitel nás nepotřebuje.“ |
+| 3:25–3:45 | 11 · Hotová hodina na 45 minut | A | 6 bloků: Úvod · Hra · Konce · Rozbor · Ověření · Domácí mise. V rozboru a ověření děti trénují „signál, nebo v pohodě?“. Pracovní listy s řešením, metodika, dopis rodičům. Nebo 2 hodiny s listem Opakování, rozhoduje učitel. |
 | 3:45–4:00 | 12 · Bezpečnost + STOP · ULOŽ · ŘEKNI | A | Žádná AI s dětmi, nic se neodesílá, žádné tváře dětí, texty prošel mentor Policie ČR. |
 | 4:00–4:15 | 13 · Lighthouse + Funguje / Zatím ne | B | Funguje: oba příběhy, 33 videí, offline, zdarma. **Zatím ne: pilot s třídou, schválení Policií ČR.** |
 | 4:15–4:25 | 14 · Nový příběh = 1 soubor | A | Falešný hlas, fake profil, skin za fotku, skupinový chat. |

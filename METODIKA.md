@@ -116,6 +116,8 @@ V režimu učitele je hodina rozdělená do 6 kroků. U každého kroku je dole 
 
 **Když je málo času (30 min):** Úvod 3 · Hra 15 · Konce 3 · Rozbor 7 · Domácí mise 2. Ověření udělají děti samy v aplikaci (Nová situace), exit lístek domů.
 
+**Když máte 2 hodiny:** 1. hodina: Úvod · Hra · Konce · Rozbor, bez spěchu (víc času na diskusi). 2. hodina (klidně za týden): list **Opakování** (10 min) · Ověření (Nová situace + palec) · pracovní list s řešením · Domácí mise a rodinná dohoda. Jak hodiny rozložit, rozhoduje učitel.
+
 ## 6. Čemu děti nemusí rozumět a jak to vysvětlit?
 
 **Slovníček (vysvětlete v Úvodu, jen když se zeptají)**

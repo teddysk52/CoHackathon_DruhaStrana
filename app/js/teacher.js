@@ -76,7 +76,8 @@ const Teacher = (() => {
       'Během hry neraďte, co zvolit. Choďte po třídě.'] },
     { ic: 'hourglass', q: 'Kolik času zabere každá část?', a: [
       '0–5 Úvod · 5–25 Hra · 25–30 Konce · 30–38 Rozbor · 38–43 Ověření · 43–45 Domácí mise.',
-      '<b>Jen 30 min?</b> Úvod 3 · Hra 15 · Konce 3 · Rozbor 7 · Mise 2. Ověření udělají děti samy v aplikaci.'] },
+      '<b>Jen 30 min?</b> Úvod 3 · Hra 15 · Konce 3 · Rozbor 7 · Mise 2. Ověření udělají děti samy v aplikaci.',
+      '<b>Máte 2 hodiny?</b> 1. hodina: Úvod · Hra · Konce · Rozbor, bez spěchu. 2. hodina (klidně za týden): list Opakování · Ověření · pracovní list · Domácí mise a rodinná dohoda. Jak to rozložit, je na vás.'] },
     { ic: 'search', q: 'Čemu děti nemusí rozumět?', a: [
       '<b>Slova:</b> kybergrooming = někdo si získá tvou důvěru, aby tě využil · falešný profil · mizející zprávy = méně důkazů · vydírání · AI fotomontáž · blokovat (už nenapíše) × nahlásit (zastaví ho i u ostatních).',
       '<b>Zadání:</b> „Jste Anna / Adam. Hledejte zprávy, které nesedí, a rozhodujte. Na konci uvidíte, kdo byl na druhé straně.“',
