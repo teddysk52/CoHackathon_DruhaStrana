@@ -4,7 +4,7 @@
    ========================================================= */
 :root {
   --bg: #0E0D12; --bg2: #141218; --card: #1C1A22; --card2: #26232D; --line: rgba(244, 241, 234, .09);
-  --tx: #F4F1EA; --mu: rgba(244, 241, 234, .55); --mu2: rgba(244, 241, 234, .32);
+  --tx: #F4F1EA; --mu: rgba(244, 241, 234, .55); --mu2: rgba(244, 241, 234, .5);
   --co: #FF5A4E; --mi: #3EE6A0; --ye: #FFC94D; --or: #FF8A3D;
   --r: 28px; --r-xs: 12px; --r-s: 16px; --r-m: 22px; --r-l: 28px; --r-xl: 36px; --r-app: 24%;   /* jediná škála zaoblení */
   --ease: cubic-bezier(.2, .9, .1, 1);
