@@ -38,7 +38,7 @@ function startScreen() {
         <div class="soon" aria-label="Připravujeme">
           <small>Brzy</small>
           ${[['mic', 'Falešný hlas'], ['mask', 'Fake profil'], ['money', 'Skin za fotku'], ['group', 'Skupinový chat']]
-            .map(([ic, t]) => `<span class="so-i" title="${t}">${icon(ic)}<em>${t}</em></span>`).join('')}
+            .map(([ic, t]) => `<span class="so-i" tabindex="0">${icon(ic)}<em>${t}</em></span>`).join('')}
         </div>
       </main>
       <footer class="st-foot">
