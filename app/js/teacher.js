@@ -71,7 +71,7 @@ const Teacher = (() => {
       '<b>Náklady:</b> 0 Kč. Bez instalace, bez účtu, nic se neodesílá.',
       '<b>Po akci:</b> hra zůstává zdarma na webu, kód je veřejný. Internet jen pro první načtení, pak offline. Při výpadku tištěná varianta.'] },
     { ic: 'chat', q: 'Co mám dělat a říkat?', a: [
-      'Hodina má <b>6 kroků</b> (vlevo). Dole je u každého <b>Řekněte</b> (věty k přečtení), <b>Děti</b> (co dělají) a <b>Tip</b>.',
+      'Hodina má <b>6 kroků</b> (vlevo). Dole je u každého <b>Řekněte</b> (věty k přečtení), <b>Děti</b> (co dělají) a <b>Tip</b>. Na projektoru je skryjete tlačítkem <b>Skrýt poznámky</b> nebo klávesou N.',
       'Další krok: tlačítko <b>Další krok</b>, klávesa ↓ / Page Down nebo prezentér. U otázek nejdřív ukáže odpověď, pak další otázku.',
       'Během hry neraďte, co zvolit. Choďte po třídě.'] },
     { ic: 'hourglass', q: 'Kolik času zabere každá část?', a: [
@@ -148,9 +148,13 @@ const Teacher = (() => {
   function stage(st) {
     const s = STEPS[T.step], el = $('#tstage');
     const nx = STEPS[T.step + 1];
-    $('#tprompt').innerHTML = `<div><small>Řekněte</small>${s.say.map(x => `<p>${esc(x)}</p>`).join('')}</div>
+    // poznámky pro učitele jdou skrýt (tlačítko nebo klávesa N), ať je děti na projektoru nečtou
+    $('#tprompt').classList.toggle('off', T.notes === false);
+    $('#tprompt').innerHTML = `<div class="t-say"><small>Řekněte</small>${s.say.map(x => `<p>${esc(x)}</p>`).join('')}</div>
       <div class="t-kids"><small>Děti</small><p>${esc(s.kids)}</p></div><div class="t-tip"><small>Tip</small><p>${esc(s.tip)}</p></div>
-      ${nx ? `<button class="btn t-next" id="tnext">Další krok<small>${esc(nx.t)} ›</small></button>` : ''}`;
+      <div class="t-pr-act"><button class="t-hide" id="tnotes" title="Klávesa N">${icon('eye')}<span class="t-hl">${T.notes === false ? 'Ukázat poznámky' : 'Skrýt poznámky'}</span></button>
+      ${nx ? `<button class="btn t-next" id="tnext">Další krok<small>${esc(nx.t)} ›</small></button>` : ''}</div>`;
+    $('#tnotes').onclick = toggleNotes;
     if (nx) $('#tnext').onclick = () => goStep(T.step + 1);
     const url = publicUrl();
     if (s.id === 'uvod') {
@@ -229,8 +233,14 @@ const Teacher = (() => {
     }
     goStep(T.step + d);
   }
+  function toggleNotes() {
+    T.notes = T.notes === false; save();
+    $('#tprompt').classList.toggle('off', T.notes === false);
+    $('#tnotes .t-hl').textContent = T.notes === false ? 'Ukázat poznámky' : 'Skrýt poznámky';
+  }
   function onKey(e) {
     if (!/^#\/ucitel/.test(location.hash) || document.querySelector('.pop-wrap') || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if (e.key === 'n' || e.key === 'N') return toggleNotes();
     const d = { PageDown: 1, ArrowDown: 1, ArrowRight: 1, PageUp: -1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
     if (d) { e.preventDefault(); move(d); }
   }

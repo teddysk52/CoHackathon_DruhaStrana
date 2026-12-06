@@ -30,6 +30,8 @@ a { color: inherit; text-decoration: none; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 1.2s steps(6) infinite;
 }
+/* start se roluje (malé displeje): zrno musí být fixed, jinak přečnívá a natahuje stránku o 50 % */
+.start.grain::after { position: fixed; }
 @keyframes grain { 0% { transform: translate(0, 0); } 33% { transform: translate(-3%, 2%); } 66% { transform: translate(2%, -3%); } 100% { transform: translate(0, 0); } }
 
 /* ikony (3D png, jinak emoji) */
@@ -1114,9 +1116,10 @@ body.light .pop p { color: var(--mu3); }
 
 /* =================== START =================== */
 .start { position: relative; height: 100%; overflow-x: hidden; overflow-y: auto; display: flex; flex-direction: column; padding: max(28px, env(safe-area-inset-top)) 24px 0; }
-.st-glow { position: fixed; width: 90vmax; height: 90vmax; left: 50%; top: 115%; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, rgba(255, 90, 78, .22), transparent 60%); filter: blur(30px); animation: stGlow 8s ease-in-out infinite; }
-@keyframes stGlow { 50% { transform: translate(-50%, -52%) scale(1.06); opacity: .8; } }
+/* záře přes celou obrazovku (inset: 0): kruh je jen v gradientu, takže nic nepřečnívá a start se neroluje */
+.st-glow { position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(circle 64vmax at 50% 115%, rgba(255, 90, 78, .22), transparent 60%); animation: stGlow 8s ease-in-out infinite; }
+@keyframes stGlow { 50% { opacity: .75; } }
 .st-in { position: relative; z-index: 3; margin: auto; width: min(760px, 100%); display: flex; flex-direction: column; align-items: center; padding: 12px 0 28px; }
 .logo { display: flex; flex-direction: column; align-items: center; font-weight: 700; letter-spacing: -.055em; line-height: .86;
   font-size: clamp(56px, min(13vw, 17vh), 156px); padding-top: .1em; animation: rise 1s var(--ease) both; }
@@ -1164,6 +1167,8 @@ body.light .pop p { color: var(--mu3); }
 .st-foot a { padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--mu); box-shadow: inset 0 0 0 1px var(--line); display: flex; align-items: center; gap: 6px; transition: color .2s, background .2s; }
 .st-foot a:hover { color: var(--tx); background: rgba(255, 255, 255, .04); }
 .st-foot a .ic { font-size: 17px; }
+/* nízké displeje (telefon s lištami prohlížeče): vše se vejde bez rolování */
+@media (max-height: 760px) { .st-in { padding-bottom: 10px; } .modes { margin-top: 18px; gap: 12px; } .mode { min-height: 150px; } .soon { margin-top: 16px; } .st-foot { padding-top: 8px; } }
 .hint { color: var(--mu2); font-size: 14px; display: flex; align-items: center; gap: 8px; }
 .hint .ic { font-size: 20px; }
 
@@ -1296,7 +1301,15 @@ body.light .pop p { color: var(--mu3); }
 .t-prompt .t-kids p { color: #121116; }
 .btn.t-next { align-self: center; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 22px; line-height: 1.15; }
 .btn.t-next small { font-size: 12px; letter-spacing: 0; text-transform: none; color: inherit; opacity: .6; margin: 0; font-weight: 500; }
-@media (max-width: 1100px) { .t-prompt { grid-template-columns: 1fr 1fr; } .btn.t-next { grid-column: 1 / -1; justify-self: start; } }
+.t-pr-act { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; align-self: center; }
+.t-hide { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font: 600 13px var(--f); color: var(--mu3); box-shadow: inset 0 0 0 1px #e5e1d8; white-space: nowrap; transition: color .2s, background .2s; }
+.t-hide:hover { color: #121116; background: #f0ede6; }
+.t-hide .ic { font-size: 16px; }
+/* poznámky skryté: zůstane jen tenký pruh s tlačítky */
+.t-prompt.off { grid-template-columns: 1fr; padding-top: 10px; padding-bottom: 10px; }
+.t-prompt.off > :not(.t-pr-act) { display: none; }
+.t-prompt.off .t-pr-act { flex-direction: row; justify-self: end; }
+@media (max-width: 1100px) { .t-prompt { grid-template-columns: 1fr 1fr; } .t-pr-act { grid-column: 1 / -1; flex-direction: row-reverse; justify-content: flex-end; align-items: center; } }
 @media (max-width: 900px) { .t-prompt { grid-template-columns: 1fr; } }
 
 /* =========== METODIKA (#/metodika) =========== */
