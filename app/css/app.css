@@ -1000,7 +1000,7 @@ body.light .pop p { color: var(--mu3); }
 .p-shelf > div > span:last-child { font-size: 1.6em; font-weight: 600; }
 
 .p-teamgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6em; width: 100%; }
-.p-teamgrid > div { padding: 3em 2em; border-radius: 2.6em; background: var(--card); display: flex; flex-direction: column; gap: .6em; }
+.p-teamgrid > div { padding: 3em 2em; border-radius: 2.6em; background: var(--card); display: flex; flex-direction: column; gap: .6em; justify-content: center; }
 .p-teamgrid b { font-size: 3em; letter-spacing: -.03em; } .p-teamgrid > div > span { font-size: 1.7em; color: var(--mu); }
 
 .p-endgrid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6em; align-items: center; width: 100%; text-align: left; }

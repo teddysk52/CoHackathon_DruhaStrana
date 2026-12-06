@@ -8,10 +8,10 @@
 ICONS['app-icon'] = ICONS['app-icon'] || '🚩'; ICONS.film = ICONS.film || '🎬'; ICONS.robot = ICONS.robot || '🤖';
 const Pitch = (() => {
   const TEAM = [
-    { role: 'Vývoj', name: '' },
-    { role: 'Příběh', name: '' },
-    { role: 'Video a design', name: '' },
-    { role: 'Metodika', name: '' },
+    { name: 'Bohdan Slyusarchuk', role: 'Vývoj · video a design' },
+    { name: 'Ivan Alipov', role: 'Vývoj · video a design' },
+    { name: 'Yaroslava Ohorodnia', role: 'Příběh' },
+    { name: 'Olexii Logosha', role: 'Příběh' },
   ];
   const SCHOOLS = '';   // např. 'Gymnázium X + SPŠ Y' (bonus za tým ze 2 škol)
 
@@ -96,7 +96,7 @@ const Pitch = (() => {
           ${[['robot', 'Žádná AI s dětmi nepíše'], ['lock', 'Nic se neodesílá'], ['mask', 'Žádné skutečné tváře'], ['heart-chat', 'Vina není na dítěti']]
             .map(([ic, t]) => `<div>${icon(ic)}<b>${t}</b></div>`).join('')}
         </div>
-        <p class="p-a"><b>STOP · ULOŽ · ŘEKNI</b> · zkonzultováno s mentorem Policie ČR</p>` },
+        <p class="p-a"><b>STOP · ULOŽ · ŘEKNI</b></p>` },
 
     { crit: 'Originalita a kreativita', notes: '[B · 3:45–4:00] „Největší výzva: jak mluvit o groomingu s desetiletými a nevystrašit je. Řešení: konec není trest, ale mapa, kde šlo odejít.“',
       html: () => `
@@ -128,8 +128,8 @@ const Pitch = (() => {
     { crit: 'Spolupráce a prezentace', notes: '[všichni · 4:35–4:45] Celý tým vpředu. Jen jména a role, bez dalších vět.',
       html: () => `
         <small class="p-kick">Tým Malý princ</small>
-        <div class="p-teamgrid">${TEAM.map(m => `<div><b>${esc(m.name || m.role)}</b>${m.name ? `<span>${esc(m.role)}</span>` : ''}</div>`).join('')}</div>
-        ${SCHOOLS ? `<p class="p-sub">${esc(SCHOOLS)}</p>` : ''}` },
+        <div class="p-teamgrid" style="grid-template-columns:repeat(${TEAM.length},minmax(0,1fr))">${TEAM.map(m => `<div><b>${esc(m.name || m.role)}</b>${m.name ? `<span>${esc(m.role)}</span>` : ''}</div>`).join('')}</div>
+        <p class="p-sub">Metodiku jsme dělali všichni${SCHOOLS ? ` · ${esc(SCHOOLS)}` : ''}</p>` },
 
     { cls: 'p-end', notes: '[A+B · 4:45–5:00] „Druhá strana. Protože to, co vidíš v chatu, je jen půlka příběhu. QR necháme na obrazovce, zahrajte si.“',
       html: () => `
