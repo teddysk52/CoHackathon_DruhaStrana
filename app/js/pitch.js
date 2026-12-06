@@ -8,12 +8,13 @@
 ICONS['app-icon'] = ICONS['app-icon'] || '🚩'; ICONS.film = ICONS.film || '🎬'; ICONS.robot = ICONS.robot || '🤖';
 const Pitch = (() => {
   const TEAM = [
-    { name: 'Bohdan Slyusarchuk', role: 'Vývoj · video a design' },
-    { name: 'Ivan Alipov', role: 'Vývoj · video a design' },
-    { name: 'Yaroslava Ohorodnia', role: 'Příběh' },
-    { name: 'Olexii Logosha', role: 'Příběh' },
+    { name: 'Bohdan Slyusarchuk', role: 'Vývoj · video a design', school: 'INFIS' },
+    { name: 'Ivan Alipov', role: 'Vývoj · video a design', school: 'INFIS' },
+    { name: 'Yaroslava Ohorodnia', role: 'Příběh', school: 'G+SOŠ Rokycany' },
+    { name: 'Oleksii Logosha', role: 'Příběh', school: 'INFIS' },
+    { name: 'Yana Kutyshenko', role: '', school: 'SOUE' },
   ];
-  const SCHOOLS = '';   // např. 'Gymnázium X + SPŠ Y' (bonus za tým ze 2 škol)
+  const SCHOOLS = '3 školy: INFIS · SOUE · G+SOŠ Rokycany';   // bonus za tým z více škol
 
   const url = publicUrl;
 
@@ -128,7 +129,7 @@ const Pitch = (() => {
     { crit: 'Spolupráce a prezentace', notes: '[všichni · 4:35–4:45] Celý tým vpředu. Jen jména a role, bez dalších vět.',
       html: () => `
         <small class="p-kick">Tým Malý princ</small>
-        <div class="p-teamgrid" style="grid-template-columns:repeat(${TEAM.length},minmax(0,1fr))">${TEAM.map(m => `<div><b>${esc(m.name || m.role)}</b>${m.name ? `<span>${esc(m.role)}</span>` : ''}</div>`).join('')}</div>
+        <div class="p-teamgrid" style="grid-template-columns:repeat(${TEAM.length},minmax(0,1fr))">${TEAM.map(m => `<div><b>${esc(m.name || m.role)}</b>${m.name && m.role ? `<span>${esc(m.role)}</span>` : ''}${m.school ? `<span class="p-school">${esc(m.school)}</span>` : ''}</div>`).join('')}</div>
         <p class="p-sub">Metodiku jsme dělali všichni${SCHOOLS ? ` · ${esc(SCHOOLS)}` : ''}</p>` },
 
     { cls: 'p-end', notes: '[A+B · 4:45–5:00] „Druhá strana. Protože to, co vidíš v chatu, je jen půlka příběhu. QR necháme na obrazovce, zahrajte si.“',

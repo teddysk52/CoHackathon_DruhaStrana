@@ -1001,7 +1001,7 @@ body.light .pop p { color: var(--mu3); }
 
 .p-teamgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6em; width: 100%; }
 .p-teamgrid > div { padding: 3em 2em; border-radius: 2.6em; background: var(--card); display: flex; flex-direction: column; gap: .6em; justify-content: center; }
-.p-teamgrid b { font-size: 3em; letter-spacing: -.03em; } .p-teamgrid > div > span { font-size: 1.7em; color: var(--mu); }
+.p-teamgrid b { font-size: 2.1em; letter-spacing: -.03em; line-height: 1.1; } .p-teamgrid > div > span { font-size: 1.7em; color: var(--mu); }
 
 .p-endgrid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6em; align-items: center; width: 100%; text-align: left; }
 .p-sos { display: flex; align-items: center; gap: .6em; font-size: 2.6em; color: var(--mu); margin-top: 1.4em; }
@@ -1451,3 +1451,5 @@ body.light .pop p { color: var(--mu3); }
 .ge.x { stroke-dasharray: 2 6; stroke-opacity: .5; }
 .ge.x.safe { stroke-opacity: .35; }
 .gr-band { stroke: var(--line); }
+.p-teamgrid > div > span.p-school { font-size: 1.4em; font-weight: 600; color: var(--co); }
+.p-teamgrid > div { padding: 2.6em 1.2em; }
